@@ -2,70 +2,404 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Stickman Vivo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Voz Kokoro PT</title>
 <style>
-:root{color-scheme:dark;--line:rgba(255,255,255,.14)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1019;color:#f5f7ff;font-family:system-ui,-apple-system,sans-serif;touch-action:manipulation}body{display:flex;flex-direction:column}
-header{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:19px}.sub{color:#aeb7cb;font-size:12px;margin-top:3px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:11px;color:#c6f5d4;white-space:nowrap}
-#stage{position:relative;flex:1;min-height:220px;margin:0 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#26324c 0%,#151d2e 48%,#0b101b 100%)}canvas{width:100%;height:100%;display:block}.hint{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;font-size:11px;color:#aeb8ce;pointer-events:none;text-shadow:0 1px 5px #000}
-.controls{padding:12px 12px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{min-height:44px;border:1px solid var(--line);background:#20283a;color:#f4f6ff;border-radius:12px;font:600 13px system-ui;padding:9px 5px}button:active{transform:scale(.97);background:#35435e}button.primary{background:#d8e4ff;color:#101625;border-color:#d8e4ff}.bar{display:flex;gap:8px;padding:0 12px 10px}.bar button{flex:1;min-height:38px;font-size:12px}#status{min-height:16px;color:#aeb7cb;font-size:11px;text-align:center;padding:0 10px 7px}
-@media(max-height:560px){header{padding:7px 12px 5px}h1{font-size:16px}.controls{padding:7px 10px;gap:5px}button{min-height:36px}.bar{padding-bottom:5px}}
+:root { --bg:#f3f1f7; --card:#fff; --ink:#1b1f2a; --mute:#636a7c; --line:#d9d6e3; --acc:#4a3fd1; --acc-ink:#fff; --err:#b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0f1117; --card:#181b25; --ink:#eceef5; --mute:#9aa1b5; --line:#2a2f3d; --acc:#8f86ff; --acc-ink:#0f1117; --err:#ff8a80; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
+.app { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 1.9rem; letter-spacing: -.02em; margin: 8px 0 4px; }
+.sub { color: var(--mute); margin: 0 0 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+label { display: flex; justify-content: space-between; font-weight: 600; margin: 14px 0 6px; }
+label:first-child { margin-top: 0; }
+textarea, select { width: 100%; padding: 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+textarea { min-height: 150px; resize: vertical; }
+input[type=range] { width: 100%; accent-color: var(--acc); }
+.meta { display: flex; justify-content: space-between; align-items: center; color: var(--mute); font-size: .85rem; margin-top: 4px; }
+button { width: 100%; margin-top: 16px; padding: 14px; font: inherit; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; }
+button.principal { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+button.mini { width: auto; margin: 0; padding: 6px 10px; font-size: .85rem; font-weight: 500; }
+button:disabled { opacity: .5; }
+button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.barra { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 14px; }
+.barra > div { height: 100%; width: 0; background: var(--acc); transition: width .2s; }
+#status { color: var(--mute); min-height: 1.5em; margin: 10px 0 0; }
+#status.erro { color: var(--err); }
+#player { width: 100%; margin-top: 16px; }
+details { margin-top: 16px; color: var(--mute); font-size: .9rem; }
+pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; background: var(--bg); padding: 10px; border-radius: 8px; }
+.rodape { color: var(--mute); font-size: .8rem; text-align: center; margin-top: 24px; }
+.rodape a { color: inherit; }
+[hidden] { display: none !important; }
+
 </style>
 </head>
 <body>
-<header><div><h1>Stickman Vivo</h1><div class="sub">Um boneco animado que reage aos seus toques</div></div><div class="pill" id="mood">Observando…</div></header>
-<div id="stage"><canvas id="scene" aria-label="Stickman animado"></canvas><div class="hint">Toque no palco para chamar o stickman. Arraste para mudar o destino.</div></div>
-<div class="controls">
-<button class="primary" data-action="andar">Andar</button><button data-action="correr">Correr</button><button data-action="pular">Pular</button><button data-action="dancar">Dançar</button>
-<button data-action="acenar">Acenar</button><button data-action="sentar">Sentar</button><button data-action="tropecar">Tropeçar</button><button data-action="parar">Parar</button>
-</div>
-<div class="bar"><button id="floatBtn">Testar janela flutuante</button><button id="hideBtn">Esconder flutuante</button></div>
-<div id="status">Pronto • progresso salvo neste dispositivo</div>
-<script>
-(()=>{
-const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d'),stage=document.getElementById('stage'),mood=document.getElementById('mood'),status=document.getElementById('status');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saved=(()=>{try{return JSON.parse(localStorage.getItem('stickman-vivo-v1')||'{}')}catch{return {}}})();
-const s={x:.5,targetX:.5,action:'idle',until:0,facing:1,speed:.22,hop:0,visits:Number(saved.visits||0)+1};
-const labels={walk:'Vou dar uma volta!',run:'Modo turbo!',jump:'Uhuu!',dance:'Olha meu passinho!',wave:'Oi pra você!',sit:'Pausa merecida.',trip:'Ops!',idle:'Observando…'};
-function persist(){try{localStorage.setItem('stickman-vivo-v1',JSON.stringify({visits:s.visits}))}catch{}}
-persist();function say(t){status.textContent=t;mood.textContent=t.length>18?t.slice(0,17)+'…':t}
-function size(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
-new ResizeObserver(size).observe(stage);size();
-function choose(a){s.action=a;s.until=performance.now()+(a==='idle'?0:a==='sit'?4500:2400);if(a==='walk'||a==='run'){if(Math.abs(s.targetX-s.x)<.08)s.targetX=s.x<.5?.86:.14;s.speed=a==='run'?.72:.28}if(a==='jump')s.hop=1;say(labels[a]||'Pronto!')}
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>choose(({andar:'walk',correr:'run',pular:'jump',dancar:'dance',acenar:'wave',sentar:'sit',tropecar:'trip',parar:'idle'})[b.dataset.action])));
-let dragging=false;function point(e){const r=stage.getBoundingClientRect(),x=Math.max(.08,Math.min(.92,(e.clientX-r.left)/r.width));s.targetX=x;s.facing=x>=s.x?1:-1;choose('walk')}
-stage.addEventListener('pointerdown',e=>{dragging=true;stage.setPointerCapture?.(e.pointerId);point(e)});stage.addEventListener('pointermove',e=>{if(dragging)point(e)});stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);
-document.getElementById('floatBtn').onclick=()=>{if(window.Nativo&&typeof Nativo.mostrarFlutuante==='function'){Nativo.mostrarFlutuante('Stickman • toque para interagir');say('Janela flutuante solicitada ao APK.')}else say('A ponte nativa de janela flutuante não está disponível.')};
-document.getElementById('hideBtn').onclick=()=>{if(window.Nativo&&typeof Nativo.esconderFlutuante==='function'){Nativo.esconderFlutuante();say('Janela flutuante escondida.')}else say('A ponte nativa não está disponível.')};
-window.onFlutuanteClick=()=>choose('wave');window.onBackButton=()=>{choose('idle');say('Toque em Parar para descansar.');return true};
-function line(x1,y1,x2,y2,w=5){ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
-function draw(t){
-const r=stage.getBoundingClientRect(),w=r.width,h=r.height;ctx.clearRect(0,0,w,h);
-for(let i=0;i<28;i++){const sx=i*83%Math.max(1,w),sy=i*47%Math.max(1,h*.72);ctx.fillStyle=`rgba(210,225,255,${.12+(i%4)*.04})`;ctx.beginPath();ctx.arc(sx,sy,i%5===0?1.5:.8,0,Math.PI*2);ctx.fill()}
-const floor=h*.79,moving=s.action==='walk'||s.action==='run';
-if(moving){const diff=s.targetX-s.x;if(Math.abs(diff)>.012){s.x+=Math.sign(diff)*Math.min(Math.abs(diff),s.speed*(reduced?.45:1)/60);s.facing=Math.sign(diff)}else if(s.until&&t>s.until){s.action='idle';say(labels.idle)}}
-else if(s.until&&t>s.until&&!['sit','idle'].includes(s.action)){s.action='idle';s.hop=0;say(labels.idle)}
-const phase=t*(s.action==='run'?.022:.009);let bob=moving?Math.abs(Math.sin(phase*2))*5:Math.sin(t*.003)*1.7,jump=0;
-if(s.action==='jump')jump=Math.abs(Math.sin((t-(s.until-2400))*.004))*Math.min(48,h*.12);if(s.action==='trip')jump=Math.sin(t*.02)*5;if(s.action==='dance')bob=Math.abs(Math.sin(t*.009))*7;
-const x=s.x*w,base=floor-jump+bob;ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,floor+5,19-jump*.1,5,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle='#f4f7ff';const scale=Math.max(.72,Math.min(1.12,h/390));ctx.save();ctx.translate(x,base);ctx.scale(scale*s.facing,scale);
-const sy=-49,hip=-27,armSwing=moving?Math.sin(phase)*.65:0,legSwing=moving?Math.sin(phase)*.68:0;
-line(0,sy,0,hip,5);ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-83,12,0,Math.PI*2);ctx.stroke();
-ctx.fillStyle='#f4f7ff';ctx.beginPath();ctx.arc(-4,-85,1.5,0,Math.PI*2);ctx.arc(4,-85,1.5,0,Math.PI*2);ctx.fill();ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,-81,4,.25,Math.PI-.25);ctx.stroke();
-let ax1=-19+armSwing*10,ay1=-39+Math.abs(armSwing)*7,ax2=19-armSwing*10,ay2=ay1;
-if(s.action==='wave'){ax2=24+Math.sin(t*.012)*3;ay2=-76+Math.sin(t*.015)*4}
-if(s.action==='dance'){ax1=-24;ay1=-65+Math.sin(t*.01)*8;ax2=24;ay2=-65-Math.sin(t*.01)*8}
-if(s.action==='sit'){ax1=-20;ay1=-27;ax2=20;ay2=-27}
-line(0,sy,ax1,ay1,4.5);line(0,sy,ax2,ay2,4.5);
-if(s.action==='sit'){line(0,hip,-15,-16,5);line(-15,-16,-28,-16,5);line(0,hip,15,-16,5);line(15,-16,28,-16,5)}
-else{line(0,hip,-12+Math.sin(phase)*legSwing*12,-7-Math.max(0,legSwing)*5,5);line(-12+Math.sin(phase)*legSwing*12,-7-Math.max(0,legSwing)*5,-16+Math.sin(phase)*legSwing*16,0,5);line(0,hip,12-Math.sin(phase)*legSwing*12,-7-Math.max(0,-legSwing)*5,5);line(12-Math.sin(phase)*legSwing*12,-7-Math.max(0,-legSwing)*5,16-Math.sin(phase)*legSwing*16,0,5)}
-if(s.action==='jump'||s.action==='dance'){ctx.strokeStyle='rgba(141,190,255,.7)';line(-28,-75,-35,-83,2);line(28,-75,35,-83,2)}
-ctx.restore();ctx.strokeStyle='rgba(190,210,255,.17)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,floor+9);ctx.lineTo(w,floor+9);ctx.stroke();requestAnimationFrame(draw)
+<main class="app">
+  <h1>Voz Kokoro</h1>
+  <p class="sub">Texto em português, voz do Kokoro, gerada no próprio celular.</p>
+
+  <section class="card" id="carga">
+    <p id="carga-msg">Na primeira vez o app baixa o modelo de voz (cerca de 90 MB). Depois ele fica guardado no aparelho.</p>
+    <div class="barra" id="barra-wrap" hidden><div id="barra"></div></div>
+    <button class="principal" id="btn-carregar">Carregar modelo</button>
+  </section>
+
+  <section class="card" id="estudio" hidden>
+    <label for="texto">Texto em português</label>
+    <textarea id="texto" placeholder="Cole aqui o seu roteiro…"></textarea>
+    <div class="meta"><button class="mini" id="btn-exemplo">Usar frase de exemplo</button><span id="conta">0 caracteres</span></div>
+
+    <label for="voz">Voz</label>
+    <select id="voz"></select>
+
+    <label for="vel">Velocidade <output id="vel-v">1.00x</output></label>
+    <input id="vel" type="range" min="0.7" max="1.3" step="0.05" value="1">
+
+    <button class="principal" id="btn-gerar">Gerar áudio</button>
+    <div class="barra" id="gen-wrap" hidden><div id="gen"></div></div>
+    <p id="status" role="status"></p>
+
+    <div id="resultado" hidden>
+      <audio id="player" controls></audio>
+      <button id="btn-salvar">Salvar áudio (WAV)</button>
+    </div>
+
+    <details>
+      <summary>Ver pronúncia (fonemas)</summary>
+      <pre id="fonemas"></pre>
+    </details>
+  </section>
+
+  <p class="rodape">Modelo <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> · licença Apache 2.0</p>
+</main>
+<script type="module">
+/* ===== NÚMEROS → PALAVRAS (pt-BR) ===== */
+const UN = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const DZ = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const CT = ['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+
+function ate999(n) {
+  if (n === 100) return 'cem';
+  const c = Math.floor(n / 100), r = n % 100, p = [];
+  if (c) p.push(CT[c]);
+  if (r) p.push(r < 20 ? UN[r] : DZ[Math.floor(r / 10)] + (r % 10 ? ' e ' + UN[r % 10] : ''));
+  return p.join(' e ');
 }
-requestAnimationFrame(draw);
-})();
+
+function porExtenso(n) {
+  if (n === 0) return 'zero';
+  if (n >= 1e9) return String(n).split('').map((d) => UN[+d]).join(' ');
+  const mi = Math.floor(n / 1e6), mil = Math.floor((n % 1e6) / 1000), resto = n % 1000;
+  const partes = [];
+  if (mi) partes.push(mi === 1 ? 'um milhão' : ate999(mi) + ' milhões');
+  if (mil) partes.push(mil === 1 ? 'mil' : ate999(mil) + ' mil');
+  if (resto) partes.push(ate999(resto));
+  if (partes.length > 1) {
+    const ultimo = partes.pop();
+    const val = resto || mil;
+    return partes.join(' ') + (val < 100 || val % 100 === 0 ? ' e ' : ' ') + ultimo;
+  }
+  return partes[0];
+}
+
+function expandirNumeros(t) {
+  return t
+    .replace(/(\d)\.(?=\d{3}(\D|$))/g, '$1')
+    .replace(/(\d+),(\d+)/g, (_, a, b) => porExtenso(+a) + ' vírgula ' + b.split('').map((d) => UN[+d]).join(' '))
+    .replace(/(\d+)\s*%/g, (_, a) => porExtenso(+a) + ' por cento')
+    .replace(/\d+/g, (a) => porExtenso(+a));
+}
+
+
+/* ===== PORTUGUÊS (BR) → FONEMAS IPA no formato do Kokoro =====
+   Conversor por regras (não usa espeak). Aproxima a pronúncia brasileira. */
+const NAS = '\u0303';
+const VOGAIS = 'aeiouáéíóúâêôãõ';
+const FRONTAIS = 'eiéêí';
+const eV = (c) => !!c && VOGAIS.includes(c);
+const em = (set, c) => !!c && set.includes(c);
+const MARCA = { 'á':['a','ac'], 'é':['e','ac'], 'í':['i','ac'], 'ó':['o','ac'], 'ú':['u','ac'],
+                'â':['a','ci'], 'ê':['e','ci'], 'ô':['o','ci'], 'ã':['a','ti'], 'õ':['o','ti'] };
+const CLITICOS = new Set(['a','o','as','os','de','da','do','das','dos','e','em','no','na','nos','nas','que','se','me','te','lhe','ao','aos','com','por','um','uns']);
+const EXCECOES = { 'a':'ɐ', 'o':'u', 'as':'ɐs', 'os':'us', 'e':'i', 'é':'ˈɛ', 'de':'ʤi', 'da':'dɐ', 'do':'du', 'das':'dɐs', 'dos':'dus',
+  'no':'nu', 'na':'nɐ', 'nos':'nus', 'nas':'nɐs', 'que':'ki', 'se':'si', 'me':'mi', 'te':'ʧi', 'lhe':'ʎi', 'ao':'aw', 'aos':'aws',
+  'com':'kõ', 'em':'ẽj̃', 'um':'ũ', 'uns':'ũs', 'por':'poɾ', 'para':'pɐɾɐ', 'pra':'pɾa' };
+
+function ipaVogal(t, papel) {
+  let b;
+  if (t.nas) b = { a:'ɐ'+NAS, e:'e'+NAS, i:'i'+NAS, o:'o'+NAS, u:'u'+NAS }[t.l];
+  else if (t.l === 'a') b = papel === 'pos' ? 'ɐ' : 'a';
+  else if (t.l === 'e') b = papel === 'ton' ? (t.m === 'ac' ? 'ɛ' : 'e') : papel === 'pre' ? 'e' : 'i';
+  else if (t.l === 'o') b = papel === 'ton' ? (t.m === 'ac' ? 'ɔ' : 'o') : papel === 'pre' ? 'o' : 'u';
+  else b = t.l;
+  return b + t.ex;
+}
+
+function palavra(w) {
+  const s = w.toLowerCase().replace(/y/g, 'i');
+  if (EXCECOES[s]) return EXCECOES[s];
+  const n = s.length, T = [];
+  let i = 0;
+  const nasalCoda = (j) => {
+    const c = s[j + 1];
+    if (c !== 'm' && c !== 'n') return false;
+    const d = s[j + 2];
+    return !d || !(eV(d) || d === 'h');
+  };
+  while (i < n) {
+    const c = s[i], nx = s[i + 1], nx2 = s[i + 2], pv = s[i - 1];
+    if (MARCA[c] || 'aeiou'.includes(c)) {
+      const [l, m] = MARCA[c] || [c, ''];
+      const t = { k:'v', l, m, nas:false, ex:'', gl:null };
+      const prev = T[T.length - 1];
+      if ((l === 'i' || l === 'u') && !m && prev && prev.k === 'v' && !prev.gl) {
+        if (!eV(nx)) t.gl = l === 'i' ? 'j' : 'w';
+        else { T.push({ k:'c', p: l === 'i' ? 'j' : 'w' }); i++; continue; }
+      }
+      if (m === 'ti' && l === 'a' && (nx === 'o' || nx === 'e')) { t.nas = true; t.ex = nx === 'o' ? 'ʊ'+NAS : 'j'+NAS; i += 2; T.push(t); continue; }
+      if (m === 'ti' && l === 'o' && nx === 'e') { t.nas = true; t.ex = 'j'+NAS; i += 2; T.push(t); continue; }
+      if (m === 'ti') { t.nas = true; i++; T.push(t); continue; }
+      if (!t.gl && nasalCoda(i)) {
+        t.nas = true;
+        const resto = s.slice(i + 1);
+        if (l === 'e' && /^(m|ns)$/.test(resto)) t.ex = 'j'+NAS;
+        if (l === 'a' && resto === 'm') t.ex = 'ʊ'+NAS;
+        T.push(t); i += 2; continue;
+      }
+      T.push(t); i++; continue;
+    }
+    if (c === 'h') { i++; continue; }
+    if (c === nx && c !== 'r' && c !== 's') { i++; continue; }
+    const P = (p, adv = 1) => { T.push({ k:'c', p, r:c }); i += adv; };
+    switch (c) {
+      case 'c': if (nx === 'h') P('ʃ', 2); else if (em(FRONTAIS, nx)) P('s'); else P('k'); break;
+      case 'ç': P('s'); break;
+      case 'g': if (nx === 'u' && em(FRONTAIS, nx2)) P('ɡ', 2); else if (em(FRONTAIS, nx)) P('ʒ'); else P('ɡ'); break;
+      case 'q': if (nx === 'u') { if (em(FRONTAIS, nx2)) P('k', 2); else P('kw', 2); } else P('k'); break;
+      case 'j': P('ʒ'); break;
+      case 'l': if (nx === 'h') P('ʎ', 2); else if (!eV(nx)) P('w'); else P('l'); break;
+      case 'n': if (nx === 'h') P('ɲ', 2); else P('n'); break;
+      case 'r': if (nx === 'r') P('h', 2); else if (i === 0 || em('nls', pv)) P('h'); else P('ɾ'); break;
+      case 's': if (nx === 's') P('s', 2); else if (nx === 'c' && em(FRONTAIS, nx2)) P('s', 2); else if (eV(pv) && eV(nx)) P('z'); else P('s'); break;
+      case 'x': if (i === 1 && s[0] === 'e' && eV(nx)) P('z'); else P('ʃ'); break;
+      case 'z': P(i === n - 1 ? 's' : 'z'); break;
+      case 'b': case 'd': case 'f': case 'k': case 'm': case 'p': case 't': case 'v': case 'w': P(c); break;
+      default: i++;
+    }
+  }
+  // sílaba tônica
+  const nuc = [];
+  T.forEach((t, ix) => { if (t.k === 'v' && !t.gl) nuc.push(ix); });
+  let tonica = -1;
+  if (!CLITICOS.has(s) && nuc.length) {
+    let k = nuc.findIndex((ix) => T[ix].m === 'ac' || T[ix].m === 'ci');
+    if (k < 0) k = nuc.findIndex((ix) => T[ix].m === 'ti');
+    if (k < 0) k = /(a|e|o|as|es|os|am|em|ens)$/.test(s) ? Math.max(nuc.length - 2, 0) : nuc.length - 1;
+    tonica = nuc[k];
+  }
+  const out = T.map((t, ix) => {
+    if (t.k === 'c') return { c: t.p };
+    if (t.gl) return { c: t.gl };
+    const papel = ix === tonica ? 'ton' : (tonica < 0 || ix > tonica ? 'pos' : 'pre');
+    return { v: ipaVogal(t, papel), st: ix === tonica };
+  });
+  out.forEach((o, ix) => {
+    const nxt = out[ix + 1];
+    if ((o.c === 't' || o.c === 'd') && nxt && nxt.v && nxt.v[0] === 'i') o.c = o.c === 't' ? 'ʧ' : 'ʤ';
+  });
+  return out.map((o) => o.c ?? ((o.st ? 'ˈ' : '') + o.v)).join('');
+}
+
+function fonemizar(texto) {
+  const t = expandirNumeros(texto.normalize('NFC')).replace(/-/g, ' ');
+  const toks = t.match(/\p{L}+|[.,!?;:…]/gu) || [];
+  let r = '';
+  for (const k of toks) {
+    if (/^\p{L}/u.test(k)) r += (r ? ' ' : '') + palavra(k);
+    else r += k;
+  }
+  return r;
+}
+
+function dividirTexto(texto, max = 220) {
+  const frases = texto.replace(/\s+/g, ' ').trim().match(/[^.!?…]+[.!?…]*/g) || [];
+  const blocos = [];
+  let atual = '';
+  for (const f of frases) {
+    if (atual && (atual + f).length > max) { blocos.push(atual.trim()); atual = ''; }
+    atual += f;
+  }
+  if (atual.trim()) blocos.push(atual.trim());
+  return blocos;
+}
+
+
+/* ===== ÁUDIO: juntar trechos e gerar WAV ===== */
+const TAXA = 24000;
+
+function juntar(partes, pausa = 0.18) {
+  const gap = Math.round(TAXA * pausa);
+  const total = partes.reduce((n, p) => n + p.length, 0) + gap * Math.max(partes.length - 1, 0);
+  const out = new Float32Array(total);
+  let pos = 0;
+  partes.forEach((p, i) => { out.set(p, pos); pos += p.length + (i < partes.length - 1 ? gap : 0); });
+  return out;
+}
+
+function paraWav(amostras) {
+  const buf = new ArrayBuffer(44 + amostras.length * 2);
+  const v = new DataView(buf);
+  const txt = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  txt(0, 'RIFF'); v.setUint32(4, 36 + amostras.length * 2, true);
+  txt(8, 'WAVE'); txt(12, 'fmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, TAXA, true); v.setUint32(28, TAXA * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  txt(36, 'data'); v.setUint32(40, amostras.length * 2, true);
+  for (let i = 0; i < amostras.length; i++) {
+    const s = Math.max(-1, Math.min(1, amostras[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+function salvarArquivo(blob, nome) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+
+/* ===== MOTOR: modelo Kokoro via transformers.js (roda no aparelho) ===== */
+import { AutoTokenizer, StyleTextToSpeech2Model, Tensor } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
+
+const MODELO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+const motor = { tok: null, model: null, vozes: new Map() };
+
+async function carregarModelo(aoProgredir) {
+  const arquivos = {};
+  const cb = (p) => {
+    if (p.status !== 'progress' || !p.total) return;
+    arquivos[p.file] = { l: p.loaded, t: p.total };
+    const todos = Object.values(arquivos);
+    aoProgredir(todos.reduce((n, f) => n + f.l, 0) / todos.reduce((n, f) => n + f.t, 0));
+  };
+  motor.tok = await AutoTokenizer.from_pretrained(MODELO, { progress_callback: cb });
+  motor.model = await StyleTextToSpeech2Model.from_pretrained(MODELO, { dtype: 'q8', device: 'wasm', progress_callback: cb });
+}
+
+async function baixarVoz(id) {
+  if (motor.vozes.has(id)) return motor.vozes.get(id);
+  const url = `https://huggingface.co/${MODELO}/resolve/main/voices/${id}.bin`;
+  let cache = null;
+  try { cache = await caches.open('kokoro-vozes'); } catch (e) {}
+  let res = cache && await cache.match(url);
+  if (!res) {
+    res = await fetch(url);
+    if (!res.ok) throw new Error(`voz ${id} não encontrada (${res.status})`);
+    if (cache) await cache.put(url, res.clone()).catch(() => {});
+  }
+  const dados = new Float32Array(await res.arrayBuffer());
+  motor.vozes.set(id, dados);
+  return dados;
+}
+
+async function sintetizar(fonemas, vozId, velocidade) {
+  const { input_ids } = motor.tok(fonemas, { truncation: true });
+  const dados = await baixarVoz(vozId);
+  const nTok = Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
+  const estilo = new Tensor('float32', dados.slice(nTok * 256, nTok * 256 + 256), [1, 256]);
+  const vel = new Tensor('float32', [velocidade], [1]);
+  const { waveform } = await motor.model({ input_ids, style: estilo, speed: vel });
+  return Float32Array.from(waveform.data);
+}
+
+
+/* ===== INTERFACE ===== */
+const $ = (id) => document.getElementById(id);
+const VOZES = [
+  { id: 'pf_dora', nome: 'Dora · feminina' },
+  { id: 'pm_alex', nome: 'Alex · masculina' },
+  { id: 'pm_santa', nome: 'Santa · masculina' },
+];
+const EXEMPLO = 'Olá! Esta é uma voz em português, gerada direto no seu celular. Hoje são 25 de dezembro e o dia está lindo.';
+let ultimoWav = null;
+
+VOZES.forEach((v) => $('voz').append(new Option(v.nome, v.id)));
+
+function status(msg, erro = false) {
+  $('status').textContent = msg;
+  $('status').classList.toggle('erro', erro);
+}
+
+$('texto').addEventListener('input', () => { $('conta').textContent = $('texto').value.length + ' caracteres'; });
+$('vel').addEventListener('input', () => { $('vel-v').textContent = Number($('vel').value).toFixed(2) + 'x'; });
+$('btn-exemplo').onclick = () => { $('texto').value = EXEMPLO; $('texto').dispatchEvent(new Event('input')); };
+
+async function iniciar() {
+  $('btn-carregar').disabled = true;
+  $('barra-wrap').hidden = false;
+  $('carga-msg').textContent = 'Preparando o modelo…';
+  try {
+    await carregarModelo((f) => {
+      $('barra').style.width = (f * 100).toFixed(0) + '%';
+      $('carga-msg').textContent = 'Baixando o modelo… ' + (f * 100).toFixed(0) + '%';
+    });
+    try { localStorage.setItem('kokoro_pt_ok', '1'); } catch (e) {}
+    $('carga').hidden = true;
+    $('estudio').hidden = false;
+  } catch (e) {
+    $('carga-msg').textContent = 'Não consegui carregar: ' + (e.message || e) + '. Confira a internet (na 1ª vez) e tente de novo.';
+    $('btn-carregar').disabled = false;
+  }
+}
+$('btn-carregar').onclick = iniciar;
+
+$('btn-gerar').onclick = async () => {
+  const blocos = dividirTexto($('texto').value);
+  if (!blocos.length) return status('Escreva ou cole um texto primeiro.', true);
+  $('btn-gerar').disabled = true;
+  $('resultado').hidden = true;
+  $('gen-wrap').hidden = false;
+  $('gen').style.width = '0';
+  const fon = blocos.map(fonemizar);
+  $('fonemas').textContent = fon.join('\n');
+  try {
+    const partes = [];
+    for (let i = 0; i < blocos.length; i++) {
+      status(`Gerando trecho ${i + 1} de ${blocos.length}…`);
+      await new Promise((r) => setTimeout(r, 30));
+      partes.push(await sintetizar(fon[i], $('voz').value, Number($('vel').value)));
+      $('gen').style.width = (((i + 1) / blocos.length) * 100) + '%';
+    }
+    ultimoWav = paraWav(juntar(partes));
+    if ($('player').src) URL.revokeObjectURL($('player').src);
+    $('player').src = URL.createObjectURL(ultimoWav);
+    $('resultado').hidden = false;
+    status('Áudio pronto.');
+  } catch (e) {
+    status('Erro ao gerar: ' + (e.message || e), true);
+  } finally {
+    $('btn-gerar').disabled = false;
+    $('gen-wrap').hidden = true;
+  }
+};
+
+$('btn-salvar').onclick = () => salvarArquivo(ultimoWav, 'narracao-' + Date.now() + '.wav');
+
+try { if (localStorage.getItem('kokoro_pt_ok')) iniciar(); } catch (e) {}
+
 </script>
 </body>
 </html>
