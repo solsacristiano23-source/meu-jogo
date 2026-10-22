@@ -1,405 +1,157 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>Voz Kokoro PT</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyMapper</title>
 <style>
-:root { --bg:#f3f1f7; --card:#fff; --ink:#1b1f2a; --mute:#636a7c; --line:#d9d6e3; --acc:#4a3fd1; --acc-ink:#fff; --err:#b3261e; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0f1117; --card:#181b25; --ink:#eceef5; --mute:#9aa1b5; --line:#2a2f3d; --acc:#8f86ff; --acc-ink:#0f1117; --err:#ff8a80; }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); }
-body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding: env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
-.app { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
-h1 { font-size: 1.9rem; letter-spacing: -.02em; margin: 8px 0 4px; }
-.sub { color: var(--mute); margin: 0 0 20px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
-label { display: flex; justify-content: space-between; font-weight: 600; margin: 14px 0 6px; }
-label:first-child { margin-top: 0; }
-textarea, select { width: 100%; padding: 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
-textarea { min-height: 150px; resize: vertical; }
-input[type=range] { width: 100%; accent-color: var(--acc); }
-.meta { display: flex; justify-content: space-between; align-items: center; color: var(--mute); font-size: .85rem; margin-top: 4px; }
-button { width: 100%; margin-top: 16px; padding: 14px; font: inherit; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; }
-button.principal { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
-button.mini { width: auto; margin: 0; padding: 6px 10px; font-size: .85rem; font-weight: 500; }
-button:disabled { opacity: .5; }
-button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
-.barra { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 14px; }
-.barra > div { height: 100%; width: 0; background: var(--acc); transition: width .2s; }
-#status { color: var(--mute); min-height: 1.5em; margin: 10px 0 0; }
-#status.erro { color: var(--err); }
-#player { width: 100%; margin-top: 16px; }
-details { margin-top: 16px; color: var(--mute); font-size: .9rem; }
-pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; background: var(--bg); padding: 10px; border-radius: 8px; }
-.rodape { color: var(--mute); font-size: .8rem; text-align: center; margin-top: 24px; }
-.rodape a { color: inherit; }
-[hidden] { display: none !important; }
-
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; background: #121212; color: #eee; font-family: sans-serif; }
+  h1 { margin: 0 0 10px; font-size: 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bar button, .bar label { flex: 1 1 120px; padding: 11px; border: 0; border-radius: 8px; background: #333; color: #fff; font-size: 14px; text-align: center; cursor: pointer; }
+  .bar .primary { background: #2e7d32; }
+  .bar .on { background: #7d2e2e; }
+  #msg { min-height: 20px; margin: 4px 0 8px; color: #9ad; font-size: 14px; }
+  #screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #222 center / 100% 100% no-repeat; border: 2px solid #444; border-radius: 8px; overflow: hidden; touch-action: none; }
+  .bubble { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(46,125,50,.85); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; user-select: none; touch-action: none; }
+  .hint { color: #888; font-size: 12px; margin-top: 8px; }
 </style>
 </head>
 <body>
-<main class="app">
-  <h1>Voz Kokoro</h1>
-  <p class="sub">Texto em português, voz do Kokoro, gerada no próprio celular.</p>
+<h1>KeyMapper</h1>
 
-  <section class="card" id="carga">
-    <p id="carga-msg">Na primeira vez o app baixa o modelo de voz (cerca de 90 MB). Depois ele fica guardado no aparelho.</p>
-    <div class="barra" id="barra-wrap" hidden><div id="barra"></div></div>
-    <button class="principal" id="btn-carregar">Carregar modelo</button>
-  </section>
+<div class="bar">
+  <button id="add">+ Tecla</button>
+  <button id="del">Apagar: não</button>
+  <label>Print do jogo<input type="file" id="img" accept="image/*" hidden></label>
+  <button id="save" class="primary">Salvar</button>
+</div>
+<div id="msg"></div>
+<div id="screen"></div>
+<p class="hint">Toque em "+ Tecla", aperte a tecla no teclado e arraste a bolinha até o botão do jogo. Carregue um print do jogo para posicionar com precisão.</p>
 
-  <section class="card" id="estudio" hidden>
-    <label for="texto">Texto em português</label>
-    <textarea id="texto" placeholder="Cole aqui o seu roteiro…"></textarea>
-    <div class="meta"><button class="mini" id="btn-exemplo">Usar frase de exemplo</button><span id="conta">0 caracteres</span></div>
+<script>
+/*
+  Formato salvo (compatível com o serviço nativo): [{"k": <keyCode Android>, "x": 0..1, "y": 0..1}]
+  x e y são frações da tela, então funcionam em qualquer resolução.
 
-    <label for="voz">Voz</label>
-    <select id="voz"></select>
+  Ponte com o app nativo (opcional). Se existirem, são usadas:
+    Android.loadMappings()        -> retorna a string JSON acima
+    Android.saveMappings(json)    -> recebe a string JSON acima
+  Sem a ponte, salva no localStorage (serve para testar no navegador).
+*/
 
-    <label for="vel">Velocidade <output id="vel-v">1.00x</output></label>
-    <input id="vel" type="range" min="0.7" max="1.3" step="0.05" value="1">
-
-    <button class="principal" id="btn-gerar">Gerar áudio</button>
-    <div class="barra" id="gen-wrap" hidden><div id="gen"></div></div>
-    <p id="status" role="status"></p>
-
-    <div id="resultado" hidden>
-      <audio id="player" controls></audio>
-      <button id="btn-salvar">Salvar áudio (WAV)</button>
-    </div>
-
-    <details>
-      <summary>Ver pronúncia (fonemas)</summary>
-      <pre id="fonemas"></pre>
-    </details>
-  </section>
-
-  <p class="rodape">Modelo <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> · licença Apache 2.0</p>
-</main>
-<script type="module">
-/* ===== NÚMEROS → PALAVRAS (pt-BR) ===== */
-const UN = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
-const DZ = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
-const CT = ['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
-
-function ate999(n) {
-  if (n === 100) return 'cem';
-  const c = Math.floor(n / 100), r = n % 100, p = [];
-  if (c) p.push(CT[c]);
-  if (r) p.push(r < 20 ? UN[r] : DZ[Math.floor(r / 10)] + (r % 10 ? ' e ' + UN[r % 10] : ''));
-  return p.join(' e ');
-}
-
-function porExtenso(n) {
-  if (n === 0) return 'zero';
-  if (n >= 1e9) return String(n).split('').map((d) => UN[+d]).join(' ');
-  const mi = Math.floor(n / 1e6), mil = Math.floor((n % 1e6) / 1000), resto = n % 1000;
-  const partes = [];
-  if (mi) partes.push(mi === 1 ? 'um milhão' : ate999(mi) + ' milhões');
-  if (mil) partes.push(mil === 1 ? 'mil' : ate999(mil) + ' mil');
-  if (resto) partes.push(ate999(resto));
-  if (partes.length > 1) {
-    const ultimo = partes.pop();
-    const val = resto || mil;
-    return partes.join(' ') + (val < 100 || val % 100 === 0 ? ' e ' : ' ') + ultimo;
-  }
-  return partes[0];
-}
-
-function expandirNumeros(t) {
-  return t
-    .replace(/(\d)\.(?=\d{3}(\D|$))/g, '$1')
-    .replace(/(\d+),(\d+)/g, (_, a, b) => porExtenso(+a) + ' vírgula ' + b.split('').map((d) => UN[+d]).join(' '))
-    .replace(/(\d+)\s*%/g, (_, a) => porExtenso(+a) + ' por cento')
-    .replace(/\d+/g, (a) => porExtenso(+a));
-}
-
-
-/* ===== PORTUGUÊS (BR) → FONEMAS IPA no formato do Kokoro =====
-   Conversor por regras (não usa espeak). Aproxima a pronúncia brasileira. */
-const NAS = '\u0303';
-const VOGAIS = 'aeiouáéíóúâêôãõ';
-const FRONTAIS = 'eiéêí';
-const eV = (c) => !!c && VOGAIS.includes(c);
-const em = (set, c) => !!c && set.includes(c);
-const MARCA = { 'á':['a','ac'], 'é':['e','ac'], 'í':['i','ac'], 'ó':['o','ac'], 'ú':['u','ac'],
-                'â':['a','ci'], 'ê':['e','ci'], 'ô':['o','ci'], 'ã':['a','ti'], 'õ':['o','ti'] };
-const CLITICOS = new Set(['a','o','as','os','de','da','do','das','dos','e','em','no','na','nos','nas','que','se','me','te','lhe','ao','aos','com','por','um','uns']);
-const EXCECOES = { 'a':'ɐ', 'o':'u', 'as':'ɐs', 'os':'us', 'e':'i', 'é':'ˈɛ', 'de':'ʤi', 'da':'dɐ', 'do':'du', 'das':'dɐs', 'dos':'dus',
-  'no':'nu', 'na':'nɐ', 'nos':'nus', 'nas':'nɐs', 'que':'ki', 'se':'si', 'me':'mi', 'te':'ʧi', 'lhe':'ʎi', 'ao':'aw', 'aos':'aws',
-  'com':'kõ', 'em':'ẽj̃', 'um':'ũ', 'uns':'ũs', 'por':'poɾ', 'para':'pɐɾɐ', 'pra':'pɾa' };
-
-function ipaVogal(t, papel) {
-  let b;
-  if (t.nas) b = { a:'ɐ'+NAS, e:'e'+NAS, i:'i'+NAS, o:'o'+NAS, u:'u'+NAS }[t.l];
-  else if (t.l === 'a') b = papel === 'pos' ? 'ɐ' : 'a';
-  else if (t.l === 'e') b = papel === 'ton' ? (t.m === 'ac' ? 'ɛ' : 'e') : papel === 'pre' ? 'e' : 'i';
-  else if (t.l === 'o') b = papel === 'ton' ? (t.m === 'ac' ? 'ɔ' : 'o') : papel === 'pre' ? 'o' : 'u';
-  else b = t.l;
-  return b + t.ex;
-}
-
-function palavra(w) {
-  const s = w.toLowerCase().replace(/y/g, 'i');
-  if (EXCECOES[s]) return EXCECOES[s];
-  const n = s.length, T = [];
-  let i = 0;
-  const nasalCoda = (j) => {
-    const c = s[j + 1];
-    if (c !== 'm' && c !== 'n') return false;
-    const d = s[j + 2];
-    return !d || !(eV(d) || d === 'h');
-  };
-  while (i < n) {
-    const c = s[i], nx = s[i + 1], nx2 = s[i + 2], pv = s[i - 1];
-    if (MARCA[c] || 'aeiou'.includes(c)) {
-      const [l, m] = MARCA[c] || [c, ''];
-      const t = { k:'v', l, m, nas:false, ex:'', gl:null };
-      const prev = T[T.length - 1];
-      if ((l === 'i' || l === 'u') && !m && prev && prev.k === 'v' && !prev.gl) {
-        if (!eV(nx)) t.gl = l === 'i' ? 'j' : 'w';
-        else { T.push({ k:'c', p: l === 'i' ? 'j' : 'w' }); i++; continue; }
-      }
-      if (m === 'ti' && l === 'a' && (nx === 'o' || nx === 'e')) { t.nas = true; t.ex = nx === 'o' ? 'ʊ'+NAS : 'j'+NAS; i += 2; T.push(t); continue; }
-      if (m === 'ti' && l === 'o' && nx === 'e') { t.nas = true; t.ex = 'j'+NAS; i += 2; T.push(t); continue; }
-      if (m === 'ti') { t.nas = true; i++; T.push(t); continue; }
-      if (!t.gl && nasalCoda(i)) {
-        t.nas = true;
-        const resto = s.slice(i + 1);
-        if (l === 'e' && /^(m|ns)$/.test(resto)) t.ex = 'j'+NAS;
-        if (l === 'a' && resto === 'm') t.ex = 'ʊ'+NAS;
-        T.push(t); i += 2; continue;
-      }
-      T.push(t); i++; continue;
-    }
-    if (c === 'h') { i++; continue; }
-    if (c === nx && c !== 'r' && c !== 's') { i++; continue; }
-    const P = (p, adv = 1) => { T.push({ k:'c', p, r:c }); i += adv; };
-    switch (c) {
-      case 'c': if (nx === 'h') P('ʃ', 2); else if (em(FRONTAIS, nx)) P('s'); else P('k'); break;
-      case 'ç': P('s'); break;
-      case 'g': if (nx === 'u' && em(FRONTAIS, nx2)) P('ɡ', 2); else if (em(FRONTAIS, nx)) P('ʒ'); else P('ɡ'); break;
-      case 'q': if (nx === 'u') { if (em(FRONTAIS, nx2)) P('k', 2); else P('kw', 2); } else P('k'); break;
-      case 'j': P('ʒ'); break;
-      case 'l': if (nx === 'h') P('ʎ', 2); else if (!eV(nx)) P('w'); else P('l'); break;
-      case 'n': if (nx === 'h') P('ɲ', 2); else P('n'); break;
-      case 'r': if (nx === 'r') P('h', 2); else if (i === 0 || em('nls', pv)) P('h'); else P('ɾ'); break;
-      case 's': if (nx === 's') P('s', 2); else if (nx === 'c' && em(FRONTAIS, nx2)) P('s', 2); else if (eV(pv) && eV(nx)) P('z'); else P('s'); break;
-      case 'x': if (i === 1 && s[0] === 'e' && eV(nx)) P('z'); else P('ʃ'); break;
-      case 'z': P(i === n - 1 ? 's' : 'z'); break;
-      case 'b': case 'd': case 'f': case 'k': case 'm': case 'p': case 't': case 'v': case 'w': P(c); break;
-      default: i++;
-    }
-  }
-  // sílaba tônica
-  const nuc = [];
-  T.forEach((t, ix) => { if (t.k === 'v' && !t.gl) nuc.push(ix); });
-  let tonica = -1;
-  if (!CLITICOS.has(s) && nuc.length) {
-    let k = nuc.findIndex((ix) => T[ix].m === 'ac' || T[ix].m === 'ci');
-    if (k < 0) k = nuc.findIndex((ix) => T[ix].m === 'ti');
-    if (k < 0) k = /(a|e|o|as|es|os|am|em|ens)$/.test(s) ? Math.max(nuc.length - 2, 0) : nuc.length - 1;
-    tonica = nuc[k];
-  }
-  const out = T.map((t, ix) => {
-    if (t.k === 'c') return { c: t.p };
-    if (t.gl) return { c: t.gl };
-    const papel = ix === tonica ? 'ton' : (tonica < 0 || ix > tonica ? 'pos' : 'pre');
-    return { v: ipaVogal(t, papel), st: ix === tonica };
+// ---------- Teclas: event.code do navegador -> keyCode do Android ----------
+const KEYS = (() => {
+  const m = {};
+  for (let i = 0; i < 26; i++) m['Key' + String.fromCharCode(65 + i)] = 29 + i;
+  for (let i = 0; i < 10; i++) m['Digit' + i] = 7 + i;
+  Object.assign(m, {
+    Space: 62, ArrowUp: 19, ArrowDown: 20, ArrowLeft: 21, ArrowRight: 22,
+    Enter: 66, ShiftLeft: 59, ShiftRight: 60, ControlLeft: 113, ControlRight: 114,
+    AltLeft: 57, AltRight: 58, Tab: 61, Escape: 111
   });
-  out.forEach((o, ix) => {
-    const nxt = out[ix + 1];
-    if ((o.c === 't' || o.c === 'd') && nxt && nxt.v && nxt.v[0] === 'i') o.c = o.c === 't' ? 'ʧ' : 'ʤ';
-  });
-  return out.map((o) => o.c ?? ((o.st ? 'ˈ' : '') + o.v)).join('');
+  return m;
+})();
+
+const SHORT = { Space: 'Esp', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→',
+  Enter: 'Ent', ShiftLeft: 'ShiftE', ShiftRight: 'ShiftD', ControlLeft: 'CtrlE', ControlRight: 'CtrlD',
+  AltLeft: 'AltE', AltRight: 'AltD', Tab: 'Tab', Escape: 'Esc' };
+
+function labelOf(k) {
+  const code = Object.keys(KEYS).find(c => KEYS[c] === k) || '?';
+  return SHORT[code] || code.replace('Key', '').replace('Digit', '');
 }
 
-function fonemizar(texto) {
-  const t = expandirNumeros(texto.normalize('NFC')).replace(/-/g, ' ');
-  const toks = t.match(/\p{L}+|[.,!?;:…]/gu) || [];
-  let r = '';
-  for (const k of toks) {
-    if (/^\p{L}/u.test(k)) r += (r ? ' ' : '') + palavra(k);
-    else r += k;
-  }
-  return r;
-}
-
-function dividirTexto(texto, max = 220) {
-  const frases = texto.replace(/\s+/g, ' ').trim().match(/[^.!?…]+[.!?…]*/g) || [];
-  const blocos = [];
-  let atual = '';
-  for (const f of frases) {
-    if (atual && (atual + f).length > max) { blocos.push(atual.trim()); atual = ''; }
-    atual += f;
-  }
-  if (atual.trim()) blocos.push(atual.trim());
-  return blocos;
-}
-
-
-/* ===== ÁUDIO: juntar trechos e gerar WAV ===== */
-const TAXA = 24000;
-
-function juntar(partes, pausa = 0.18) {
-  const gap = Math.round(TAXA * pausa);
-  const total = partes.reduce((n, p) => n + p.length, 0) + gap * Math.max(partes.length - 1, 0);
-  const out = new Float32Array(total);
-  let pos = 0;
-  partes.forEach((p, i) => { out.set(p, pos); pos += p.length + (i < partes.length - 1 ? gap : 0); });
-  return out;
-}
-
-function paraWav(amostras) {
-  const buf = new ArrayBuffer(44 + amostras.length * 2);
-  const v = new DataView(buf);
-  const txt = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  txt(0, 'RIFF'); v.setUint32(4, 36 + amostras.length * 2, true);
-  txt(8, 'WAVE'); txt(12, 'fmt '); v.setUint32(16, 16, true);
-  v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, TAXA, true); v.setUint32(28, TAXA * 2, true);
-  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
-  txt(36, 'data'); v.setUint32(40, amostras.length * 2, true);
-  for (let i = 0; i < amostras.length; i++) {
-    const s = Math.max(-1, Math.min(1, amostras[i]));
-    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-  }
-  return new Blob([buf], { type: 'audio/wav' });
-}
-
-function salvarArquivo(blob, nome) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = nome;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
-
-
-/* ===== MOTOR: modelo Kokoro via transformers.js (roda no aparelho) ===== */
-import { AutoTokenizer, StyleTextToSpeech2Model, Tensor } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
-
-const MODELO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
-const motor = { tok: null, model: null, vozes: new Map() };
-
-async function carregarModelo(aoProgredir) {
-  const arquivos = {};
-  const cb = (p) => {
-    if (p.status !== 'progress' || !p.total) return;
-    arquivos[p.file] = { l: p.loaded, t: p.total };
-    const todos = Object.values(arquivos);
-    aoProgredir(todos.reduce((n, f) => n + f.l, 0) / todos.reduce((n, f) => n + f.t, 0));
-  };
-  motor.tok = await AutoTokenizer.from_pretrained(MODELO, { progress_callback: cb });
-  motor.model = await StyleTextToSpeech2Model.from_pretrained(MODELO, { dtype: 'q8', device: 'wasm', progress_callback: cb });
-}
-
-async function baixarVoz(id) {
-  if (motor.vozes.has(id)) return motor.vozes.get(id);
-  const url = `https://huggingface.co/${MODELO}/resolve/main/voices/${id}.bin`;
-  let cache = null;
-  try { cache = await caches.open('kokoro-vozes'); } catch (e) {}
-  let res = cache && await cache.match(url);
-  if (!res) {
-    res = await fetch(url);
-    if (!res.ok) throw new Error(`voz ${id} não encontrada (${res.status})`);
-    if (cache) await cache.put(url, res.clone()).catch(() => {});
-  }
-  const dados = new Float32Array(await res.arrayBuffer());
-  motor.vozes.set(id, dados);
-  return dados;
-}
-
-async function sintetizar(fonemas, vozId, velocidade) {
-  const { input_ids } = motor.tok(fonemas, { truncation: true });
-  const dados = await baixarVoz(vozId);
-  const nTok = Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
-  const estilo = new Tensor('float32', dados.slice(nTok * 256, nTok * 256 + 256), [1, 256]);
-  const vel = new Tensor('float32', [velocidade], [1]);
-  const { waveform } = await motor.model({ input_ids, style: estilo, speed: vel });
-  return Float32Array.from(waveform.data);
-}
-
-
-/* ===== INTERFACE ===== */
-const $ = (id) => document.getElementById(id);
-const VOZES = [
-  { id: 'pf_dora', nome: 'Dora · feminina' },
-  { id: 'pm_alex', nome: 'Alex · masculina' },
-  { id: 'pm_santa', nome: 'Santa · masculina' },
-];
-const EXEMPLO = 'Olá! Esta é uma voz em português, gerada direto no seu celular. Hoje são 25 de dezembro e o dia está lindo.';
-let ultimoWav = null;
-
-VOZES.forEach((v) => $('voz').append(new Option(v.nome, v.id)));
-
-function status(msg, erro = false) {
-  $('status').textContent = msg;
-  $('status').classList.toggle('erro', erro);
-}
-
-$('texto').addEventListener('input', () => { $('conta').textContent = $('texto').value.length + ' caracteres'; });
-$('vel').addEventListener('input', () => { $('vel-v').textContent = Number($('vel').value).toFixed(2) + 'x'; });
-$('btn-exemplo').onclick = () => { $('texto').value = EXEMPLO; $('texto').dispatchEvent(new Event('input')); };
-
-async function iniciar() {
-  $('btn-carregar').disabled = true;
-  $('barra-wrap').hidden = false;
-  $('carga-msg').textContent = 'Preparando o modelo…';
-  try {
-    await carregarModelo((f) => {
-      $('barra').style.width = (f * 100).toFixed(0) + '%';
-      $('carga-msg').textContent = 'Baixando o modelo… ' + (f * 100).toFixed(0) + '%';
-    });
-    try { localStorage.setItem('kokoro_pt_ok', '1'); } catch (e) {}
-    $('carga').hidden = true;
-    $('estudio').hidden = false;
-  } catch (e) {
-    $('carga-msg').textContent = 'Não consegui carregar: ' + (e.message || e) + '. Confira a internet (na 1ª vez) e tente de novo.';
-    $('btn-carregar').disabled = false;
-  }
-}
-$('btn-carregar').onclick = iniciar;
-
-$('btn-gerar').onclick = async () => {
-  const blocos = dividirTexto($('texto').value);
-  if (!blocos.length) return status('Escreva ou cole um texto primeiro.', true);
-  $('btn-gerar').disabled = true;
-  $('resultado').hidden = true;
-  $('gen-wrap').hidden = false;
-  $('gen').style.width = '0';
-  const fon = blocos.map(fonemizar);
-  $('fonemas').textContent = fon.join('\n');
-  try {
-    const partes = [];
-    for (let i = 0; i < blocos.length; i++) {
-      status(`Gerando trecho ${i + 1} de ${blocos.length}…`);
-      await new Promise((r) => setTimeout(r, 30));
-      partes.push(await sintetizar(fon[i], $('voz').value, Number($('vel').value)));
-      $('gen').style.width = (((i + 1) / blocos.length) * 100) + '%';
-    }
-    ultimoWav = paraWav(juntar(partes));
-    if ($('player').src) URL.revokeObjectURL($('player').src);
-    $('player').src = URL.createObjectURL(ultimoWav);
-    $('resultado').hidden = false;
-    status('Áudio pronto.');
-  } catch (e) {
-    status('Erro ao gerar: ' + (e.message || e), true);
-  } finally {
-    $('btn-gerar').disabled = false;
-    $('gen-wrap').hidden = true;
+// ---------- Armazenamento ----------
+const Store = {
+  load() {
+    try {
+      const raw = (window.Android && Android.loadMappings) ? Android.loadMappings() : localStorage.getItem('km');
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  },
+  save(list) {
+    const json = JSON.stringify(list);
+    if (window.Android && Android.saveMappings) Android.saveMappings(json);
+    try { localStorage.setItem('km', json); } catch (e) {}
   }
 };
 
-$('btn-salvar').onclick = () => salvarArquivo(ultimoWav, 'narracao-' + Date.now() + '.wav');
+// ---------- Estado e tela ----------
+const screenEl = document.getElementById('screen');
+const msg = document.getElementById('msg');
+let list = Store.load();
+let capturing = false;
+let deleteMode = false;
 
-try { if (localStorage.getItem('kokoro_pt_ok')) iniciar(); } catch (e) {}
+function render() {
+  screenEl.innerHTML = '';
+  list.forEach(m => {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.textContent = labelOf(m.k);
+    b.style.left = (m.x * 100) + '%';
+    b.style.top = (m.y * 100) + '%';
+    b.addEventListener('pointerdown', e => {
+      if (deleteMode) { list = list.filter(i => i !== m); render(); return; }
+      b.setPointerCapture(e.pointerId);
+      b.onpointermove = ev => {
+        const r = screenEl.getBoundingClientRect();
+        m.x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+        m.y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        b.style.left = (m.x * 100) + '%';
+        b.style.top = (m.y * 100) + '%';
+      };
+      b.onpointerup = () => { b.onpointermove = null; b.onpointerup = null; };
+    });
+    screenEl.appendChild(b);
+  });
+}
 
+// ---------- Botões ----------
+document.getElementById('add').onclick = () => {
+  capturing = true;
+  msg.textContent = 'Aperte a tecla no teclado...';
+};
+
+document.getElementById('del').onclick = e => {
+  deleteMode = !deleteMode;
+  e.target.textContent = deleteMode ? 'Apagar: SIM' : 'Apagar: não';
+  e.target.classList.toggle('on', deleteMode);
+};
+
+document.getElementById('save').onclick = () => {
+  Store.save(list.map(({ k, x, y }) => ({ k, x, y })));
+  msg.textContent = 'Salvo (' + list.length + ' teclas).';
+};
+
+document.getElementById('img').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    screenEl.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+    screenEl.style.backgroundImage = 'url(' + url + ')';
+  };
+  img.src = url;
+};
+
+document.addEventListener('keydown', e => {
+  if (!capturing) return;
+  e.preventDefault();
+  const k = KEYS[e.code];
+  if (k === undefined) { msg.textContent = 'Essa tecla não é suportada. Tente outra.'; return; }
+  capturing = false;
+  if (list.some(m => m.k === k)) { msg.textContent = 'Essa tecla já está na tela.'; return; }
+  list.push({ k, x: 0.5, y: 0.5 });
+  msg.textContent = 'Tecla ' + labelOf(k) + ' adicionada. Arraste até o lugar certo.';
+  render();
+});
+
+render();
 </script>
 </body>
 </html>
