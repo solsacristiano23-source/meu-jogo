@@ -1,9 +1,0 @@
-// Aldeões, vaca e porco com o modelo, a textura e o passo do jogo. Correm de um lado para o outro da rua.
-import * as THREE from 'three';
-import { Geo,P } from '../atores.js';
-const sobre=fs=>(u,v)=>{let c=null;for(const [d,W] of fs){const i=(v*W+u)*4;if(d[i+3]>127)c=[d[i]/255,d[i+1]/255,d[i+2]/255];}return c;};
-const cx=(px,w,h,d,u,v)=>(f,x,y)=>({f:()=>px(u+d+x,v+d+y),t:()=>px(u+2*d+w+x,v+d+y),d:()=>px(u+d+w+x,v+d+y),e:()=>px(u+x,v+d+y),c:()=>px(u+d+x,v+y),b:()=>px(u+d+w+x,v+y)})[f]();
-export function bicho(tipo,fs,mat){ const px=sobre(fs),root=new THREE.Group(),bx=(pai,w,h,d,topo,u,v,o=[0,0,0],rel=0)=>{const m=new THREE.Mesh(new Geo().caixa(w,h,d,topo,cx(px,w,h,d,u,v),rel).fim(),mat);m.position.set(o[0]*P,o[1]*P,o[2]*P);m.frustumCulled=false;pai.add(m);return m;},j=(x,y,z)=>{const g=new THREE.Group();g.position.set(x*P,y*P,z*P);root.add(g);return g;}; let cab,pernas;
-  if(tipo==='aldeao'){ cab=j(0,24,0);bx(cab,8,10,8,10,0,0);bx(cab,2,4,2,3,24,0,[0,0,5]);bx(cab,8,10,8,10,32,0,[0,0,0],.5); bx(root,8,12,6,24,16,20);bx(root,8,18,6,24,0,38,[0,0,0],.5); const b=j(0,21,1);b.rotation.x=-.75;for(const s of [-1,1])bx(b,4,8,4,2,44,22,[s*6,0,0]);bx(b,8,4,4,-2,40,38); pernas=[-2,2].map(x=>{const g=j(x,12,0);bx(g,4,12,4,0,0,22);return g;}); root.scale.setScalar(.9375); }
-  else { const v=tipo==='vaca',c=j(0,v?17:10,v?-1:0);c.rotation.x=Math.PI/2; if(v)bx(c,12,18,10,9,18,4);else bx(c,10,16,8,8,28,8); cab=j(0,v?20:12,v?8:6); if(v){bx(cab,8,8,6,4,0,0,[0,0,3]);for(const s of [-1,1])bx(cab,1,3,1,5,22,0,[s*4.5,0,3.5]);}else{bx(cab,8,8,8,4,0,0,[0,0,4]);bx(cab,4,3,1,0,16,16,[0,0,8.5]);} const h=v?12:6;pernas=[[-1,-7],[1,-7],[-1,v?6:5],[1,v?6:5]].map(([s,z])=>{const g=j(s*(v?4:3),h,z);bx(g,4,h,4,0,0,16);return g;}); }
-  return Object.assign(root,{anda(f,a,olha=0){pernas.forEach((g,i)=>g.rotation.x=Math.cos(f*.6662+((i===0||i===3)?0:Math.PI))*1.4*a*(tipo==='aldeao'?.6:1));cab.rotation.x=olha;}}); }

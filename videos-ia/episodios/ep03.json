@@ -162,7 +162,15 @@
   "outra:gemini",
   "claude",
   "deepseek",
-  "vovo"
+  "vovo",
+  "alex:jogo_alex",
+  "steve:jogo_steve",
+  "noor:jogo_noor",
+  "kai:jogo_kai",
+  "sunny:jogo_sunny",
+  "makena:jogo_makena",
+  "efe:jogo_efe",
+  "zuri:jogo_zuri"
  ],
  "folga": {
   "ini": 0.25,
