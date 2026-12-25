@@ -1,4 +1,4 @@
-"""Trilha própria: trap sombrio em ré menor com instrumentos GRAVADOS, presa à batida da edit. Cada personagem tem o seu arranjo.
+"""Trilha própria: trap sombrio em ré menor com instrumentos GRAVADOS, presa à batida da edit. Uma levada só, do começo ao fim.
 uso: musica.py tempo.json pasta808 pastaOrquestra saida.wav
 pasta808 = package/TR808WAV de @fluid-music/tr-808; pastaOrquestra = pasta com @minicut/music-samples-1 e -2 (VSCO-2-CE, CC0)"""
 import sys,json,re,glob,subprocess,wave,numpy as np
@@ -41,55 +41,70 @@ TEMA=[[(0,62,3),(3,65,3),(6,69,3),(9,70,2),(11,69,3),(14,65,2)],[(0,65,3),(3,62,
  [(0,74,6),(6,77,2),(8,76,3),(11,74,3),(14,69,2)],[(0,70,6),(6,74,3),(9,72,1),(10,70,6)],[(0,67,4),(4,70,3),(7,69,1),(8,67,4),(13,64,1),(14,65,2)],[(0,64,6),(8,61,8)]]
 HARM=[(38,(50,57,65)),(34,(46,53,62)),(31,(43,55,62)),(33,(45,52,61))]
 sw=lambda i:i*q+(.018 if i%2 else 0)   # balanço: a semicolcheia fraca atrasa
-def quem(t):
-    r='n'
-    for k in 'gdmck':
-        if t>=F[k]-B*1.2:r=k
-    return r
-ant=None
-for c in range(-int(V/B/4)-1,5):
-    t=V+c*4*B;w='E' if c>=0 else quem(t);r,ac=HARM[c%4];tm=TEMA[c%8];fim=c==-1;viradaS=not fim and c<0 and quem(t+4*B)!=w;lim=12 if fim else 16
-    # piano: acorde arpejado de leve + tema
+# uma música só: a mesma levada do começo ao fim, que vai ganhando camadas a cada 8 compassos (não segue quem fala). A fala do Grok é o último bloco, a edit é o refrão
+C0=-int(V/B/4)-1
+def viu(m):return m-12 if m>79 else m
+def inverso(m,t,d,v):x=nota('piano',m,d*1.6,sol=.05)[:int(d*SR)][::-1].copy();x*=np.linspace(0,1,len(x))[:,None]**1.7;poe('piano',x,t-len(x)/SR,v,-.1)
+VIRADA=[((13,'c',.30),(14,'c',.42),(15,'c',.36)),((12,'c',.34),(13.5,'c',.22),(14,'p',.40),(15,'c',.45)),((14,'c',.25),(14.5,'c',.32),(15,'c',.40),(15.5,'c',.48)),((10,'c',.20),(13,'p',.35),(15,'c',.42))]
+BUMBOS=[(0,6,10),(0,3,6,10,11),(0,7,10),(0,3,10,14)]
+for c in range(C0,5):
+    t=V+c*4*B;r,ac=HARM[c%4];tm=TEMA[c%8];bl=(c+40)//8;fim=c==-1;lim=12 if fim else 16
+    w='E' if c>=0 else 'k' if c>=-8 else 'i' if t<2.2 else 'b';prim=w=='b' and t-4*B<2.2;cheio=w in'kE'
+    vazio=w=='b' and c in(-33,-21)          # a batida some um instante, longe das trocas de personagem
+    # piano: a mão esquerda rola o acorde, a direita fica um fio atrás da batida
     if w!='E':
-        for k,m in enumerate(ac):toca('piano','piano',m,t+k*.016,3.6*B,.42 if w in'nc' else .30,-.2)
-        if w=='g':[toca('piano','piano',ac[1+(i//4)%2],t+sw(i),.25,.30,-.2) for i in(4,8,12)]
-    if w!='n' or c%2:
-        for i,m,d in tm:
-            if i>=lim or(w in'gm' and R.random()<.12):continue
-            if w in 'ngck':toca('piano','piano',m+(12 if w=='g' else 0),t+sw(i),d*q+.35,{'n':.5,'g':.50,'c':.62,'k':.55}[w],.15,sol=.3)
-            if w=='d':toca('piano','piano',m+12,t+sw(i),.5,.52,.2,sol=.3);toca('spic','spic',m-12,t+sw(i),.3,.35,-.3)
-            if w=='m':toca('cordas','viol',m+12,t+sw(i),d*q,.40,.25,adi=.05);toca('piano','piano',m+12,t+sw(i),.4,.35,-.1)
-            if w=='E':toca('metal','trom',m-12,t+sw(i),d*q,.75,-.15,.004,adi=.02);toca('metal','trompa',m,t+sw(i),d*q,.55,.2,.004,adi=.03);toca('piano','piano',m+12,t+sw(i),.6,.6,.1,.003,sol=.3)
-    # cordas longas e curtas
-    if w in 'nckE':[toca('cordas','cello',m,t,4*B,.34 if w!='E' else .45,p,adi=.07,sol=.5) for m,p in zip(ac,(-.3,0,.3))]
-    if w in 'kE':[toca('cordas','viol',m+12,t,4*B,.22,p,adi=.07,sol=.5) for m,p in zip(ac[1:],(-.4,.4))]
-    if w in 'dkE':
-        pd={'d':(0,3,6,10,12),'k':(0,2,3,6,8,10,11,14),'E':range(16)}[w]
-        for i in pd:
-            if i<lim:toca('spic','spic',r+12+(12 if i%8 in(3,6) else 0),t+sw(i),.22,(.75 if i%4==0 else .48),-.25,.005);w=='E' and toca('spic','spicF',ac[1]+12*(i%4==2),t+sw(i),.2,.42,.35,.005)
-    if w=='k':[toca('metal','trom',m,t+sw(i),d*q,.50,-.1,.005,adi=.03) for i,m,d in((0,r,5),(6,r+12,2),(10,r,5)) if i<lim and m>33];toca('metal','tuba',r,t,3*B,.55,.1,adi=.03,sol=.3)
-    if w=='E':toca('metal','tuba',r,t,3.5*B,.7,.1,adi=.03,sol=.3)
-    # bateria: meio tempo nas falas, cheia no Grok e na edit
-    K={'n':(),'g':(0,7,10),'d':(0,3,10),'m':(0,6,8,14),'c':(0,),'k':(0,3,6,10,11) if c%2 else (0,6,10),'E':(0,3,6,8,11,14) if c%2 else (0,3,6,10,12)}[w]
-    for i in K:
-        if i<lim:poe('bumbo',kick,t+sw(i),R.uniform(.85,1),0,.003);poe('baixo',g808(r if r>=33 else r+12,min(4.5,lim-i)*q,{'k':2.6,'E':4.5}.get(w,1.6),r+12 if i==10 else None),t+sw(i),{'k':.8,'E':.95}.get(w,.6))
-    if w not in 'nc' and not fim:
-        poe('perc',clap,t+sw(8),.62,.05,.004);poe('perc',caixa,t+sw(8),.45,-.05,.003)
+        for k,m in enumerate(ac):toca('piano','piano',m,t+.006+k*R.uniform(.012,.024),3.5*B,R.uniform(.30,.40),-.2)
+        if c%4 in(1,3) and w!='i':toca('piano','piano',ac[2],t+sw(10),1.2*B,.26,-.2);toca('piano','piano',ac[1],t+sw(10)+.014,1.2*B,.24,-.2)
+    for n,(i,m,d) in enumerate(tm):
+        if i>=lim or(w=='i' and c==C0):continue
+        forca=.44+.16*(m-60)/17+(.06 if i%4==0 else 0)          # sobe a melodia, aperta mais
+        if w!='E':
+            atras=R.uniform(.006,.020)
+            if w!='i' and n in(2,4) and R.random()<.38:toca('piano','piano',m-1,t+sw(i)-.055,.07,forca*.55,.15,sol=.05)      # apojatura
+            toca('piano','piano',m,t+sw(i)+atras,d*q+.35,forca,.15,.005,sol=.3)
+            if bl%2 and i%8==0:toca('piano','piano',m+12,t+sw(i)+atras+.008,d*q+.2,forca*.55,.2,sol=.3)                       # oitava solta
+        else:toca('metal','trom',m-12,t+sw(i),d*q,.75,-.15,.004,adi=.02);toca('metal','trompa',m,t+sw(i),d*q,.55,.2,.004,adi=.03);toca('piano','piano',m+12,t+sw(i),.6,.6,.1,.003,sol=.3)
+    if w=='b' and c%4==3:                                     # recorte: o fim da frase repetido em pedacinhos, como sample cortado
+        m=tm[-1][1]+12 if tm[-1][1]<68 else tm[-1][1]
+        if c%8==3:[toca('piano','piano',m,t+(12+k*.75)*q,.075,.42-.05*k,.3-.2*k,.001,sol=.02) for k in range(5)]
+    if c%4==0 and w!='i':inverso(ac[2]+12,t,1.5*B,.30)
+    # resposta: violoncelo ou trompa completam a frase do piano
+    if w!='E' and w!='i':
+        resp={1:((12,65,2),(14,64,2)),3:((10,69,2),(12,67,2),(14,64,2)),5:((8,58,3),(11,60,2),(13,62,3)),7:((8,61,3),(11,64,2),(13,61,3))}.get(c%8,())
+        for i,m,d in resp:
+            if i<lim:toca('cordas' if bl%2 else 'metal','cello' if bl%2 else 'trompa',m,t+sw(i),d*q,.42 if bl%2 else .20,-.25,.008,adi=.05,sol=.25)
+    [toca('cordas','cello',m,t,4*B,.45 if w=='E' else .34 if cheio else .25,p,adi=.07,sol=.5) for m,p in zip(ac,(-.3,0,.3))]
+    if cheio or bl%2==0 and w=='b':[toca('cordas','viol',m+12,t,4*B,.22 if cheio else .10,p,adi=.07,sol=.5) for m,p in zip(ac[1:],(-.4,.4))]
+    if w!='i':
+        for i in(range(16) if w=='E' else (0,2,3,6,8,10,11,14) if cheio or c%2 else (0,3,6,8,11,14)):
+            if i<lim and not(vazio and i>=8):toca('spic','spic',r+12+(12 if i%8 in(3,6) else 0),t+sw(i),.22,(.75 if i%4==0 else .48)*(1 if cheio else .62),-.25,.007);w=='E' and toca('spic','spicF',ac[1]+12*(i%4==2),t+sw(i),.2,.42,.35,.005)
+        g_=1 if cheio else .55
+        if w!='E':[toca('metal','trom',m,t+sw(i),d*q,.50*g_,-.1,.007,adi=.03) for i,m,d in((0,r,5),(6,r+12,2),(10,r,5)) if i<lim and m>33 and(cheio or i!=6 or c%2)]
+        toca('metal','tuba',r,t,(3.5 if w=='E' else 3)*B,.7 if w=='E' else .55*g_,.1,adi=.03,sol=.3)
+    # bateria: caixa arrasta um tiquinho, fantasmas, viradas que não se repetem
+    K=() if w=='i' else ((0,3,6,8,11,14) if c%2 else (0,3,6,10,12)) if w=='E' else BUMBOS[(c+bl)%4]
+    for n,i in enumerate(K):
+        if i<lim and not(vazio and i>=6):
+            poe('bumbo',kick,t+sw(i),R.uniform(.80,1),0,.004);prox=min([k for k in K if k>i]+[lim])
+            poe('baixo',g808(r if r>=33 else r+12,min(5,prox-i+.6)*q,{'k':2.6,'E':4.5}.get(w,2.2),(r+12 if r>=33 else r+24) if(i==10 and c%2) else None),t+sw(i),{'k':.8,'E':.95}.get(w,.68))
+    if w!='i':
+        if not fim and not vazio:poe('perc',clap,t+sw(8)+.010,R.uniform(.55,.65),.05,.005);poe('perc',caixa,t+sw(8)+.004,.45,-.05,.004)
         if w=='E':poe('perc',caixa,t+sw(4),.3);poe('perc',clap,t+sw(12),.4)
-        if c%4==3:poe('perc',caixa,t+sw(15),.28)
-    if w=='c':poe('perc',g8('RS/RS'),t+sw(8),.35,.2)
-    if w!='n':
-        i=0
+        for i in(3,5,7,11,13):
+            if i<lim and not vazio and R.random()<.30:poe('perc',caixa[:int(.09*SR)],t+sw(i),R.uniform(.05,.11),-.1,.008)       # nota fantasma
+        if c%4==3 and not fim:[poe('perc',caixa if x=='c' else clap,t+i*q+.004,v*(1 if cheio else .8),.1*k-.15,.006) for k,(i,x,v) in enumerate(VIRADA[(c//4)%4])]
+        if c%4==1:poe('perc',g8('RS/RS'),t+sw(14),.30,.35,.006)
+        rolo=R.choice([6,14,99]) if c%2 else 99;i=0
         while i<lim:
-            v={'c':.16}.get(w,.30)*(1 if i%4==0 else .7)*R.uniform(.7,1.15)
-            if w in'mkE' and i in(6,14) and R.random()<.5:[poe('perc',hat,t+(i+j/3)*q,v*(.6+.2*j),.3) for j in range(6)]
-            elif i%2==0 or(w in'kE' and R.random()<.3):poe('perc',hat,t+sw(i),v,.3,.004)
-            i+=1 if w in'kE' else 2
-        if w in'mkE' and not fim:poe('perc',oh*np.linspace(1,0,len(oh))[:,None],t+sw(10),.22,-.3)
-    if w!=ant and c>-40:poe('prato',prato,t,.22 if w not in'kE' else .55);w in'kE' and poe('bumbo',bd[0],t,.9)
+            if vazio and i>=10:break
+            v=.30*(1 if i%4==0 else .68)*R.uniform(.65,1.2)
+            if i==rolo:n=int(R.choice([3,4]));[poe('perc',hat,t+(i+2*j/n/1.0*.5)*q,v*(.55+.18*j),.3) for j in range(n)]
+            elif i%2==0 and R.random()<.95 or R.random()<(.30 if cheio else .16):poe('perc',hat,t+sw(i),v,.3+R.uniform(-.08,.08),.006)
+            i+=1
+        if not fim and c%2:poe('perc',oh*np.linspace(1,0,len(oh))[:,None],t+sw(R.choice([10,14])),.22,-.3,.005)
+    if prim or w in'kE' and c in(-8,0):poe('prato',prato,t,.30 if prim else .55);poe('bumbo',bd[0],t,.5 if prim else .9)
+    elif w=='b' and c%8==0:poe('prato',prato,t,.20)
     if w=='E' and c==2:poe('bumbo',bd[-1],t,.7);poe('prato',prato,t,.4)
-    if viradaS and w!='n':[poe('perc',caixa,t+sw(i),.18+.07*k) for k,i in enumerate((12,13,14,15))]
-    ant=w
 # respiro antes da edit: tudo para e a caixa puxa; metais crescem
 rv=prato[:int(B*SR)][::-1]*np.linspace(0,1,int(B*SR))[:,None]**2;poe('prato',rv,V-B,1.0);[poe('perc',caixa,V-B+i*B/6,.2+.09*i) for i in range(6)]
 # entrada do Grok: um golpe grave logo no começo da fala, na batida
