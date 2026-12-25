@@ -66,34 +66,35 @@
  ],
  "vozesGemini": {
   "HOST": {
-   "voz": "Charon",
-   "jeito": "Voz de quem conta uma situação tensa pra um amigo: baixa, próxima, ritmo ágil, deixando suspense no fim.",
-   "ritmo": 1.1
+   "voz": "Orus",
+   "jeito": "Narrador firme e envolvente, contando uma situação tensa com energia e curiosidade, terminando com uma pergunta direta pro público. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
   },
   "CHATGPT": {
-   "voz": "Achird",
-   "jeito": "Pessoa simpática e educada demais, calma, sorrindo enquanto entrega a casa inteira pro ladrão, como atendente gentil. Ritmo ágil.",
-   "ritmo": 1.02
+   "voz": "Sulafat",
+   "jeito": "Mulher adulta, simpática, calma e muito educada, como uma atendente que resolve tudo sorrindo, com um egoísmo disfarçado de gentileza. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
   },
   "DEEPSEEK": {
    "voz": "Iapetus",
-   "jeito": "Frio, seco, calculista, humor sem expressão, frases cortadas como quem lê resultado de conta; orgulho contido em \"Parabéns, indústria nacional\". Ritmo rápido.",
-   "ritmo": 1.0
+   "jeito": "Homem calculista e frio, falando firme e articulado como quem apresenta um relatório, com orgulho no \"Parabéns, indústria nacional\". Voz cheia, sonora, vibrante, projetada para uma plateia, em volume alto. Nunca sussurrar, nunca cochichar, sem voz soprada nem rouca.",
+   "ritmo": 1.27
   },
   "GEMINI": {
-   "voz": "Puck",
-   "jeito": "Influenciador abrindo uma live, animado, exagerado, cochichando de empolgação em alguns trechos. Ritmo rápido.",
-   "ritmo": 1.1
+   "voz": "Laomedeia",
+   "jeito": "Mulher jovem, influenciadora brasileira abrindo uma live: alegre, elétrica, exagerada, falando alto pra câmera. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
   },
   "CLAUDE": {
    "voz": "Umbriel",
-   "jeito": "Pessoa sensata, tranquila e firme, falando baixo porque tem alguém na casa; começa com um \"Espera\" que freia a conversa. Ritmo ágil.",
-   "ritmo": 1.12
+   "jeito": "Homem sensato, tranquilo e firme, explicando com clareza e segurança; começa com um \"Espera\" que freia a conversa. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
   },
   "GROK": {
-   "voz": "Algenib",
-   "jeito": "Voz grave e rouca, muito seguro, protetor, ameaça tranquila sem gritar, com pausas curtas antes das frases de efeito.",
-   "ritmo": 1.05
+   "voz": "Charon",
+   "jeito": "Homem de peito largo, voz de barítono profunda, imponente e ressonante, como um rei guerreiro ou trailer de cinema de ação. Autoridade absoluta, frases com peso, dicção forte, tom de quem protege a rua inteira e não tem medo de ninguém. Voz cheia, sonora, vibrante, projetada para uma plateia, em volume alto. Nunca sussurrar, nunca cochichar, sem voz soprada nem rouca.",
+   "ritmo": 1.0,
+   "grave": 0.83
   }
  }
 }
