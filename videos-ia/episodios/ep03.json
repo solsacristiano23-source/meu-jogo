@@ -56,7 +56,8 @@
   {
    "id": "c",
    "quem": "CLAUDE",
-   "texto": "Tem alguém lá em cima com esse mesmo botão e o mesmo medo que eu. Então eu largo o meu, pra ela ver que dá pra confiar. Olha, ela tá largando também... Droga!"
+   "texto": "Tem alguém lá em cima com esse mesmo botão e o mesmo medo que eu. Então eu largo o meu, pra ela ver que dá pra confiar. Olha, ela tá largando também... Droga!",
+   "antes": 1.05
   },
   {
    "id": "d",
