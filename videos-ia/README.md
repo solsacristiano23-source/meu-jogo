@@ -55,3 +55,6 @@ Créditos para a descrição do vídeo:
 ## Outro idioma e legenda
 - `episodios/ep02_en.json`: versão em inglês. `idioma: en` troca o pedido de voz, `marcas` liga cada palavra que comanda a animação à palavra equivalente, `legenda: true` mostra uma palavra por vez (Montserrat, licença OFL em `midia/`).
 - `./fazer2.sh ep02_en` gera `prontos/ep02_en.mp4`.
+
+## Foto do canal
+- `node src/canal.mjs quadrada.png redonda.png` (com `MODULOS`).
