@@ -1,10 +1,10 @@
 // Personagens pixel a pixel (camada externa em relevo), rosto animado e Creeper.
 import * as THREE from 'three';
 import { hash } from './mundo.js';
-const P=1/16;
+export const P=1/16;
 const rgb=h=>[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255];
 const vari=(h,x,y,s,f=.09)=>{ const k=1+(hash(x,y,s)-.5)*2*f; return rgb(h).map(v=>Math.min(1,v*k)); };
-class Geo { constructor(){this.p=[];this.n=[];this.c=[];this.i=[];}
+export class Geo { constructor(){this.p=[];this.n=[];this.c=[];this.i=[];}
   quad(a,b,c,d,n,col){ const o=this.p.length/3; this.p.push(...a,...b,...c,...d); for(let k=0;k<4;k++){this.n.push(...n);this.c.push(...col);} this.i.push(o,o+1,o+2,o,o+2,o+3); }
   cubo(x0,y0,z0,x1,y1,z1,col){ this.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],col);this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],col);this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],col);this.quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],col);this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],col);this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],col); }
   // caixa w,h,d (px) centrada em x/z, topo em y=topo; cor(face,x,y)->[r,g,b]|null; rel>0 = relevo

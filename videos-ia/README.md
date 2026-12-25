@@ -10,3 +10,11 @@ O título, os textos de "morte" e os gestos ficam em `src/filme.js` (`interfaceT
 
 Texturas: jogo Minecraft (Mojang), baixadas pelo pacote npm `minecraft-assets`; não ficam neste repositório.
 Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
+
+## Versão nova: só jogadores (imagens)
+
+`node src/imagens.mjs pasta` gera os quadros de `src/cenas.js`: sem narrador e sem texto, com o painel de logos e um círculo vermelho em quem fala.
+
+- `skins/*.png` skins 64x64 desenhadas por `src/skins.py`; servem no próprio Minecraft. `jogador.js` é o modelo e os movimentos.
+- Personalidades: Grok é o fodão que protege a galera; Claude age como uma pessoa normal; DeepSeek é patriota; ChatGPT é animado e tem plano para tudo; Gemini é curioso e confia em tudo que pesquisa.
+- `logos/` marcas das empresas (pacote npm `@lobehub/icons-static-svg`).
