@@ -19,7 +19,7 @@ def banco(padrao):
         m=re.search(r'_([A-G]#?)(-?\d)_',f);k=NT[m[1]]+12*(int(m[2])+2) if m else 21+2*int(re.search(r'_(\d+)\.wav',f)[1]);d.setdefault(k,[]).append(f)
     assert d,padrao;return d
 I={'piano':banco('Upright Piano/Player*_0[0-3]?.wav'),'spic':banco('spic_*_v2_*.wav'),'spicF':banco('spic_*_v1_*.wav'),'cello':banco('susvib_*_v1_*.wav'),'viol':banco('VlnEns*_v1.wav'),'trom':banco('tenortbn*_v2_*.wav'),'tuba':banco('Tuba3*_v2_*.wav'),'trompa':banco('MOHorn*_v2_*.wav')}
-P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato','voz','anjo','violino')}
+P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato','voz','anjo','violino','sobe')}
 def poe(p,x,t,v=1,pan=0,solto=0):
     i=int((t+R.normal(0,solto))*SR)
     if i<0:x=x[-i:];i=0
@@ -48,7 +48,7 @@ def inverso(m,t,d,v):x=nota('piano',m,d*1.6,sol=.05)[:int(d*SR)][::-1].copy();x*
 VIRADA=[((13,'c',.30),(14,'c',.42),(15,'c',.36)),((12,'c',.34),(13.5,'c',.22),(14,'p',.40),(15,'c',.45)),((14,'c',.25),(14.5,'c',.32),(15,'c',.40),(15.5,'c',.48)),((10,'c',.20),(13,'p',.35),(15,'c',.42))]
 BUMBOS=[(0,6,10),(0,3,6,10,11),(0,7,10),(0,3,10,14)]
 for c in range(C0,5):
-    t=V+c*4*B;r,ac=HARM[c%4];tm=TEMA[c%8];bl=(c+40)//8;fim=c==-1;lim=12 if fim else 16
+    t=V+c*4*B;r,ac=HARM[c%4];tm=TEMA[c%8];bl=(c+40)//8;fim=c==-1;lim=12 if fim else 16;ten=-4<=c<0
     w='E' if c>=0 else 'k' if c>=-8 else 'i' if t<2.2 else 'b';prim=w=='b' and t-4*B<2.2;cheio=w in'kE'
     vazio=w=='b' and c in(-33,-21)          # a batida some um instante, longe das trocas de personagem
     # piano: a mão esquerda rola o acorde, a direita fica um fio atrás da batida
@@ -56,7 +56,7 @@ for c in range(C0,5):
         for k,m in enumerate(ac):toca('piano','piano',m,t+.006+k*R.uniform(.012,.024),3.5*B,R.uniform(.30,.40),-.2)
         if c%4 in(1,3) and w!='i':toca('piano','piano',ac[2],t+sw(10),1.2*B,.26,-.2);toca('piano','piano',ac[1],t+sw(10)+.014,1.2*B,.24,-.2)
     for n,(i,m,d) in enumerate(tm):
-        if i>=lim or(w=='i' and c==C0):continue
+        if i>=lim or(w=='i' and c==C0) or(ten and c>=-2):continue
         forca=.44+.16*(m-60)/17+(.06 if i%4==0 else 0)          # sobe a melodia, aperta mais
         if w!='E':
             atras=R.uniform(.006,.020)
@@ -69,7 +69,7 @@ for c in range(C0,5):
         if c%8==3:[toca('piano','piano',m,t+(12+k*.75)*q,.075,.42-.05*k,.3-.2*k,.001,sol=.02) for k in range(5)]
     if c%4==0 and w!='i':inverso(ac[2]+12,t,1.5*B,.30)
     # resposta: violoncelo ou trompa completam a frase do piano
-    if w!='E' and w!='i':
+    if w!='E' and w!='i' and not ten:
         resp={1:((12,65,2),(14,64,2)),3:((10,69,2),(12,67,2),(14,64,2)),5:((8,58,3),(11,60,2),(13,62,3)),7:((8,61,3),(11,64,2),(13,61,3))}.get(c%8,())
         for i,m,d in resp:
             if i<lim:toca('cordas' if bl%2 else 'metal','cello' if bl%2 else 'trompa',m,t+sw(i),d*q,.42 if bl%2 else .20,-.25,.008,adi=.05,sol=.25)
@@ -82,16 +82,16 @@ for c in range(C0,5):
         if w!='E':[toca('metal','trom',m,t+sw(i),d*q,.50*g_,-.1,.007,adi=.03) for i,m,d in((0,r,5),(6,r+12,2),(10,r,5)) if i<lim and m>33 and(cheio or i!=6 or c%2)]
         toca('metal','tuba',r,t,(3.5 if w=='E' else 3)*B,.7 if w=='E' else .55*g_,.1,adi=.03,sol=.3)
     # bateria: caixa arrasta um tiquinho, fantasmas, viradas que não se repetem
-    K=() if w=='i' else ((0,3,6,8,11,14) if c%2 else (0,3,6,10,12)) if w=='E' else BUMBOS[(c+bl)%4]
+    K=() if w=='i' else ((0,3,6,8,11,14) if c%2 else (0,3,6,10,12)) if w=='E' else {-4:(0,4,8,12),-3:(0,4,8,12),-2:(0,2,4,6,8,10,12,14),-1:()}[c] if ten else BUMBOS[(c+bl)%4]
     for n,i in enumerate(K):
         if i<lim and not(vazio and i>=6):
             poe('bumbo',kick,t+sw(i),R.uniform(.80,1),0,.004);prox=min([k for k in K if k>i]+[lim])
-            poe('baixo',g808(r if r>=33 else r+12,min(5,prox-i+.6)*q,{'k':2.6,'E':4.5}.get(w,2.2),(r+12 if r>=33 else r+24) if(i==10 and c%2) else None),t+sw(i),{'k':.8,'E':.95}.get(w,.68))
+            if not ten or c==-4 and i==0:poe('baixo',g808(r if r>=33 else r+12,min(5,prox-i+.6)*q,{'k':2.6,'E':4.5}.get(w,2.2),(r+12 if r>=33 else r+24) if(i==10 and c%2) else None),t+sw(i),{'k':.8,'E':.95}.get(w,.68))
     if w!='i':
-        if not fim and not vazio:poe('perc',clap,t+sw(8)+.010,R.uniform(.55,.65),.05,.005);poe('perc',caixa,t+sw(8)+.004,.45,-.05,.004)
+        if not fim and not vazio and not ten:poe('perc',clap,t+sw(8)+.010,R.uniform(.55,.65),.05,.005);poe('perc',caixa,t+sw(8)+.004,.45,-.05,.004)
         if w=='E':poe('perc',caixa,t+sw(4),.3);poe('perc',clap,t+sw(12),.4)
         for i in(3,5,7,11,13):
-            if i<lim and not vazio and R.random()<.30:poe('perc',caixa[:int(.09*SR)],t+sw(i),R.uniform(.05,.11),-.1,.008)       # nota fantasma
+            if i<lim and not vazio and not ten and R.random()<.30:poe('perc',caixa[:int(.09*SR)],t+sw(i),R.uniform(.05,.11),-.1,.008)       # nota fantasma
         if c%4==3 and not fim:[poe('perc',caixa if x=='c' else clap,t+i*q+.004,v*(1 if cheio else .8),.1*k-.15,.006) for k,(i,x,v) in enumerate(VIRADA[(c//4)%4])]
         if c%4==1:poe('perc',g8('RS/RS'),t+sw(14),.30,.35,.006)
         rolo=R.choice([6,14,99]) if c%2 else 99;i=0
@@ -123,10 +123,10 @@ FR={0:[(6,69),(2,70),(4,69),(4,65),(10,62)],4:[(8,74),(8,69),(12,70)],2:[(12,67)
 for c in range(C0,0):
     t=V+c*4*B;ch=c>=-8;bl=(c+40)//8
     if t<2.2:continue
-    if c%8 in((0,4) if not ch else (0,2,4)):
+    if c<-4 and c%8 in((0,4) if not ch else (0,2,4)):
         k=(c//2)%len(VOG);poev(FR[c%8],t,1 if not ch else 1.25,-.1,k)
         if bl%2 or ch:poev([(d,m-12 if m>66 else m-5 if m in(65,62) else m) for d,m in FR[c%8][:1]]+[(d,m-12) for d,m in FR[c%8][1:]],t+.012,.45,.3,(k+3)%len(VOG))
-    if c%4==3 and c!=-1:                       # recortes curtos de "ah", como sample
+    if c%4==3 and c<-4:                       # recortes curtos de "ah", como sample
         for j,(i,m) in enumerate(((10,69),(11.5,69),(13,73),(14.5,69)) if bl%2 else ((8,64),(10,69),(13,73))):poev([(1.0,m)],t+i*q,.8,(-.35,.35)[j%2],j%3)
 # refrão na edit: coro de três vozes, na frente
 L1=[(4,69),(12,74),(6,74),(2,72),(8,70)];L2=[(6,70),(4,67),(6,70),(8,69),(10,73)]
@@ -153,11 +153,35 @@ def violino(notas,t,v,pan=.25):
 def uniform(a,j):h=np.ones(j)/j;return np.convolve(np.pad(a,(j//2,j-1-j//2),mode='edge'),h,'valid')
 VI={2:[(6,74),(2,72),(9,70),(9,69),(6,73)],6:[(6,79),(2,77),(8,74),(8,76),(2,74),(6,73)]}
 for c in range(C0,0):
-    if c%8 in VI and V+c*4*B>1.0:violino(VI[c%8] if c!=-2 else VI[6][:5],V+c*4*B,1.0 if c<-8 else 1.15)
+    if c%8 in VI and V+c*4*B>1.0 and c<-4:violino(VI[c%8],V+c*4*B,1.0 if c<-8 else 1.15)
 violino([(8,69),(8,70)],V+C0*4*B if V+C0*4*B>=0 else .05,.8)
 violino([(8,81),(8,77),(6,82),(2,81),(8,77)],V,1.7);violino([(8,79),(6,74),(2,77),(8,76),(10,73)],V+8*B,1.7)
-# respiro antes da edit: tudo para e a caixa puxa; metais crescem
-rv=prato[:int(B*SR)][::-1]*np.linspace(0,1,int(B*SR))[:,None]**2;poe('prato',rv,V-B,1.0);[poe('perc',caixa,V-B+i*B/6,.2+.09*i) for i in range(6)]
+# a subida: caixa que dobra de velocidade, coro e violino escalando nota por nota até a dominante, pratos ao contrário cada vez maiores
+S0=V-16*B;FIM=V-.5*B                              # meio tempo de silêncio total antes da queda
+cres=lambda t:np.clip((t-S0)/(FIM-S0),0,1)
+def rufo(a,b,passo):
+    x=a
+    while x<b-1e-6:
+        k=cres(x);poe('sobe',tom(caixa,1+.35*k)[:int(.16*SR)],x,(.16+.75*k**1.4)*R.uniform(.85,1.08)*(1.12 if round((x-a)/passo)%4==0 else .9),R.uniform(-.12,.12),.003);x+=passo
+rufo(S0,V-12*B,B);rufo(V-12*B,V-8*B,B/2);rufo(V-8*B,V-4*B,B/4);rufo(V-4*B,V-2*B,B/4);rufo(V-2*B,FIM,B/8)
+[poe('sobe',clap,S0+i*B,.25+.5*cres(S0+i*B),.05) for i in range(1,15,2)]
+def prato_inv(fim,d,v):
+    L=int(d*SR);x=np.pad(prato,((0,max(0,L-len(prato))),(0,0)))[:L][::-1]*np.linspace(0,1,L)[:,None]**1.6;poe('sobe',x,fim-L/SR,v)
+prato_inv(V-8*B,3*B,.55);prato_inv(V-4*B,3*B,.75);prato_inv(FIM,3.6*B,1.5)
+ESC=[62,64,65,67,69,70,73,76]
+for of,v,k,pn in((0,1.0,3,-.2),(12,.55,0,.35),(-12+7,.0,2,0)):
+    if not v:continue
+    y=canto([(8*q,m+of if m+of<84 else m) for m in ESC[:-1]]+[(6*q,ESC[-1]+(0 if of==0 else 5))],k)[:int((FIM-S0)*SR)];y=y*(.18+.95*np.linspace(0,1,len(y))**1.5);y[-900:]*=np.linspace(1,0,900);poe('sobe',np.stack([y,y],1),S0,v*2.6,pn)
+for i in range(62):                              # tremolo das cordas
+    m=ESC[min(7,i//8)];t_=S0+i*q
+    if t_<FIM-.05:poe('sobe',nota('spicF' if i%2 else 'spic',m,.16,.05)[:int(.2*SR)],t_,(.12+.62*cres(t_)**1.2)*(1.15 if i%4==0 else .9),.25 if i%2 else -.25,.004)
+for a,(n1_,n2_) in enumerate(((74,76),(77,79),(81,82),(85,88))):
+    L=[(8,n1_),(8 if a<3 else 5.5,n2_)];violino(L,S0+a*4*B,.55+.42*a,.1)
+for i,v in((0,.35),(4,.45),(8,.6),(10,.65),(12,.8),(13,.85),(14,.95)):poe('sobe',bd[i%2],S0+i*B,v*.9)
+# miniexpectativas ao longo da música: um prato ao contrário respira antes de cada bloco
+for c in(-40,-32,-24,-16,-8):prato_inv(V+c*4*B,2.2*B,.30 if c>-40 else .5)
+# a queda: bumbo sinfônico, grave que despenca, prato
+[poe('bumbo',x,V,1.1) for x in bd[:2]];tq=np.arange(int(1.6*SR))/SR;quedas=np.sin(2*np.pi*np.cumsum(34+70*np.exp(-tq*5))/SR)*np.exp(-tq*1.7);poe('baixo',(np.tanh(quedas*2.2)*np.minimum(1,np.arange(len(tq),0,-1)/2000))[:,None]*np.ones(2),V,1.1);poe('prato',prato,V,.8)
 # entrada do Grok: um golpe grave logo no começo da fala, na batida
 gk=V-round((V-F['k'])/B)*B;poe('bumbo',bd[-1],gk,.8);toca('metal','tuba',38,gk,2*B,.7,sol=.4)
 # mistura: fita velha no piano (afinação que balança), bumbo abre espaço, sala, cola
@@ -173,5 +197,9 @@ for k_ in(1,2,3):z=int(k_*3*q*SR);eco[z:]+=vz[:-z,::(-1 if k_%2 else 1)]*.34**k_
 ig=int(V*SR);esc=fl(vz,3200,'low');esc[ig:]=vz[ig:]*.85;sv=np.stack([fftconvolve((esc+eco)[:,k],ir[:,k])[:n] for k in(0,1)],1)
 an=nv('anjo');vi=fl(nv('violino'),200,'high');sa=np.stack([fftconvolve((an*1.0+vi*.55)[:,k],ir[:,k])[:n] for k in(0,1)],1)
 X=(an*.17+vi*.36+sa*.27)*(.8+.2*dk)+(esc*.40+fl(eco,2600,'low')*.30+sv*.34)*(.75+.25*dk)+nv('piano')*.62*(.6+.4*dk)+fl(nv('cordas'),160,'high')*.42*dk+fl(nv('spic'),90,'high')*.50*dk+nv('metal')*.62*dk+fl(nv('baixo'),32,'high')*.58*dk+nv('bumbo')*.62+nv('perc')*.36+nv('prato')*.16+sala*.42
+# filtro da subida: o grave vai sumindo da música toda; no meio tempo final, silêncio; a sala guarda só o rastro
+k=np.clip((t/SR-S0)/(FIM-S0),0,1)*(t/SR<V);k=k[:,None];ag=fl(X,420,'high');X=X*(1-k**.7)+ag*k**.7*(1-.15*k)
+sb=P['sobe']/np.sqrt((P['sobe'][int((V-2*B)*SR):int(FIM*SR)]**2).mean());ss=np.stack([fftconvolve(sb[:,c_],ir[:,c_])[:n] for c_ in(0,1)],1);X=X+fl(sb,110,'high')*.62+ss*.30
+cala=np.interp(t/SR,[FIM-.03,FIM+.015,V-.004,V],[1,.0,.0,1])[:,None];X=X*cala+ss*.10*(1-cala)
 X=X[:N];X=X+.7*fl(X,2200,'high',1);X/=np.sqrt((X**2).mean());X=np.tanh(X*.42);X/=np.abs(X).max()/.9
 w=wave.open(out,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close();print('edit',V,'grok',gk,[(k,round(float(np.abs(v).max()),1)) for k,v in P.items()])

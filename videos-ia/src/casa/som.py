@@ -71,7 +71,7 @@ import re
 for o in T['ord']:poe(vo,nivela(abre(f"{voz}/{o['id']}.mp3",1)),o['fala'])
 # música: volume FIXO, não reage à voz. As partes fortes e fracas dela são igualadas até a edit, que cai na segunda explosão
 m=abre(mus);vira=next(e['t'] for e in T['ev'] if e['tipo']=='edit');ref=float(sys.argv[6]) if len(sys.argv)>6 and sys.argv[6][0]!='-' else 103.07;i0=int((ref-vira)*SR);m=m[i0:i0+N];m=np.pad(m,((0,N-len(m)),(0,0)))
-iv=int(vira*SR);a,b=m[:iv],m[iv:];e=np.sqrt(uniform_filter1d((a.astype(np.float64)**2).mean(1),int(5*SR),mode='nearest'));a=a/np.maximum(e,.05)[:,None]
+iv=int(vira*SR);a,b=m[:iv],m[iv:];e=np.sqrt(uniform_filter1d((a.astype(np.float64)**2).mean(1),int(5*SR),mode='nearest'));nv_=float(sys.argv[sys.argv.index('--nivel')+1]) if '--nivel' in sys.argv else 1;a=a/np.maximum(e,.05)[:,None]**nv_;a=a/np.sqrt((a**2).mean())   # nivel<1 deixa a música respirar (subida antes da edit)
 s_=lambda x,f:sosfiltfilt(butter(1,f,'band',fs=SR,output='sos'),x,axis=0);a=a-.45*s_(a,[350,3500])   # espaço fixo pra voz, igual do começo ao fim
 M=np.concatenate([a*MUS,b/np.sqrt((b**2).mean())*MUS*(float(sys.argv[sys.argv.index('--edit')+1]) if '--edit' in sys.argv else 4.4)]);M=fade(M,.6,.10)
 # --musica-em ID: sem música até esse personagem; ela entra direto na batida mais próxima do começo da fala
