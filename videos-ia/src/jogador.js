@@ -3,12 +3,8 @@ import * as THREE from 'three';
 import { Geo, P } from './atores.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const leitor=(d,W)=>(w,h,dd,u,v)=>(f,x,y)=>{ const [a,b]={f:[u+dd+x,v+dd+y],t:[u+dd+w+dd+x,v+dd+y],d:[u+dd+w+x,v+dd+y],e:[u+x,v+dd+y],c:[u+dd+x,v+y],b:[u+dd+w+x,v+dd-1-y]}[f]; const i=(b*W+a)*4; if(d[i+3]<100) return null; const k=d[i+3]===254?1.55:1; return [d[i]/255*k,d[i+1]/255*k,d[i+2]/255*k]; };
-// skin de 64 ou 128: devolve a cor do pixel e, na de 128, os 4 pedaços quando são diferentes entre si
-const leitorSkin=d=>{const W=Math.sqrt(d.length/4),q=W/64;return (w,h,dd,u,v)=>{const pos=(f,x,y)=>({f:[u+dd+x,v+dd+y],t:[u+dd+w+dd+x,v+dd+y],d:[u+dd+w+x,v+dd+y],e:[u+x,v+dd+y],c:[u+dd+x,v+y],b:[u+dd+w+x,v+dd-1-y]}[f]),
-  le=(a,b)=>{const i=(b*W+a)*4;if(d[i+3]<100)return null;const k=d[i+3]===254?1.55:1;return [d[i]/255*k,d[i+1]/255*k,d[i+2]/255*k];};
-  const cor=(f,x,y)=>{const [a,b]=pos(f,x,y);return le(a*q,b*q);};if(q===2)cor.sub=(f,x,y)=>{const [a,b]=pos(f,x,y),v=f==='b'?[1,0]:[0,1],S=[le(a*2,b*2+v[0]),le(a*2+1,b*2+v[0]),le(a*2,b*2+v[1]),le(a*2+1,b*2+v[1])];return S.some(c=>!c)||S.every(c=>c.every((t,i)=>t===S[0][i]))?null:S;};return cor;};};
 export function jogador(px,mat){
-  const L=leitorSkin(px), M=g=>new THREE.Mesh(g.fim(),mat), root=new THREE.Group(), corpo=new THREE.Group(); root.add(corpo); root.scale.setScalar(.9375);
+  const L=leitor(px,64), M=g=>new THREE.Mesh(g.fim(),mat), root=new THREE.Group(), corpo=new THREE.Group(); root.add(corpo); root.scale.setScalar(.9375);
   const J=(x,y,z=0)=>{const j=new THREE.Group();j.position.set(x*P,y*P,z*P);corpo.add(j);return j;};
   const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.45,dz=0)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel))); for(const m of j.children)if(m.isMesh)m.position.z=dz*P; return j; };
   const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.55), tor=parte(J(0,24),8,12,4,0,16,16,16,32,.5), bd=parte(J(-6,22),4,12,4,2,40,16,40,32,.38), be=parte(J(6,22),4,12,4,2,32,48,48,48,.38), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32,.42,.04), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48,.33);

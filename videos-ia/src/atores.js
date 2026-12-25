@@ -11,11 +11,11 @@ export class Geo { constructor(){this.p=[];this.n=[];this.c=[];this.i=[];}
   caixa(w,h,d,topo,cor,rel=0){ const X=w/2,Z=d/2;
     const F={ f:[w,h,(x,y)=>[-X+x,topo-y,Z],[1,0,0],[0,0,1]], t:[w,h,(x,y)=>[X-x,topo-y,-Z],[-1,0,0],[0,0,-1]], d:[d,h,(x,y)=>[X,topo-y,Z-x],[0,0,-1],[1,0,0]], e:[d,h,(x,y)=>[-X,topo-y,-Z+x],[0,0,1],[-1,0,0]], c:[w,d,(x,y)=>[-X+x,topo,-Z+y],[1,0,0],[0,1,0]], b:[w,d,(x,y)=>[-X+x,topo-h,Z-y],[1,0,0],[0,-1,0]] };
     for(const [k,[a,b,o,u,n]] of Object.entries(F)) for(let y=0;y<b;y++)for(let x=0;x<a;x++){ const c=cor(k,x,y); if(!c) continue;
-      const p=o(x,y),q=o(x+1,y+1), m=v=>v.map(t=>t*P);const fino=(a0,b0,a1,b1,c1)=>{const S=cor.sub&&cor.sub(k,x,y);if(!S){this.quad(a0,b0,a1,b1,n,c1);return;}const L=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),pt=(u,v)=>L(L(b1,a1,u),L(a0,b0,u),v);for(let j=0;j<2;j++)for(let i=0;i<2;i++)this.quad(pt(i/2,(j+1)/2),pt((i+1)/2,(j+1)/2),pt((i+1)/2,j/2),pt(i/2,j/2),n,S[j*2+i]);};
+      const p=o(x,y),q=o(x+1,y+1), m=v=>v.map(t=>t*P);
       if(rel){ // camada de fora: casca inflada como no jogo, com borda onde o desenho acaba (sem peças sobrepostas)
-        const cy=topo-h/2,I=([a,b,e])=>[a*(X+rel)/X,cy+(b-cy)*(h/2+rel)/(h/2),e*(Z+rel)/Z],Q=[o(x,y+1),o(x+1,y+1),o(x+1,y),o(x,y)],V=Q.map(v=>m(I(v))),B=Q.map(m),v=k==='c'?[0,0,1]:k==='b'?[0,0,-1]:[0,-1,0],tem=(a1,b1)=>a1>=0&&b1>=0&&a1<a&&b1<b&&cor(k,a1,b1),e=c.map(t=>t*.8); fino(...V,c);
+        const cy=topo-h/2,I=([a,b,e])=>[a*(X+rel)/X,cy+(b-cy)*(h/2+rel)/(h/2),e*(Z+rel)/Z],Q=[o(x,y+1),o(x+1,y+1),o(x+1,y),o(x,y)],V=Q.map(v=>m(I(v))),B=Q.map(m),v=k==='c'?[0,0,1]:k==='b'?[0,0,-1]:[0,-1,0],tem=(a1,b1)=>a1>=0&&b1>=0&&a1<a&&b1<b&&cor(k,a1,b1),e=c.map(t=>t*.8); this.quad(...V,n,c);
         for(const [i,j,dx,dy,w] of [[0,1,0,1,v],[1,2,1,0,u],[2,3,0,-1,v.map(t=>-t)],[3,0,-1,0,u.map(t=>-t)]])if(!tem(x+dx,y+dy))this.quad(V[i],B[i],B[j],V[j],w,e); }
-      else { const p1=o(x,y+1),p2=o(x+1,y+1),p3=o(x+1,y),p4=o(x,y); fino(m(p1),m(p2),m(p3),m(p4),c); } } return this; }
+      else { const p1=o(x,y+1),p2=o(x+1,y+1),p3=o(x+1,y),p4=o(x,y); this.quad(m(p1),m(p2),m(p3),m(p4),n,c); } } return this; }
   fim(){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3)); g.setAttribute('aCor',new THREE.Float32BufferAttribute(this.c.map(v=>v**2.2),3)); g.setIndex(this.i); return g; } }
 
 // desenhos no peito (8x12)

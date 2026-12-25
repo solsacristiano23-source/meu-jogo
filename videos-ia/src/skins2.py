@@ -1,5 +1,5 @@
-"""Skins das IAs, em cima da base de skins.py. uso: skins2.py pasta [pasta64]
-Sai em 128x128, com as logos em alta; pasta64 recebe a versão 64x64, para o Minecraft Java.
+"""Skins das IAs, em cima da base de skins.py. uso: skins2.py pasta
+64x64, formato oficial; as logos são desenhadas à mão, em relevo (camada de fora).
 Letras dos desenhos -> cor em `pal`; as de `br` brilham (alfa 254)."""
 import sys,os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'skins.py')).read().split('for n,f in dict(')[0])
@@ -13,10 +13,10 @@ mix=lambda a,b,k:tuple(round(p+(q-p)*k) for p,q in zip(H(a),H(b)))
 TODAS='efdtcb';LADO='efdt'
 
 def chatgpt():   # o apresentador simpático que só pensa nele: fraque, gravata-borboleta, piscadinha e relógio de ouro
-    s=Skin(1);M,Mc,Me='26403a','4d776b','142420';F,Fe,Ce='16211f','0d1413','2c4640';V,Vc='1c7d5a','2aa277';W,O,Oc='f1f6f3','d9a63a','ffe08a';G,g='7dffc0','2fbf80'
+    s=Skin(1);M,Mc,Me='26403a','34534a','142420';F,Fe,Ce='16211f','0d1413','2c4640';V,Vc='1c7d5a','2aa277';W,O,Oc='f1f6f3','d9a63a','ffe08a';G,g='7dffc0','2fbf80'
     s.tudo(CAB,lambda f,x,y:'06110d' if f=='f' else M,.03)
     s.tudo(CHA,lambda f,x,y:Mc if f=='f' and(y==0 or x in(0,7)) else M if f=='f' and y==7 else Mc if(f,x) in(('e',7),('d',0)) or f in'cb' and y==7 else None,.02)
-    D(s,CHA,'f',['g'],{'g':O},'g',6,7);D(s,CHA,'c',['.oooooo.','.oOOOOo.'],{'o':O,'O':Oc},'',0,3)                       # fita dourada no topo
+    D(s,CHA,'c',['.oooooo.','.oOOOOo.'],{'o':O,'O':Oc},'',0,3)                       # fita dourada no topo
     for f in'ed':D(s,CAB,f,['kkkk','....','kkkk','....','kkkk'],{'k':Me},'',2,2)
     D(s,CAB,'t',['kkkk','kkkk','kkkk','kkkk'],{'k':Me},'',2,2)
     s.tudo(COR,lambda f,x,y:F,.05)
@@ -39,7 +39,7 @@ def chatgpt():   # o apresentador simpático que só pensa nele: fraque, gravata
 def deepseek():   # calculista e patriota: monitor claro, casaco tradicional chinês azul com nós dourados
     s=Skin(4);M,Mc,Ms='e6ebf6','ffffff','a9b6d2';A,Ac,Ae='2c49c9','4766ea','1c3191';Y,Yc='d9a433','ffdc7a';R='c4202c';K='14161f';C='8fd8ff'
     s.tudo(CAB,lambda f,x,y:'081c40' if f=='f' else M,.02)
-    D(s,CAB,'f',['aaaaaa','bb..bb','.C..C.','.C..C.','......','.cccc.'],dict(a='0e2c5e',b='2f6fd0',C=C,c='4fa4ff'),'Ccb',1,1)       # sobrancelha reta, boca reta
+    D(s,CAB,'f',['.a..b.','aWabWb','.a..b.','......','.w..w.','..ww..'],dict(a='3f9bff',b='ff5fc0',W='ffffff',w='ffe6f6'),'abWw',1,1)       # olhos de brilho e sorriso
     s.tudo(CHA,lambda f,x,y:(Mc if y==0 else Ms if y==7 else M) if f=='f' and(x in(0,7) or y in(0,7)) else Mc if(f,x) in(('e',7),('d',0)) or f in'cb' and y==7 else None,.02)
     tinge(s,CHA,'f',[(6,7)],'4fa4ff',True)
     for f in'ed':D(s,CAB,f,['bbbb','....','bbbb','....','bbbb'],{'b':'5f76b8'},'',2,2)
@@ -60,42 +60,34 @@ def deepseek():   # calculista e patriota: monitor claro, casaco tradicional chi
 CEL=[(66,133,244),(110,120,240),(155,114,203),(217,101,112),(249,171,0)]
 def grad(k):
     k=max(0,min(.999,k))*(len(CEL)-1);i=int(k);return tuple(round(a+(b-a)*(k-i)) for a,b in zip(CEL[i],CEL[i+1]))
-def rosto_gemini(s,mascara=False):
-    P_='efe9f8';H1,H2,H3='6b4bd8','8d6cf0','4a30a6'          # cabelo chanel roxo em volta da tela
-    s.tudo(CAB,lambda f,x,y:'150f2b' if f=='f' else(H1 if f in'cedt' else P_),.05)
-    D(s,CAB,'f',['......','......','.c..c.','.w..w.','p....p','..mm..'],dict(c='8fc4ff',w='f4fbff',p='e0609a',m='ff9ccb'),'cwm',1,1)
-    s.face(CHA,'f',lambda x,y:H2 if y==0 else(H1 if(x+y)%3 else H2) if y==1 or y==2 and x in(1,6) else(H1 if y<6 else H3) if x in(0,7) else P_ if y==7 else None,.04)
-    s.face(CHA,'c',lambda x,y:H2 if x in(4,) else(H1 if(x*2+y)%5 else H2),.04)
-    for f in'edt':
-        w=8;s.face(CHA,f,lambda x,y:(H2 if y<2 and x%3 else H3 if x%4==1 and y>2 else H1) if y<7 or x%3!=1 else None,.05)
-    for f in'edt':s.face(CHA,f,lambda x,y:grad(x/7*.7) if y==7 and x%3!=1 else None,0)                                                          # pontas coloridas
-    if mascara:D(s,CHA,'f',['llllllll','lkkllkkl'],dict(l='ffd1e6',k='7a4a78'));[tinge(s,CHA,f,[(x,0) for x in range(8)],'ffd1e6') for f in'edt']
-    else:D(s,CHA,'f',['.y.','yWy','.y.'],dict(y='ffd86a',W='ffffff'),'',5,0);tinge(s,CHA,'f',[(5,2),(7,2)],H1)                                     # presilha de brilho
+def rosto_gemini(s):   # monitor branco com a estrela das quatro cores no lugar do rosto
+    M,Mc,Ms='eceaf2','ffffff','b9b5c6'
+    s.tudo(CAB,lambda f,x,y:'100e18' if f=='f' else M,.02)
+    s.tudo(CHA,lambda f,x,y:(Mc if y==0 else Ms if y==7 else M) if f=='f' and(x in(0,7) or y in(0,7)) else Mc if(f,x) in(('e',7),('d',0)) or f in'cb' and y==7 else None,.02)
+    D(s,CHA,'f',['..rr..','.orbb.','yybbbb','yyBBbb','.gGBb.','..GG..'],dict(r='f2474f',o='f08a3c',y='fbbc1c',b='3f8cff',B='2f74ea',g='7dbb42',G='1fae62'),'',1,1)
+    for f in'ed':D(s,CAB,f,['kkkk','....','kkkk','....','kkkk'],{'k':'8f8a9f'},'',2,2)
+    D(s,CAB,'t',['kkkk','k..k','k..k','kkkk'],{'k':Ms},'',2,2)
 
-def gemini():   # influenciadora: jaqueta puffer branca, top preto, calça cargo e a barra nas cores da logo
-    s=Skin(5);rosto_gemini(s);W,Wc,Ws='f1eff7','ffffff','cfcadf';K,Kc='1f1c2e','35304b';P_='efe9f8'
-    s.tudo(COR,lambda f,x,y:K if y<8 else P_ if y==8 else Kc,.03)
-    D(s,COR,'f',['PPPPPPPP','kPPPPPPk'],dict(P=P_,k=K));s.face(COR,'f',lambda x,y:grad(x/7) if y==7 else None,0);D(s,COR,'f',['ww'],{'w':'d9d4ea'},'',3,9)
-    puf=lambda x,y:Ws if y%3==2 else Wc if y%3==0 else W
-    s.tudo(JAQ,lambda f,x,y:(puf(x,y) if y<8 else grad(x/7) if y==8 else None) if f!='f' or x in(0,1,6,7) else None,.0,LADO)
-    s.face(JAQ,'t',lambda x,y:W if 1<=y<=9 else grad(x/7) if y==10 else Wc if y==0 else None,.0);tinge(s,JAQ,'f',[(1,y) for y in range(8)]+[(6,y) for y in range(8)],Ws)
-    D(s,JAQ,'f',['ww....ww'],{'w':Wc})
-    membros(s,lambda f,x,y:puf(x,y) if y<8 else grad((x+(4 if f in'td' else 0))/7) if y==8 else P_,lambda f,x,y:Kc if y<8 else K if y==8 else Wc if y<11 else grad(x/3))
-    for P in(MD,ME):s.tudo(P,lambda f,x,y:(Wc if y%3==0 else W) if f=='c' or f in LADO and y%3!=2 and y<6 else None,.0,'efdtc')
-    for P in(BD,BE):D(s,P,'f',['p.p.'],{'p':'b18cff'},'',0,11)
-    for P,C,a in((PD,CD,'e'),(PE,CE,'d')):
-        for x in(1,2):tinge(s,P,a,[(x,y) for y in range(8)],K)
-        for y in range(8):tinge(s,P,a,[(1 if a=='e' else 2,y)],grad(y/7))
-        D(s,C,a,['kkkk','kooK'.lower(),'kkkk'],dict(k='463f63',o='6d6494'),'',0,3);D(s,P,'f',['l..l','.ll.'],{'l':Ws},'',0,9);D(s,P,'f',['.kk.'],{'k':'463f63'},'',0,4)
+def gemini():   # influenciadora: blazer branco, gola alta preta, gravata nas cores da logo, saia de pregas e bota
+    s=Skin(5);rosto_gemini(s);W,Wc,Ws='efedf4','ffffff','c9c5d6';K,Kc,Kk='1b1a22','2c2a36','100f15'
+    s.tudo(COR,lambda f,x,y:W if f=='t' and y<11 else K,.03)
+    for y in range(1,8):s.i.putpixel((20+3,20+y),grad((y-1)/6)+(255,));s.i.putpixel((20+4,20+y),grad((y-.4)/6)+(255,))
+    D(s,COR,'f',['KkkkkkkK','bbbYYbbb'],dict(K=K,k=Kc,b='3a3746',Y='e6b84a'),'',0,9)
+    D(s,JAQ,'f',['WWs..sWW','WWs..sWW','WWWssWWW'.replace('ss','..'),'WWs..sWW','WWs..sWW','WWs..sWW','WWWs.sWW'.replace('s.s','..s'),'WWWs.WWW'.replace('s.','..')],dict(W=W,s=Ws))
+    for f in'ed':s.face(JAQ,f,lambda x,y:W if y<8 else Ws if y==8 else None,.02)
+    membros(s,lambda f,x,y:W if y<7 else Ws if y==7 else K if y==8 else 'eceaf2',lambda f,x,y:K if y<7 else Wc if y==7 else W if y<11 else Ws)
+    for P,a in((BD,'e'),(BE,'d')):
+        for x in range(4):s.i.putpixel((s.org(P,a)[0]+x,s.org(P,a)[1]+5),grad((x+.5)/4)+(255,))                                       # faixa colorida no braço
+        D(s,P,'f',['s.s.'],{'s':'aaa6ba'},'',0,11)
+    for P,C in((PD,CD),(PE,CE)):
+        s.tudo(C,lambda f,x,y:(Kk if x%2 else Kc) if y<4 and f in LADO else None,.0,LADO);D(s,P,'f',['ssss'],{'s':Ws},'',0,9)          # saia e bota
     return s.i
-def gemini_pijama():   # a mesma, de pijama de cetim lilás e máscara de dormir na testa
-    s=Skin(5);rosto_gemini(s,True);L,Lc,Ls,W='b9a4f4','d3c4ff','9880dc','fbf8ff';P_='efe9f8'
-    pj=lambda x,y:'fff0b0' if(x*3+y*5)%19==0 else Lc if(x+y*2)%7==0 else L
-    s.tudo(COR,lambda f,x,y:pj(x,y) if y<11 else W,.02)
-    D(s,COR,'f',['WWPPPPWW','LWWPPWWL','LLWWWWLL','LLLWsLLL','LLLbsLLL','LLLWsLLL','LLLWsLLL','LLLbsLLL','LLLWsLLL','LLLWsLLL','LLLbsLLL'],dict(W=W,P=P_,L=L,s=Ls,b='ffd86a'));D(s,COR,'f',['WWW','lll'],dict(W=W,l=Lc),'',5,4)
-    s.face(JAQ,'t',lambda x,y:L if 1<=y<=9 else None,.0)
-    membros(s,lambda f,x,y:pj(x,y) if y<8 else W if y==8 else P_,lambda f,x,y:pj(x+2,y) if y<8 else W if y==8 else 'ffc2de')
-    for P,C in((PD,CD),(PE,CE)):D(s,P,'f',['K..K','.pp.'],{'K':'2a1c38','p':'ff6fae'},'',0,10);s.tudo(C,lambda f,x,y:'ffe0ee' if y==9 and x in(0,3) else None,.02,'f')
+def gemini_pijama():   # a mesma, de pijama de cetim azul com frisos brancos e pantufa de coelho
+    s=Skin(5);rosto_gemini(s);W,Ws,K='9dbdf7','ffffff','ffffff'
+    s.tudo(COR,lambda f,x,y:W if y<11 else Ws,.02)
+    D(s,COR,'f',['KWMMMMWK','WKWMMWKW','WWKWWKWW','WWWKKWWW','WWWWKWWW','WWWWyKKK','WWWWKWWW','WWWWyWWW','WWWWKWWW','WWWWyWWW','WWWWKWWW'],dict(W=W,K=K,M='eceaf2',y='e6b84a'))
+    membros(s,lambda f,x,y:W if y<7 else K if y==7 else 'eceaf2',lambda f,x,y:W if y<8 else K if y==8 else 'f7c3d8')
+    for P,C in((PD,CD),(PE,CE)):D(s,P,'f',['K..K','.pp.'],{'K':'1c2340','p':'ff8fb8'},'',0,10);s.tudo(C,lambda f,x,y:'ffe6f0' if y==9 and x in(0,3) else None,.02,'f')
     return s.i
 
 def claude():   # gente boa que pensa antes: gorro de tricô, cachecol, mochilinha de carteiro e joelho remendado
@@ -149,31 +141,27 @@ def grok():   # cavaleiro da rua: armadura rachada por um corte de luz, gola de 
         D(s,P,'f',['kZZk','ZccZ','.ZZ.'],dict(k=A,Z=Z,c=Zc),'',0,4);D(s,P,'f',['.c..','.c..'],{'c':Ac},'',0,8);[tinge(s,P,f,[(x,10) for x in range(4)],Ac) for f in LADO]
         s.face(C,'t',lambda x,y:(Nc if x==1 else N) if y<(9,6,8,5)[x if C is CD else 3-x] else None,.06)                                              # barra rasgada
     return s.i
-# logos: (skin, arquivo, caixa, face, x, y, lado) em pixels da skin; cor None = cores da própria logo; brilho = parte cheia acende
-MIDIA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../midia/logos/')
+# logos: (caixa, face, desenho, cores, brilham, x, y); vão na camada de fora, em relevo
+NO=['.GGG.gg.','GGGGGggg','GGGGGggg','.gg..ggg','ggg..gg.','gggGGGGG','gggGGGGG','.gg.GGG.']
+ESTRELA=['...rr...','..orrb..','.yorbbb.','yyybbbbb','yyyBBbbb','.ygBBbb.','..gGBb..','...GG...']
+CORES_G=dict(r='ea4550',o='f08a3c',y='fbb51c',b='3f8cff',B='2f74ea',g='7dbb42',G='1fa05a')
 LOGO=dict(
- chatgpt=[('chatgpt',CAB,'f',1,1,6,(125,255,195),1),('chatgpt',JAQ,'t',0,2,8,(232,250,242),0)],
- deepseek=[('deepseek',JAQ,'t',0,1,8,(255,255,255),0)],
- gemini=[('gemini',JAQ,'t',0,1,8,None,0)],gemini_pijama=[('gemini',JAQ,'t',0,1,8,None,0)],
- claude=[('claude',COR,'t',0,2,8,(255,240,220),0)],
- grok=[('x',COR,'f',1,2,6,(223,240,255),1),('grok',JAQ,'t',0,3,8,(236,242,255),0)])
-def poe_logos(im,n,e):
-    if n=='chatgpt' and e==2:      # em HD a tela toma o rosto todo, com moldura fina
-        x0,y0,_,_=Skin.org(None,CHA,'f')
-        for j in range(16):
-            for i in range(16):im.putpixel((x0*2+i,y0*2+j),(H('5c8a7c') if j==0 else H('4d776b') if i in(0,15) else H('2c4a42') if j==15 else H('06110d'))+(255,))
-    for arq,P,f,x,y,t,cor,br in LOGO[n]:
-        if n=='chatgpt' and e==2 and P is CAB:P,x,y,t=CHA,.5,.5,7
-        x0,y0,_,_=Skin.org(None,P,f);k=t*e;a=Image.open(MIDIA+arq+'.png').convert('RGBa').resize((k,k),Image.BOX).convert('RGBA')
-        for j in range(k):
-            for i in range(k):
-                *c,al=a.getpixel((i,j));al=min(1,al/255*(1.25 if e==2 else 1.5))
-                if al<.10:continue
-                c=cor or c;p=(int((x0+x)*e)+i,int((y0+y)*e)+j);b=im.getpixel(p);im.putpixel(p,tuple(round(u+(v-u)*al) for u,v in zip(b,c))+(254 if br and al>.55 else 255,))
+ chatgpt=[(CHA,'f',['.GG.g.','GGGGgg','.g..gg','gg..g.','ggGGGG','.g.GG.'],dict(G='6fe39b',g='47b978'),'',1,1),(JAQ,'t',NO,dict(G='66d992',g='43b073'),'',0,2)],
+ deepseek=[(JAQ,'t',['.....w.w','.....www','.www..w.','wwwwwww.','wkwwwww.','wwwwwww.','.sswww..'],dict(w='ffffff',s='b9cdf5',k='1c3191'),'',0,2)],
+ gemini=[(JAQ,'t',ESTRELA,CORES_G,'',0,2)],gemini_pijama=[(JAQ,'t',ESTRELA,CORES_G,'',0,2)],
+ claude=[(JAQ,'t',['c..cc..c','.c.cc.c.','..cccc..','cccccccc','cccccccc','..cccc..','.c.cc.c.','c..cc..c'],dict(c='fff0dc'),'',0,3)],
+ grok=[(JAQ,'f',['WW...W','.WW.W.','..WW..','..WW..','.W.WW.','W...WW'],dict(W='f4f8ff'),'',1,3),(JAQ,'t',['.......W','..WWW.W.','.W...W..','.W..W.W.','.W.W..W.','..W...W.','.W.WWW..','W.......'],dict(W='eef2ff'),'',0,3)])
+def poe_logos(s,n):
+    for P,f,L,pal,br,x,y in LOGO[n]:
+        if f=='t' and n not in('claude','grok'):          # a roupa das costas passa para a camada de dentro, para a logo saltar
+            a,b=s.org(JAQ,'t'),s.org(COR,'t')
+            for j in range(a[3]):
+                for i in range(a[2]):
+                    p=s.i.getpixel((a[0]+i,a[1]+j))
+                    if p[3]:s.i.putpixel((b[0]+i,b[1]+j),p)
+                    s.i.putpixel((a[0]+i,a[1]+j),(0,0,0,0))
+        pal={k:v for k,v in pal.items() if v};D(s,P,f,[''.join(c if c in pal else '.' for c in l) for l in L],pal,br,x,y)
 if __name__=='__main__':
-    for d in sys.argv[1:3]:os.makedirs(d,exist_ok=True)
+    os.makedirs(sys.argv[1],exist_ok=True)
     for n,f in dict(chatgpt=chatgpt,deepseek=deepseek,gemini=gemini,gemini_pijama=gemini_pijama,claude=claude,grok=grok).items():
-        s=Skin(9);s.i=f();acaba(s,liso=('tronco','braco','perna') if n=='grok' else ('tronco','braco') if n=='gemini' else ())
-        hd=s.i.resize((128,128),Image.NEAREST);poe_logos(hd,n,2);hd.save(f'{sys.argv[1]}/{n}.png')
-        if len(sys.argv)>2:
-            b=s.i.copy();poe_logos(b,n,1);b.putalpha(b.getchannel('A').point(lambda a:255 if a else 0));b.save(f'{sys.argv[2]}/{n}.png')
+        s=Skin(9);s.i=f();acaba(s,liso=('tronco','braco','perna') if n=='grok' else ());poe_logos(s,n);s.i.save(f'{sys.argv[1]}/{n}.png')
