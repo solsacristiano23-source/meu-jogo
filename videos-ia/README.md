@@ -58,3 +58,7 @@ Créditos para a descrição do vídeo:
 
 ## Foto do canal
 - `node src/canal.mjs quadrada.png redonda.png` (com `MODULOS`).
+
+## Música própria
+- `musica.py tempo.json TR808WAV saida.wav` compõe a trilha presa à batida da edit (gravações gratuitas da TR-808, pacote npm `@fluid-music/tr-808`). Mixar com `som.py ... saida.wav SONS <segundo da edit> --edit 3.5`.
+- Short com mais de 1 minuto e música reivindicada é bloqueado pelo YouTube, mesmo que só um trecho use a música. `som.py --musica-em k` faz a música entrar só nesse personagem.

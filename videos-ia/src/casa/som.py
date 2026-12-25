@@ -70,10 +70,16 @@ def nivela(x):
 import re
 for o in T['ord']:poe(vo,nivela(abre(f"{voz}/{o['id']}.mp3",1)),o['fala'])
 # música: volume FIXO, não reage à voz. As partes fortes e fracas dela são igualadas até a edit, que cai na segunda explosão
-m=abre(mus);vira=next(e['t'] for e in T['ev'] if e['tipo']=='edit');ref=float(sys.argv[6]) if len(sys.argv)>6 else 103.07;i0=int((ref-vira)*SR);m=m[i0:i0+N];m=np.pad(m,((0,N-len(m)),(0,0)))
+m=abre(mus);vira=next(e['t'] for e in T['ev'] if e['tipo']=='edit');ref=float(sys.argv[6]) if len(sys.argv)>6 and sys.argv[6][0]!='-' else 103.07;i0=int((ref-vira)*SR);m=m[i0:i0+N];m=np.pad(m,((0,N-len(m)),(0,0)))
 iv=int(vira*SR);a,b=m[:iv],m[iv:];e=np.sqrt(uniform_filter1d((a.astype(np.float64)**2).mean(1),int(5*SR),mode='nearest'));a=a/np.maximum(e,.05)[:,None]
 s_=lambda x,f:sosfiltfilt(butter(1,f,'band',fs=SR,output='sos'),x,axis=0);a=a-.45*s_(a,[350,3500])   # espaço fixo pra voz, igual do começo ao fim
-M=np.concatenate([a*MUS,b/np.sqrt((b**2).mean())*MUS*4.4]);M=fade(M,.6,.10)
+M=np.concatenate([a*MUS,b/np.sqrt((b**2).mean())*MUS*(float(sys.argv[sys.argv.index('--edit')+1]) if '--edit' in sys.argv else 4.4)]);M=fade(M,.6,.10)
+# --musica-em ID: sem música até esse personagem; ela entra direto na batida mais próxima do começo da fala
+if '--musica-em' in sys.argv:
+    q=sys.argv[sys.argv.index('--musica-em')+1];f0=next(o['fala'] for o in T['ord'] if o['id']==q);BT=.5368;ent=vira-round((vira-f0)/BT)*BT;ie=int(ent*SR)
+    j=int(ent*1000);k=j-90+int(np.argmax(np.diff(np.sqrt(uniform_filter1d((M.astype(np.float64)**2).mean(1),240))[::48])[j-90:j+90]));ie=k*48-240
+    M[:ie]=0;M[ie:ie+144]*=np.linspace(0,1,144)[:,None];print('fala',f0,'batida',round(ent,3),'música entra',ie/SR)
+if '--sem-musica' in sys.argv:M=M*0
 X=vo+M+fx*.5+amb;X=np.tanh(X*1.02)
 import wave;w=wave.open(out+'.t.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(X,-1,1)*32767).astype('<i2').tobytes());w.close()
 import re;I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-i',out+'.t.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
