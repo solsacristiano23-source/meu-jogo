@@ -60,6 +60,12 @@ for e in T['ev']:
     elif k=='estrondo':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_001.mp3',-3,.7),t,v)
     elif k=='impacto':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_000.mp3',-3,.9),t,v);poe(fx,som('impact-sounds/impactMetal_heavy_*.mp3',-9,.6),t,v)
     elif k=='voo':poe(fx,som('*/whoosh-*.mp3',-3,.7),t,v);poe(fx,fade(som('sci-fi-sounds/thrusterFire_00[0-4].mp3',-9,.8),.02,.3),t,v)
+    elif k=='metal':poe(fx,som('impact-sounds/impactMetal_heavy_*.mp3',-5,.55),t,v);poe(fx,som('impact-sounds/impactPlate_heavy_*.mp3',-9,.6),t+.015,v)
+    elif k=='trava':poe(fx,som('rpg-audio/metalLatch.mp3',-7,.8),t);poe(fx,som('impact-sounds/impactMetal_medium_*.mp3',-14,.8),t+.02)
+    elif k=='motor':poe(fx,fade(som('sci-fi-sounds/spaceEngineLow_00[0-4].mp3',-7,.9),.12,.3),t,v)
+    elif k=='servo':poe(fx,fade(som('impact-sounds/impactMetal_heavy_*.mp3',-10,.35),.02,.3),t,v);poe(fx,som('rpg-audio/creak[12].mp3',-13,.5),t+.3,v)
+    elif k=='pedras':
+        for i in range(9):poe(fx,som('impact-sounds/impactMining_*.mp3',-10-i,R.uniform(.6,.95)),t+i*R.uniform(.03,.09),v,R.uniform(-.5,.5))
     elif k=='foco':poe(fx,som('ui-audio/click[1-5].mp3',-12,.9),t);poe(fx,som('ui-audio/click[1-5].mp3',-16,1.2),t+.09)
     elif k=='vento':
         x=som('*/wind-[1-4].mp3',0);d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];x/=np.sqrt((x**2).mean())*8;poe(amb,fade(x,.15,min(.12,d/4)),t,.16*v)
