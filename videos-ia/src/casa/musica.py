@@ -19,7 +19,7 @@ def banco(padrao):
         m=re.search(r'_([A-G]#?)(-?\d)_',f);k=NT[m[1]]+12*(int(m[2])+2) if m else 21+2*int(re.search(r'_(\d+)\.wav',f)[1]);d.setdefault(k,[]).append(f)
     assert d,padrao;return d
 I={'piano':banco('Upright Piano/Player*_0[0-3]?.wav'),'spic':banco('spic_*_v2_*.wav'),'spicF':banco('spic_*_v1_*.wav'),'cello':banco('susvib_*_v1_*.wav'),'viol':banco('VlnEns*_v1.wav'),'trom':banco('tenortbn*_v2_*.wav'),'tuba':banco('Tuba3*_v2_*.wav'),'trompa':banco('MOHorn*_v2_*.wav')}
-P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato','voz')}
+P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato','voz','anjo','violino')}
 def poe(p,x,t,v=1,pan=0,solto=0):
     i=int((t+R.normal(0,solto))*SR)
     if i<0:x=x[-i:];i=0
@@ -133,6 +133,29 @@ L1=[(4,69),(12,74),(6,74),(2,72),(8,70)];L2=[(6,70),(4,67),(6,70),(8,69),(10,73)
 for ini,L,k in((0,L1,3),(8*B,L2,5)):
     poev(L,V+ini,2.3,0,k);poev(L,V+ini+.017,1.1,-.5,0);poev([(d,m-12) for d,m in L],V+ini+.011,1.0,.5,2)
 poev([(4,69)],V-B*1.02,1.2,0,4)
+# coro angelical: três vozes agudas e macias, cada uma dobrada por outra gravação levemente desafinada, abrindo e fechando a cada compasso
+ANJO=[(69,74,77),(70,74,77),(70,74,79),(69,73,76)]
+@lru_cache(None)
+def anjo(h):
+    d=4*B;L=int((d+1.1)*SR);o=np.zeros((L,2))
+    for k,m in enumerate(ANJO[h]):
+        for j,(vg,ds) in enumerate(((k%7,-.07),((k+3)%7,.08))):
+            y=canto([(d+.75,m+ds)],vg)[:L];y=fl(y,2400-300*k,'low',1);a=int(.55*SR);b=int(1.0*SR);y[:a]*=np.linspace(0,1,a)**1.3;y[-b:]*=np.linspace(1,0,b);p=(-.6,.1,.55)[k]*(1 if j else -.8);o[:len(y)]+=y[:,None]*np.array([1-max(0,p),1+min(0,p)])*(1,.9,.7)[k]
+    return o
+for c in range(C0,5):poe('anjo',anjo(c%4),V+c*4*B-.12,1 if c<0 else 1.5)
+# violino melancólico: um arco só por frase, a nota escorrega para a próxima e a força cresce e morre
+def violino(notas,t,v,pan=.25):
+    ms=[m for _,m in notas];md=(max(ms)+min(ms))/2;b=I['viol'];k=min(b,key=lambda a:abs(a-md));x=abre(b[k][0]);D=sum(d for d,_ in notas)*q+.45;n=int(D*SR);al=np.concatenate([np.full(int(d*q*SR),float(m)) for d,m in notas]);al=np.pad(al,(0,max(0,n-len(al))),mode='edge')[:n]
+    j=int(.085*SR);al=uniform(uniform(al,j),j);u=np.arange(n)/SR;al=al+.13*np.sin(2*np.pi*5.6*u)*np.clip((u-.35)/.5,0,1);pos=np.cumsum(2**((al-k)/12));fim_=len(x)-int(.25*SR)
+    if pos[-1]>fim_:                       # gravação curta: vai e volta no trecho sustentado
+        a0=int(.9*SR);w=fim_-a0;z=pos-a0;pos=np.where(z<0,pos,a0+w-np.abs((np.maximum(z,0)%(2*w))-w))
+    y=np.stack([np.interp(pos,np.arange(len(x)),x[:,c_]) for c_ in(0,1)],1);cr=np.interp(np.arange(n)/n,[0,.08,.45,.8,1],[0,.55,1,.75,0])[:,None]**1.2;y=y*cr;poe('violino',y/np.sqrt((y**2).mean())*.1,t-.05,v,pan,.010)
+def uniform(a,j):h=np.ones(j)/j;return np.convolve(np.pad(a,(j//2,j-1-j//2),mode='edge'),h,'valid')
+VI={2:[(6,74),(2,72),(9,70),(9,69),(6,73)],6:[(6,79),(2,77),(8,74),(8,76),(2,74),(6,73)]}
+for c in range(C0,0):
+    if c%8 in VI and V+c*4*B>1.0:violino(VI[c%8] if c!=-2 else VI[6][:5],V+c*4*B,1.0 if c<-8 else 1.15)
+violino([(8,69),(8,70)],V+C0*4*B if V+C0*4*B>=0 else .05,.8)
+violino([(8,81),(8,77),(6,82),(2,81),(8,77)],V,1.7);violino([(8,79),(6,74),(2,77),(8,76),(10,73)],V+8*B,1.7)
 # respiro antes da edit: tudo para e a caixa puxa; metais crescem
 rv=prato[:int(B*SR)][::-1]*np.linspace(0,1,int(B*SR))[:,None]**2;poe('prato',rv,V-B,1.0);[poe('perc',caixa,V-B+i*B/6,.2+.09*i) for i in range(6)]
 # entrada do Grok: um golpe grave logo no começo da fala, na batida
@@ -148,6 +171,7 @@ env=nv('piano')*.5+nv('cordas')*.6+nv('spic')*.45+nv('metal')*.5+nv('perc')*.12;
 vz=fl(P['voz'],220,'high');vz=vz/np.sqrt((vz[np.abs(vz).max(1)>.02]**2).mean());eco=np.zeros_like(vz)
 for k_ in(1,2,3):z=int(k_*3*q*SR);eco[z:]+=vz[:-z,::(-1 if k_%2 else 1)]*.34**k_
 ig=int(V*SR);esc=fl(vz,3200,'low');esc[ig:]=vz[ig:]*.85;sv=np.stack([fftconvolve((esc+eco)[:,k],ir[:,k])[:n] for k in(0,1)],1)
-X=(esc*.40+fl(eco,2600,'low')*.30+sv*.34)*(.75+.25*dk)+nv('piano')*.62*(.6+.4*dk)+fl(nv('cordas'),160,'high')*.42*dk+fl(nv('spic'),90,'high')*.50*dk+nv('metal')*.62*dk+fl(nv('baixo'),32,'high')*.58*dk+nv('bumbo')*.62+nv('perc')*.36+nv('prato')*.16+sala*.42
+an=nv('anjo');vi=fl(nv('violino'),200,'high');sa=np.stack([fftconvolve((an*1.0+vi*.55)[:,k],ir[:,k])[:n] for k in(0,1)],1)
+X=(an*.17+vi*.36+sa*.27)*(.8+.2*dk)+(esc*.40+fl(eco,2600,'low')*.30+sv*.34)*(.75+.25*dk)+nv('piano')*.62*(.6+.4*dk)+fl(nv('cordas'),160,'high')*.42*dk+fl(nv('spic'),90,'high')*.50*dk+nv('metal')*.62*dk+fl(nv('baixo'),32,'high')*.58*dk+nv('bumbo')*.62+nv('perc')*.36+nv('prato')*.16+sala*.42
 X=X[:N];X=X+.7*fl(X,2200,'high',1);X/=np.sqrt((X**2).mean());X=np.tanh(X*.42);X/=np.abs(X).max()/.9
 w=wave.open(out,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close();print('edit',V,'grok',gk,[(k,round(float(np.abs(v).max()),1)) for k,v in P.items()])
