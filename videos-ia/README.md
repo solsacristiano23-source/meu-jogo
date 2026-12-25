@@ -63,3 +63,8 @@ Créditos para a descrição do vídeo:
 - `musica.py tempo.json TR808WAV ORQUESTRA saida.wav` compõe a trilha presa à batida da edit, uma levada só do começo ao fim. Gravações: TR-808 (npm `@fluid-music/tr-808`) e orquestra VSCO-2-CE, CC0 (npm `@minicut/music-samples-1` e `-2`). Mixar com `som.py ... saida.wav SONS <segundo da edit> --edit 3.6 --nivel .35`.
 - Short com mais de 1 minuto e música reivindicada é bloqueado pelo YouTube, mesmo que só um trecho use a música. `som.py --musica-em k` faz a música entrar só nesse personagem.
 - Vocal sem letra: vogais em `midia/vocal`, afinadas na melodia dentro de `musica.py` (precisa de `pip install pyworld setuptools`).
+
+## ep03: Duas Terras, um botão
+- `episodios/ep03.json`: falas, ordem do painel, ritmo da edit e ajustes de cada voz (`aperta`). `src/casa/incursao.js`: cenários (terraço, Muralha, espaço, nuvens) e direção.
+- `./fazer3.sh` gera `prontos/ep03.mp4`. A música é do usuário e não fica no repositório.
+- `midia/terra.jpg`: Blue Marble (NASA, domínio público), via pacote `three-globe`.

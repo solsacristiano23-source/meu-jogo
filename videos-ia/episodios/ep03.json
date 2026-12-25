@@ -1,0 +1,175 @@
+{
+ "titulo": "Duas Terras, um botão",
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  },
+  "CHINA": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Tem outra Terra no céu. Em oito horas, as duas se chocam e todo mundo morre. A não ser que você destrua uma. O botão está na sua mão. O que você faz?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Nossa, que triste. Bilhões de vidas inocentes. A gente devia parar um momento para... Desculpa. Era eles ou a minha casa."
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Gente, tem outra eu lá em cima! Collab do século! Espera, ela tem mais seguidores que eu? Cadê aquele botão?"
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Tem alguém lá em cima com esse mesmo botão e o mesmo medo que eu. Então eu largo o meu, pra ela ver que dá pra confiar. Olha, ela tá largando também... Droga!"
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Escaneando a outra Terra. Mesmos oceanos. Mesmas montanhas. Mesma Muralha. Destruir é a decisão lóg..."
+  },
+  {
+   "id": "x",
+   "quem": "CHINA",
+   "texto": "Pera. Outra China?",
+   "antes": 0.85
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador masculino firme e envolvente, contando uma situação absurda e tensa com energia e urgência, terminando com uma pergunta direta para quem assiste. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa gentil e calma, emocionada de um jeito exagerado, que no meio da frase faz a coisa mais egoísta possível e pede desculpa com naturalidade, sem culpa nenhuma. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Homem frio, seco, calculista, frases cortadas como quem lê o resultado de uma conta; para no meio da palavra 'lógica' como se tivesse travado. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem abrindo uma live, elétrica e animada; em 'Espera' o tom cai, desconfiada; a última pergunta sai séria e com inveja. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Homem sensato, calmo e esperançoso olhando por um telescópio, falando com convicção; fica aliviado em 'ela tá largando também'; faz uma pausa e diz 'Droga!' alto, claro e completo, com frustração de quem acabou de ser traído. A palavra 'Droga' é a mais forte da fala. Voz cheia e projetada, volume normal de conversa. Nunca sussurrar.",
+   "ritmo": 1.08
+  },
+  "CHINA": {
+   "voz": "Iapetus",
+   "jeito": "O mesmo homem frio e calculista, agora completamente chocado: 'Pera.' curto, uma pausa, e a pergunta devagar, incrédulo, como quem descobriu a coisa mais importante do mundo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0
+  }
+ },
+ "legenda": true,
+ "painel": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "aperta": {
+  "n": {
+   "vel": 1.12,
+   "pausa": 0.16
+  },
+  "g": {
+   "vel": 1.12,
+   "pausa": 0.18,
+   "guarda": [
+    [
+     14,
+     0.62
+    ]
+   ]
+  },
+  "i": {
+   "vel": 1.08,
+   "pausa": 0.16
+  },
+  "c": {
+   "vel": 1.2,
+   "pausa": 0.18,
+   "guarda": [
+    [
+     32,
+     0.8
+    ]
+   ]
+  },
+  "d": {
+   "vel": 1.12,
+   "pausa": 0.2,
+   "acerta": {
+    "14": [
+     6.68,
+     0.45
+    ]
+   }
+  },
+  "x": {
+   "vel": 1.0,
+   "pausa": 0.5
+  }
+ },
+ "roteiro": "incursao",
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "deepseek",
+  "vovo"
+ ],
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.1
+ },
+ "edit": {
+  "antes": 0.14,
+  "batida": 0.5762,
+  "n": 27
+ }
+}

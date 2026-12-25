@@ -54,6 +54,15 @@ for e in T['ev']:
     elif k=='disca':[poe(fx,som('ui-audio/click[1-5].mp3',-19),t+i) for i in(0,.19,.36)]
     elif k=='golpe':poe(fx,som('rpg-audio/knifeSlice*.mp3',-5,.8),t,v)
     elif k=='espada':poe(fx,som('rpg-audio/drawKnife*.mp3',-10),t)
+    # incursão
+    elif k=='clique':poe(fx,som('ui-audio/switch1[0-9].mp3',-3,.8),t);poe(fx,som('impact-sounds/impactMetal_light_*.mp3',-12,.8),t+.01)
+    elif k=='explosao':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_000.mp3',-1,.8),t,v);poe(fx,som('sci-fi-sounds/explosionCrunch_00[0-2].mp3',-7,.7),t+.03,v)
+    elif k=='estrondo':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_001.mp3',-3,.7),t,v)
+    elif k=='impacto':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_000.mp3',-3,.9),t,v);poe(fx,som('impact-sounds/impactMetal_heavy_*.mp3',-9,.6),t,v)
+    elif k=='voo':poe(fx,som('*/whoosh-*.mp3',-3,.7),t,v);poe(fx,fade(som('sci-fi-sounds/thrusterFire_00[0-4].mp3',-9,.8),.02,.3),t,v)
+    elif k=='foco':poe(fx,som('ui-audio/click[1-5].mp3',-12,.9),t);poe(fx,som('ui-audio/click[1-5].mp3',-16,1.2),t+.09)
+    elif k=='vento':
+        x=som('*/wind-[1-4].mp3',0);d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];x/=np.sqrt((x**2).mean())*8;poe(amb,fade(x,.15,min(.12,d/4)),t,.16*v)
     elif k=='grilos':
         x=abre(f'{G}/opengameart/crickets-1.mp3');x/=np.abs(x).max();d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];poe(amb,fade(x,.25,min(.6,d/3)),t,.075*v)
 def lufs(x):
