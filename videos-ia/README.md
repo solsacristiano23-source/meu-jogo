@@ -67,4 +67,5 @@ Créditos para a descrição do vídeo:
 ## ep03: Duas Terras, um botão
 - `episodios/ep03.json`: falas, ordem do painel, ritmo da edit e ajustes de cada voz (`aperta`). `src/casa/incursao.js`: cenários (terraço, Muralha, espaço, nuvens) e direção.
 - `./fazer3.sh` gera `prontos/ep03.mp4`. A música é do usuário e não fica no repositório.
+- `episodios/ep03_en.json`: versão em inglês. `marcas` liga cada deixa da direção à palavra em inglês; o celular troca de idioma por `idioma`; `gente` aponta os movimentos da rua montados para esse tempo.
 - `midia/terra.jpg`: Blue Marble (NASA, domínio público), via pacote `three-globe`.

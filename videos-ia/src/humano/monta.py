@@ -31,10 +31,10 @@ def acervo():
                 C.append(dict(f=os.path.basename(f)[:30],n=e-s,x=P[w,0]-P[s,0],y=y,z=P[w,2]-P[s,2],yaw=yaw[w]-yaw[s],y0=yaw[s],p=pit[w].copy(),ag=a[w,10],cl=np.maximum(0,np.diff(cl,prepend=cl[0])),mx=np.ptp(P[w,0])+np.ptp(P[w,2]),vm=d[s+1:e+1].max(),giro=dy[s+1:e+1].max(),mov=(d[s+1:e+1]>.02).mean(),ini=float(np.argmax((d[s+1:e+1]>.02)|(dy[s+1:e+1]>.02)))/20))
     return C
 # caixa x0,x1,z0,z1; começo; para onde gosta de olhar (alvo no céu); quanto anda; até quando aparece
-G={'alex':dict(at=0.35,cx=(20.7,23.2,2.35,3.7),p=(21.5,2.9),d=(20.5,-12),t=(0,16),ev=1),'steve':dict(at=1,cx=(14.6,18.7,2.35,3.7),p=(17.4,2.9),d=(19,-12),t=(0,16),ev=1),
- 'noor':dict(at=0.8,cx=(22.2,26.6,.9,1.95),p=(24.5,1.35),d=(23,-12),t=(0,16),ev=1),'kai':dict(at=1,cx=(24.2,29.2,3.0,3.75),p=(28.4,3.35),d=(24,-12),t=(0,16),ev=1,anda=(24.8,3.3)),
- 'sunny':dict(at=0.3,cx=(17.0,20.6,.9,1.95),p=(19.2,1.4),d=(19,-12),t=(0,16),ev=1),'makena':dict(at=0.5,cx=(9.9,13.6,2.35,3.7),p=(11.4,3.0),d=(10.5,-12),t=(15,26)),
- 'efe':dict(at=1,cx=(6.4,8.6,2.35,3.7),p=(7.4,2.9),d=(8,-12),t=(15,26)),'zuri':dict(at=0.7,cx=(3.4,6.0,2.7,3.7),p=(4.2,3.2),d=(7.5,-12),t=(15,26),anda=(5.4,3.0))}
+G={'alex':dict(at=.5,cx=(21.4,24.5,-3.5,1.5),p=(22.6,-.6),d=(20.5,-40),t=(0,19),ev=1),'steve':dict(at=1,cx=(15.3,18.4,-1.5,3.3),p=(17.2,1.6),d=(19,-40),t=(0,19),ev=1),
+ 'noor':dict(at=.8,cx=(22.0,27,-10,-5),p=(23.6,-7),d=(21,-40),t=(0,19),ev=1),'kai':dict(at=1,cx=(23.2,30,2.95,3.75),p=(28.8,3.35),d=(22,-40),t=(0,19),ev=1,anda=(24.0,3.3)),
+ 'sunny':dict(at=.5,cx=(17.4,20.8,-8,-3),p=(19.3,-5),d=(19,-40),t=(0,19),ev=1),'makena':dict(at=.6,cx=(10.3,14,-4,1.5),p=(11.4,-1.2),d=(10.5,-40),t=(15,27)),
+ 'efe':dict(at=1,cx=(5.2,8.1,-2,3),p=(7.3,.8),d=(8,-40),t=(15,27)),'zuri':dict(at=.9,cx=(5.0,10.2,-10,-5),p=(5.8,-8.5),d=(8.5,-40),t=(15,27),anda=(9.4,-6.5))}
 SUBIR=-20*g2   # quem gravou estava olhando o chão à frente; aqui a novidade está no céu
 def tenta(q):
     nome,sem,outros=q;g=G[nome];R=np.random.default_rng(sem);T=int((g['t'][1]-g['t'][0])*20)+10;x0,x1,z0,z1=g['cx'];pos=np.array(g['p'],float)+R.uniform(-.15,.15,2);alvo=lambda p:np.arctan2(g['d'][0]-p[0],g['d'][1]-p[1])
