@@ -11,11 +11,12 @@ export function jogador(px,mat){
   const mao=b=>{const m=new THREE.Group();m.position.set(0,-9.5*P,0);b.add(m);return m;}, md=mao(bd),me=mao(be);
   return { root,corpo,cab,md,me,bd,be,
     /* o: passo(fase) ritmo(0..1) agacha golpe(0..1) escudo pulo olhar[yaw,pitch] corre */
-    pose({passo=0,ritmo=0,agacha=0,golpe=0,escudo=0,olhar=[0,0],segura=[0,0],braco,bracoE,t=0,caido=0}={}){
+    pose({passo=0,ritmo=0,agacha=0,golpe=0,escudo=0,olhar=[0,0],segura=[0,0],braco,bracoE,t=0,sentado=0}={}){
       const s=Math.sin(passo),r=.9*ritmo; pd.rotation.set(s*r*1.2,0,0); pe.rotation.set(-s*r*1.2,0,0); bd.rotation.set(-s*r-(segura[0]?.31:0),0,-.05-Math.cos(t*1.8)*.03); be.rotation.set(s*r-(segura[1]?.31:0),0,.05+Math.cos(t*1.8)*.03);
       tor.rotation.set(0,0,0); cab.position.set(0,24*P,0); tor.position.set(0,24*P,0); bd.position.set(-6*P,22*P,0); be.position.set(6*P,22*P,0); pd.position.z=pe.position.z=0; pd.position.y=pe.position.y=12*P;
       if(golpe){ const g=Math.sin(golpe*Math.PI),k=Math.sin((1-(1-golpe)**4)*Math.PI); tor.rotation.y=-Math.sin(Math.sqrt(golpe)*Math.PI*2)*.2; bd.rotation.x-=k*1.2+g*.6; bd.rotation.y+=tor.rotation.y*2; bd.rotation.z+=g*.4; }
       if(escudo) be.rotation.set(-.95,-.5*escudo,0);
+      if(sentado){ pd.rotation.set(-1.45,.2,.05); pe.rotation.set(-1.45,-.2,-.05); }
       if(braco) bd.rotation.set(...braco); if(bracoE) be.rotation.set(...bracoE);
       if(agacha){ tor.rotation.x=.5; cab.position.y=(24-4.2)*P; tor.position.y=(24-3.2)*P; bd.position.y=be.position.y=(22-3.2)*P; pd.position.z=pe.position.z=-4*P; bd.rotation.x-=.4; be.rotation.x-=.4; pd.position.y=pe.position.y=(12-.2)*P; }
       cab.rotation.set(clamp(olhar[1],-1.2,1.2),clamp(olhar[0],-1.1,1.1),0,'YXZ'); } };

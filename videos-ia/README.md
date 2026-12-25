@@ -19,3 +19,16 @@ Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
 - Narrador: só a voz (Antônio), nunca aparece em cena; enquanto ele fala, nenhuma logo fica marcada.
 - Personalidades: Grok é o fodão que protege a galera; Claude age como uma pessoa normal; DeepSeek é patriota; ChatGPT é animado e tem plano para tudo; Gemini é curioso e confia em tudo que pesquisa.
 - `logos/` marcas das empresas (pacote npm `@lobehub/icons-static-svg`).
+
+## Episódio 2: "A porta às 3 da manhã" (`src/casa/`)
+
+`./fazer2.sh` gera `prontos/ep02.mp4`. Antes, baixe os dois mods de decoração e aponte as pastas:
+
+- `CFM` = `src/main/resources/assets/cfm` de https://github.com/MrCrayfish/MrCrayfishFurnitureMod (GPL v3)
+- `ADORN` = raiz de https://github.com/Juuxel/Adorn (MIT)
+
+Os modelos dos mods são lidos dessas pastas e não ficam neste repositório. Ponha o crédito dos dois na descrição do vídeo.
+
+- `modelos.mjs` lê modelos de bloco (jogo e mods). `luz.js` luz de interiores e noite. `props.js` celular, TV, cama, cadeado, ábaco, ring light...
+- `porta.js` casas, atuação e câmera, presas às palavras da fala. `tempo.mjs` duração. `som.py` trilha e efeitos.
+- `node src/casa/render.mjs ep voz saida --foto takes` tira uma foto de cada cena, para conferir antes de renderizar.

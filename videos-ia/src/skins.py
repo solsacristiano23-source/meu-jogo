@@ -75,4 +75,24 @@ def gemini():
     membros(s,lambda f,x,y:L if y<9 else ['4285f4','9b72cb','d96570','f9ab00'][x%4] if y==9 and f in'fedt' else 'f4f2f8',lambda f,x,y:'8f89a3' if y<9 else 'f4f2f8')
     for P in(CD,CE): s.tudo(P,lambda f,x,y:'a39db4' if y<5 else None,.05,'fedt')
     return s.i
-for n,f in dict(chatgpt=chatgpt,grok=grok,claude=claude,deepseek=deepseek,gemini=gemini).items(): f().save(f'{sys.argv[1]}/{n}.png')
+def ladrao():
+    s=Skin(6); K='1c1d22'; s.tudo(CAB,lambda f,x,y:('c99a78' if y in(3,4) and 0<x<7 else K) if f=='f' else K,.08)
+    s.desenho(CAB,'f',['.wk..kw.'],{'w':'ffffff','k':'20140e'},0,4); s.tudo(CHA,lambda f,x,y:'2b2d34' if f=='c' or f!='b' and y<2 else None,.08,'fcedt')
+    lis=lambda f,x,y:'d8d8d2' if y%4<2 else '24252b'; s.tudo(COR,lambda f,x,y:lis(f,x,y) if y<11 else '101114',.05); membros(s,lambda f,x,y:lis(f,x,y) if y<9 else '0f1013',lambda f,x,y:'2a2c36' if y<10 else '0d0e10'); return s.i
+def vovo():
+    s=Skin(7); P='e9bfa0'; C='d9d9de'
+    s.tudo(CAB,lambda f,x,y:C if f in'ct' or (f in'ed' and (y<6)) or (f=='f' and (y<2 or x in(0,7) and y<5)) else P,.05)
+    s.desenho(CAB,'f',['gwkggkwg','.ggppgg.','...pp...','..rrrr..'],{'g':'7a5a2a','w':'ffffff','k':'3a5a7a','p':'dca98a','r':'c06a6a'},0,3); s.tudo(CHA,lambda f,x,y:C if (f=='c' and 1<x<6 and 1<y<6) or (f=='t' and y<4 and 0<x<7) or (f=='f' and y==0) else None,.05,'cft')
+    s.tudo(COR,lambda f,x,y:'8a5a9a' if x in(0,1,6,7) or f!='f' else 'f0e4d8',.06); membros(s,lambda f,x,y:'8a5a9a' if y<9 else P,lambda f,x,y:'6a4a78' if y<8 else 'caaaaa' if y<10 else 'd98aa8'); return s.i
+def gemini_pijama():
+    s=Skin(5); s.i=gemini(); Z='6f7ff0'
+    def pj(f,x,y): return 'ffe27a' if (x*3+y*5)%13==0 else 'ffffff' if (x*5+y*2)%17==0 else Z
+    s.tudo(COR,pj,.03); s.desenho(COR,'f',['wwppppww','.wwppww.','...ww...','...b....','...w....','...w....','...b....'],{'w':'ffffff','p':'f0c6d8','b':'ff8fc0'})
+    for P in(JAQ,MD,ME,CD,CE): s.tudo(P,lambda f,x,y:None)
+    for P in(JAQ,MD,ME,CD,CE):
+        for f in 'efdtcb':
+            x0,y0,w,h=s.org(P,f)
+            for y in range(h):
+                for x in range(w): s.i.putpixel((x0+x,y0+y),(0,0,0,0))
+    membros(s,lambda f,x,y:pj(f,x,y) if y<9 else 'ffffff' if y==9 else 'f4f2f8',lambda f,x,y:pj(f,x+1,y) if y<9 else 'ff8fc0' if y>9 else 'ffffff'); return s.i
+for n,f in dict(chatgpt=chatgpt,grok=grok,claude=claude,deepseek=deepseek,gemini=gemini,ladrao=ladrao,vovo=vovo,gemini_pijama=gemini_pijama).items(): f().save(f'{sys.argv[1]}/{n}.png')
