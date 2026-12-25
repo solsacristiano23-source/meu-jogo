@@ -4,7 +4,7 @@ const {chromium}=createRequire(import.meta.url)('playwright'),src=import.meta.di
 const pagina=async()=>{
   const THREE=await import('three'),{jogador,item}=await import('/s/jogador.js');
   const T=2048,P=1/16,img=u=>new Promise((r,e)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>e(Error(u));i.src=u;}),lona=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')];};
-  const px=async(u,n)=>{const [c,g]=lona(n);g.drawImage(await img(u),0,0,n,n,0,0,n,n);return g.getImageData(0,0,n,n).data;};
+  const px=async(u,n)=>{const im=await img(u);n=n||im.width;const [c,g]=lona(n);g.drawImage(im,0,0,n,n,0,0,n,n);return g.getImageData(0,0,n,n).data;};
   let sem=7;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
   const R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(T,T);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setClearColor(0,0);
   const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(27.2,1,.1,200);cam.position.set(0,.35,7.6);cam.lookAt(0,1.07,0);
@@ -26,9 +26,9 @@ const pagina=async()=>{
     ['grok',0,.5,-.5,0,{olhar:[0,.03],braco:[-.12,0,-.22],bracoE:[.05,0,.24]},['#23252e','#8fa3c8',.4]],
     ['claude',-1.08,0,-.35,.16,{olhar:[.0,0],braco:[.05,0,-.22],bracoE:[.05,0,.2]},['#c8502a','#7d2a14',1.6,-1]],
     ['chatgpt',1.08,0,-.35,-.16,{olhar:[0,0],braco:[.05,0,-.2],bracoE:[.05,0,.22]},['#128a5e','#0a4a38',2.6]],
-    ['deepseek',-.485,H,.70,.12,{olhar:[-.05,.02],braco:[-.35,0,-.16],bracoE:[-.35,0,.03],pernas:[-.95,-.80]},['#d0202a','#f2c230',.9,-1]],
-    ['gemini',.485,H,.70,-.12,{olhar:[.05,.02],braco:[-.35,0,-.03],bracoE:[-.35,0,.16],pernas:[-.80,-.95]},['#7a4fe0','#f07ac0',3.2]]];
-  for(const [n,x,y,z,g,pose,cp] of gente){const j=jogador(await px('/k/'+n+'.png',64),mat);j.pose(pose);if(pose.pernas){j.pd.rotation.set(pose.pernas[0],.08,0);j.pe.rotation.set(pose.pernas[1],-.08,0);}j.root.position.set(x,y,z);j.root.rotation.y=g;if(n==='grok'){const e=item(await px('/i/diamond_sword.png',16),mat,{diagonal:true,escala:1.25});e.rotation.set(1.9,Math.PI/2,0,'YXZ');j.md.add(e);}trata(j.root);const c=capa(...cp);c.position.set(0,23.4*P,0);j.corpo.add(c);cena.add(j.root);}
+    ['deepseek',-0.555,H,.70,.12,{olhar:[-.05,.02],braco:[-.35,0,-.16],bracoE:[-.35,0,.03],pernas:[-.95,-.80]},['#d0202a','#f2c230',.9,-1]],
+    ['gemini',0.555,H,.70,-.12,{olhar:[.05,.02],braco:[-.35,0,-.03],bracoE:[-.35,0,.16],pernas:[-.80,-.95]},['#7a4fe0','#f07ac0',3.2]]];
+  for(const [n,x,y,z,g,pose,cp] of gente){const j=jogador(await px('/k/'+n+'.png'),mat);j.pose(pose);if(pose.pernas){j.pd.rotation.set(pose.pernas[0],.08,0);j.pe.rotation.set(pose.pernas[1],-.08,0);}j.root.position.set(x,y,z);j.root.rotation.y=g;if(n==='grok'){const e=item(await px('/i/diamond_sword.png',16),mat,{diagonal:true,escala:1.25});e.rotation.set(1.9,Math.PI/2,0,'YXZ');j.md.add(e);}trata(j.root);const c=capa(...cp);c.position.set(0,23.4*P,0);j.corpo.add(c);cena.add(j.root);}
   // cidade ao fundo
   const jan=[];for(let k=0;k<5;k++){const [c,g]=lona(128,256),[e,h]=lona(128,256);g.fillStyle=['#2a2f48','#33304c','#25304a','#3a3350','#2b2b44'][k];g.fillRect(0,0,128,256);h.fillStyle='#000';h.fillRect(0,0,128,256);for(let y=0;y<256;y+=8)for(let x=0;x<128;x+=8){g.fillStyle=`rgba(0,0,0,${rnd()*.16})`;g.fillRect(x,y,8,8);}
     for(let y=8;y<250;y+=24)for(let x=8;x<120;x+=16){const on=rnd()<.46;g.fillStyle=on?'#ffcf7a':'#161b30';g.fillRect(x,y,8,12);if(on){h.fillStyle=['#ffc266','#ffd99a','#ff9f4a','#9fd4ff'][rnd()*4|0];h.fillRect(x,y,8,12);}}
