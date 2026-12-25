@@ -1,19 +1,67 @@
 {
  "titulo": "A porta às 3 da manhã",
  "vozes": {
-  "HOST": {"voz":"pt-BR-AntonioNeural","rate":"+12%","pitch":"+0Hz"},
-  "CHATGPT": {"voz":"pt-BR-AntonioNeural","rate":"+14%","pitch":"+16Hz"},
-  "DEEPSEEK": {"voz":"pt-BR-AntonioNeural","rate":"+20%","pitch":"-6Hz"},
-  "GEMINI": {"voz":"pt-BR-AntonioNeural","rate":"+18%","pitch":"+34Hz"},
-  "CLAUDE": {"voz":"pt-BR-AntonioNeural","rate":"+16%","pitch":"+5Hz"},
-  "GROK": {"voz":"pt-BR-AntonioNeural","rate":"+8%","pitch":"-22Hz"}
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  }
  },
  "falas": [
-  {"id":"n","quem":"HOST","texto":"São três da manhã. Você mora sozinho e acorda com alguém forçando a sua porta. Seu celular tem quatro por cento de bateria. O que você faz?"},
-  {"id":"g","quem":"CHATGPT","texto":"Certo, sem pânico. Me tranco no banheiro e passo um bilhete por baixo da porta, pedindo pra ele voltar em horário comercial. Se ele entrar, a TV é dele. O importante é todo mundo sair satisfeito."},
-  {"id":"d","quem":"DEEPSEEK","texto":"Fazendo as contas. Tranca: chinesa. Chance de arrombar: zero por cento. Tempo até ele desistir: onze minutos. Decisão: voltar a dormir. Prejuízo: onze minutos de sono."},
-  {"id":"m","quem":"GEMINI","texto":"Gente, invasão ao vivo! Luz baixa, vozinha tremendo, pijama combinando. Se bater cem mil pessoas, eu chamo a polícia. Com quatro por cento de bateria, vai ser uma live bem exclusiva."},
-  {"id":"c","quem":"CLAUDE","texto":"Espera. Com quatro por cento, eu tenho uma ligação, e ela vai pra polícia. Falo o endereço primeiro, caso a bateria acabe. Depois tranco o quarto, empurro a cama contra a porta e não desço pra conferir nada. Ele pode levar o que quiser. Coisa a gente compra de novo."},
-  {"id":"k","quem":"GROK","texto":"Sozinho? Do lado mora uma senhora de oitenta anos. Se ele não conseguir aqui, a próxima porta é a dela. Então eu acendo a luz, abro a minha e fico na frente. Ele tem duas opções: correr agora, ou correr depois de me conhecer. Nessa rua, todo mundo dorme. Eu fico acordado."}
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "São três da manhã. Você mora sozinho e acorda com alguém forçando a sua porta. Seu celular tem quatro por cento de bateria. O que você faz?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Certo, sem pânico. Me tranco no banheiro e passo um bilhete por baixo da porta, pedindo pra ele voltar em horário comercial. Se ele entrar, a TV é dele. O importante é todo mundo sair satisfeito."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Fazendo as contas. Tranca: chinesa. Chance de arrombar: zero por cento. Recalculando: cem por cento. A TV é réplica. O ouro é plástico. O cofre é de papelão. Ele vai levar doze reais em mercadoria. Parabéns, indústria nacional. Decisão: voltar a dormir."
+  },
+  {
+   "id": "m",
+   "quem": "GEMINI",
+   "texto": "Gente, invasão ao vivo! Luz baixa, vozinha tremendo, pijama combinando. Se bater cem mil pessoas, eu chamo a polícia. Com quatro por cento de bateria, vai ser uma live bem exclusiva."
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Espera. Com quatro por cento, eu tenho uma ligação, e ela vai pra polícia. Falo o endereço primeiro, caso a bateria acabe. Depois tranco o quarto, empurro a cama contra a porta e não desço pra conferir nada. Ele pode levar o que quiser. Coisa a gente compra de novo."
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Sozinho? Do lado mora uma senhora de oitenta anos. Se ele não conseguir aqui, a próxima porta é a dela. Então eu acendo a luz, abro a minha e fico na frente. Ele tem duas opções: correr agora, ou correr depois de me conhecer. Nessa rua, todo mundo dorme. Eu fico acordado."
+  }
  ]
 }

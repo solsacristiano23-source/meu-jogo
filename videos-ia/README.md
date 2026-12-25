@@ -22,13 +22,26 @@ Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
 
 ## Episódio 2: "A porta às 3 da manhã" (`src/casa/`)
 
-`./fazer2.sh` gera `prontos/ep02.mp4`. Antes, baixe os dois mods de decoração e aponte as pastas:
+`./fazer2.sh` gera `prontos/ep02.mp4`. Antes, baixe e aponte:
 
 - `CFM` = `src/main/resources/assets/cfm` de https://github.com/MrCrayfish/MrCrayfishFurnitureMod (GPL v3)
 - `ADORN` = raiz de https://github.com/Juuxel/Adorn (MIT)
+- `MUSICA` = arquivo da música de fundo (não fica neste repositório)
+- `SONS` = `public/sounds` do pacote npm `game-sound-effects` (gravações CC0)
 
-Os modelos dos mods são lidos dessas pastas e não ficam neste repositório. Ponha o crédito dos dois na descrição do vídeo.
+Arquivos:
 
-- `modelos.mjs` lê modelos de bloco (jogo e mods). `luz.js` luz de interiores e noite. `props.js` celular, TV, cama, cadeado, ábaco, ring light...
-- `porta.js` casas, atuação e câmera, presas às palavras da fala. `tempo.mjs` duração. `som.py` trilha e efeitos.
-- `node src/casa/render.mjs ep voz saida --foto takes` tira uma foto de cada cena, para conferir antes de renderizar.
+- `ator.js` simula um jogador: aceleração, cabeça antes do corpo, colisão com blocos, braços com peso, objetos carregados.
+- `cenarios.js` rua e casas. `porta.js` direção: o que cada um faz em cada tomada e a câmera, presos às palavras da fala.
+- `luz.js` luz, sombra, céu. `props.js` objetos. `modelos.mjs` lê os modelos do jogo e dos mods. `ceu.py` monta o céu.
+- `som.py` vozes, música e efeitos gravados. Nenhum efeito é sintetizado.
+
+Conferir antes de renderizar (`node src/casa/render.mjs ep voz saida ...`):
+
+- `--foto 5,12.3` fotos nesses segundos. `--valida 0-30` acusa quem entra em bloco. `--valida piscas` acusa faces que piscam.
+
+Créditos para a descrição do vídeo:
+
+- Lua: "FullMoon2010", Gregory H. Revera, CC BY-SA 3.0 (Wikimedia Commons)
+- Retrato: "Xi Jinping 2019", Vice-Presidência da República, CC BY 2.0 (Wikimedia Commons)
+- Móveis: MrCrayfish's Furniture Mod (GPL v3) e Adorn (MIT). Mapa de estrelas: three-globe (MIT)

@@ -9,7 +9,7 @@ export function jogador(px,mat){
   const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.45)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel))); return j; };
   const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.55), tor=parte(J(0,24),8,12,4,0,16,16,16,32), bd=parte(J(-6,22),4,12,4,2,40,16,40,32), be=parte(J(6,22),4,12,4,2,32,48,48,48), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48);
   const mao=b=>{const m=new THREE.Group();m.position.set(0,-9.5*P,0);b.add(m);return m;}, md=mao(bd),me=mao(be);
-  return { root,corpo,cab,md,me,bd,be,
+  return { root,corpo,cab,md,me,bd,be,tor,pd,pe,
     /* o: passo(fase) ritmo(0..1) agacha golpe(0..1) escudo pulo olhar[yaw,pitch] corre */
     pose({passo=0,ritmo=0,agacha=0,golpe=0,escudo=0,olhar=[0,0],segura=[0,0],braco,bracoE,t=0,sentado=0}={}){
       const s=Math.sin(passo),r=.9*ritmo; pd.rotation.set(s*r*1.2,0,0); pe.rotation.set(-s*r*1.2,0,0); bd.rotation.set(-s*r-(segura[0]?.31:0),0,-.05-Math.cos(t*1.8)*.03); be.rotation.set(s*r-(segura[1]?.31:0),0,.05+Math.cos(t*1.8)*.03);
