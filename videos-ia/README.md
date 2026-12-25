@@ -13,8 +13,9 @@ Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
 
 ## Versão nova: só jogadores (imagens)
 
-`node src/imagens.mjs pasta` gera os quadros de `src/cenas.js`: sem narrador e sem texto, com o painel de logos e um círculo vermelho em quem fala.
+`node src/imagens.mjs pasta` gera os quadros de `src/cenas.js`: sem texto, com o painel de logos e um círculo vermelho em quem fala.
 
 - `skins/*.png` skins 64x64 desenhadas por `src/skins.py`; servem no próprio Minecraft. `jogador.js` é o modelo e os movimentos.
+- Narrador: só a voz (Antônio), nunca aparece em cena; enquanto ele fala, nenhuma logo fica marcada.
 - Personalidades: Grok é o fodão que protege a galera; Claude age como uma pessoa normal; DeepSeek é patriota; ChatGPT é animado e tem plano para tudo; Gemini é curioso e confia em tudo que pesquisa.
 - `logos/` marcas das empresas (pacote npm `@lobehub/icons-static-svg`).

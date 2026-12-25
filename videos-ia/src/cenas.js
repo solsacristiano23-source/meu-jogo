@@ -1,4 +1,4 @@
-// Cenas novas (quadros parados): só jogadores, sem narrador e sem texto; painel de logos marca quem fala.
+// Cenas novas (quadros parados): só jogadores, narrador só em voz, sem texto; painel de logos marca quem fala.
 import * as THREE from 'three';
 import { gerar, malha, chao } from './mundo.js';
 import { creeper } from './atores.js';
