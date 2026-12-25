@@ -158,6 +158,7 @@
  "skins": [
   "chatgpt",
   "gemini",
+  "outra:gemini",
   "claude",
   "deepseek",
   "vovo"
@@ -171,5 +172,6 @@
   "antes": 0.14,
   "batida": 0.5762,
   "n": 27
- }
+ },
+ "suave": true
 }
