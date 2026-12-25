@@ -6,7 +6,7 @@ class Skin:
     def __init__(s,sem): s.i=Image.new('RGBA',(64,64),(0,0,0,0)); s.r=random.Random(sem)
     def px(s,x,y,c,j=0,br=False):
         if c is None: return
-        c=H(c) if isinstance(c,str) else c; k=1+s.r.uniform(-j,j); s.i.putpixel((x,y),tuple(min(255,int(v*k)) for v in c)+(254 if br else 255,))
+        c=H(c) if isinstance(c,str) else c; k=1+s.r.uniform(-j,j)*.4; s.i.putpixel((x,y),tuple(min(255,int(v*k)) for v in c)+(254 if br else 255,))
     # faces de uma caixa: dir(e), frente(f), esq(d), tras(t), cima(c), baixo(b)
     def org(s,P,f):
         u,v,w,h,d=P; return {'e':(u,v+d,d,h),'f':(u+d,v+d,w,h),'d':(u+d+w,v+d,d,h),'t':(u+2*d+w,v+d,w,h),'c':(u+d,v,w,d),'b':(u+d+w,v,w,d)}[f]
@@ -95,4 +95,101 @@ def gemini_pijama():
             for y in range(h):
                 for x in range(w): s.i.putpixel((x0+x,y0+y),(0,0,0,0))
     membros(s,lambda f,x,y:pj(f,x,y) if y<9 else 'ffffff' if y==9 else 'f4f2f8',lambda f,x,y:pj(f,x+1,y) if y<9 else 'ff8fc0' if y>9 else 'ffffff'); return s.i
-for n,f in dict(chatgpt=chatgpt,grok=grok,claude=claude,deepseek=deepseek,gemini=gemini,ladrao=ladrao,vovo=vovo,gemini_pijama=gemini_pijama).items(): f().save(f'{sys.argv[1]}/{n}.png')
+
+# ---------- acabamento: volume, dobras de tecido e detalhes ----------
+def mult(s,x,y,k):
+    r,g,b,a=s.i.getpixel((x,y))
+    if a in(0,254):return
+    q=(k,k,k) if k>1 else (k**1.12,k**1.04,k**.86)     # sombra puxa pro azul, luz fica neutra
+    s.i.putpixel((x,y),tuple(min(255,max(0,round(v*m+(6*(k-1)*8 if k>1 else 0)))) for v,m in zip((r,g,b),q))+(a,))
+DOBRA={ # (x,y,força) em cada face de 4 de largura, e do tronco (8 de largura)
+ 'braco':[(0,4,.86),(1,5,.84),(2,5,.90),(1,4,1.10),(2,4,1.07),(3,6,.90),(2,7,.92),(0,1,1.08),(1,1,1.06)],
+ 'perna':[(1,5,.86),(2,5,.84),(0,6,.90),(1,4,1.09),(2,4,1.09),(3,7,.90),(2,8,.92),(1,1,1.05),(2,2,1.05)],
+ 'tronco':[(0,3,.90),(1,4,.90),(7,3,.90),(6,4,.90),(1,8,.90),(2,9,.92),(6,8,.90),(5,9,.92),(1,7,1.06),(6,7,1.06),(0,9,.90),(7,9,.90)]}
+def acaba(s,pele=(),liso=()):
+    for nome,Ps in dict(cab=(CAB,CHA),tronco=(COR,JAQ),braco=(BD,BE,MD,ME),perna=(PD,PE,CD,CE)).items():
+        for P in Ps:
+            for f in 'efdtcb':
+                x0,y0,w,h=s.org(P,f)
+                for y in range(h):
+                    for x in range(w):
+                        k=1.0
+                        if f in 'efdt':
+                            k*=1.07-.17*y/(h-1); k*={'f':1,'t':.95,'e':.96,'d':.96}[f]
+                            if x in(0,w-1):k*=.93
+                            if y==0:k*=1.05
+                            if y==h-1:k*=.90
+                        elif f=='b':k*=.72
+                        elif x in(0,w-1) or y in(0,h-1):k*=.95
+                        mult(s,x0+x,y0+y,k)
+                if nome in liso or f not in 'efdt' or nome=='cab':continue
+                for x,y,k in DOBRA[nome]:
+                    x=x if w==8 or nome!='tronco' else x//2
+                    if f in 'td':x=w-1-x
+                    mult(s,x0+x,y0+y,k)
+def tinge(s,P,f,pts,cor,br=False):
+    x0,y0,_,_=s.org(P,f)
+    for x,y in pts:s.px(x0+x,y0+y,cor,.02,br)
+def monitor(s,claro,escuro,led):
+    """cabeça de monitor: moldura com chanfro, saída de ar, encaixe e luz de ligado"""
+    for f in 'ed':
+        for y in(2,4,6):tinge(s,CAB,f,[(x,y) for x in range(2,6)],escuro)
+        tinge(s,CAB,f,[(0 if f=='d' else 7,y) for y in range(8)],claro)
+    tinge(s,CAB,'t',[(x,y) for x in(2,5) for y in(2,5)],claro);tinge(s,CAB,'t',[(3,3),(4,3),(3,4),(4,4)],escuro)
+    tinge(s,CAB,'c',[(x,3) for x in range(2,6)]+[(x,5) for x in range(2,6)],escuro)
+    borda=lambda f,p:tinge(s,CHA,f,p,claro)   # a moldura dá a volta na quina
+    borda('e',[(7,y) for y in range(8)]);borda('d',[(0,y) for y in range(8)]);borda('c',[(x,7) for x in range(8)]);borda('b',[(x,7) for x in range(8)])
+    tinge(s,CHA,'f',[(x,0) for x in range(8)],claro);tinge(s,CHA,'f',[(6,7)],led,True)
+def fino(n,s):
+    g=lambda P,f,pts,c,br=False:tinge(s,P,f,pts,c,br)
+    if n=='chatgpt':
+        monitor(s,'4b5d5b','1a2322','5be898')
+        g(COR,'f',[(1,0),(1,1),(2,2),(2,3),(6,0),(6,1),(5,2),(5,3)],'2c2f38');g(COR,'f',[(0,1),(0,2),(7,1),(7,2)],'1f2128')
+        g(COR,'f',[(5,7),(5,9)],'8f979c');g(COR,'f',[(1,8),(2,8),(6,8)],'090a0c');g(COR,'t',[(3,y) for y in range(7,12)],'090a0c');g(COR,'t',[(x,1) for x in range(1,7)],'23252c')
+        for P in(BD,BE):g(P,'f',[(3,8)],'8f979c');g(P,'d',[(0,8)],'8f979c')
+        for P in(PD,PE):g(P,'f',[(1,y) for y in range(1,9)],'262932');g(P,'f',[(1,10),(2,10)],'3a3d46')
+    if n=='claude':
+        g(CAB,'e',[(3,4),(4,4),(3,5)],'bdb8c4');g(CAB,'d',[(3,4),(4,4),(4,5)],'bdb8c4');g(CAB,'t',[(x,6) for x in range(1,7)],'c4c0cb');g(CAB,'f',[(2,7),(3,7),(4,7),(5,7)],'c4c0cb')
+        g(CHA,'t',[(3,2),(4,2)],'d97757');g(CHA,'c',[(3,3),(4,3),(3,4),(4,4)],'33353b')
+        g(COR,'f',[(1,0),(6,0),(1,1),(6,1)],'ef8746');g(COR,'f',[(2,6),(5,4)],'c9b8a0');g(COR,'t',[(x,4) for x in range(1,7)],'a34a1c');g(COR,'t',[(2,1),(5,1),(3,2),(4,2)],'b95522')
+        for f in 'efdt':
+            _,_,w,_=s.org(COR,f);g(COR,f,[(x,11) for x in range(0,w,2)],'8a3d15')
+            for P in(BD,BE):g(P,f,[(0,8),(2,8)],'8a3d15')
+            for P in(PD,PE):g(P,f,[(x,8) for x in range(4)],'26314a')
+        for P in(PD,PE):g(P,'f',[(1,9),(2,9)],'d97757');g(P,'f',[(1,10),(2,10)],'ffffff');g(P,'f',[(0,2),(3,2)],'46567a')
+    if n=='deepseek':
+        monitor(s,'ffffff','8fa3c4','48b4ff');g(CAB,'f',[(x,0) for x in range(1,7)],'14508f');g(CAB,'f',[(2,6),(3,6),(4,6),(5,6)],'2f86c9')
+        g(COR,'f',[(4,y) for y in range(6,11)],'12308f');g(COR,'f',[(5,6)],'d5dbe8');g(COR,'f',[(6,3)],'ffd83a')
+        for f in 'fedt':
+            _,_,w,_=s.org(COR,f);g(COR,f,[(x,10) for x in range(w)],'1a3fae')
+        g(JAQ,'f',[(0,9),(7,9),(0,8),(7,8)],'d8202a')
+        for P in(BD,BE):g(P,'e' if P is BD else 'd',[(1,1),(2,1)],'ffd83a');g(P,'f',[(1,9),(2,9)],'555c6c')
+        for P in(PD,PE):
+            g(P,'e' if P is PD else 'd',[(1,y) for y in range(9)],'eef1f8');g(P,'f',[(1,10),(2,10)],'d8202a');g(P,'f',[(1,11),(2,11)],'c3cad9')
+    if n in('gemini','gemini_pijama'):
+        monitor(s,'f4f0fa','a79db8','9b72cb')
+    if n=='gemini_pijama':
+        g(COR,'f',[(4,2),(4,5),(4,8)],'fff6d8');g(COR,'f',[(5,4),(6,4),(5,5),(6,5)],'8b99ff');g(COR,'f',[(5,4),(6,4)],'ffffff')
+        for f in 'fedt':
+            _,_,w,_=s.org(COR,f);g(COR,f,[(x,11) for x in range(w)],'ffffff')
+        for P in(PD,PE):g(P,'f',[(1,10),(2,10)],'fff0f7');g(P,'f',[(1,11),(2,11)],'2a1c28')
+    if n=='grok':
+        for f in 'ed':g(CAB,f,[(2,3),(2,5),(4,3),(4,5)],'121317');g(CAB,f,[(5,2),(6,2)],'6a6f79')
+        g(CAB,'f',[(1,2),(2,2),(5,2),(6,2)],'777d88');g(COR,'f',[(1,1),(6,1)],'7d838f');g(COR,'t',[(3,y) for y in range(1,10)]+[(4,y) for y in range(1,10)],'3f4249');g(COR,'t',[(1,3),(6,3),(1,7),(6,7)],'8b909a')
+        for P in(MD,ME):
+            for f in 'efdt':g(P,f,[(0,2),(3,2)],'9aa0ab')
+        for P in(PD,PE):g(P,'f',[(1,6),(2,6)],'5d616b');g(P,'f',[(1,7),(2,7)],'777d88');g(P,'f',[(0,9),(3,9)],'22242a')
+    if n=='ladrao':
+        g(CAB,'f',[(1,3),(6,3)],'a87a5a');g(CAB,'f',[(3,4),(4,4)],'b98a69');g(CAB,'f',[(2,6),(3,6),(4,6),(5,6)],'2c2e36')
+        for f in 'efdt':
+            _,_,w,_=s.org(COR,f);g(COR,f,[(x,10) for x in range(w)],'4a3018')
+        g(COR,'f',[(3,10),(4,10)],'c9a24a')
+        for P in(PD,PE):g(P,'e' if P is PD else 'd',[(1,4),(2,4),(1,5),(2,5)],'363948');g(P,'f',[(1,10),(2,10)],'2a2c34')
+        for P in(BD,BE):g(P,'f',[(x,9) for x in range(4)],'2a2c34')
+    if n=='vovo':
+        g(CAB,'f',[(1,5),(6,5)],'e8a08c');g(CAB,'c',[(x,y) for x in range(1,7) for y in(2,5)],'bcbcc6')
+        for f in 'ed':g(CAB,f,[(x,y) for x in range(1,7) for y in(1,3)],'c2c2cc')
+        g(COR,'f',[(x,0) for x in range(2,6)],'ffffff');g(COR,'f',[(3,1),(4,1)],'e8e4f4');g(COR,'f',[(4,3),(4,6),(4,9)],'c9a24a')
+        for y in(3,7):g(COR,'f',[(0,y),(7,y+1)],'c98ad0');g(COR,'t',[(2,y),(5,y+2)],'c98ad0')
+for n,f in dict(chatgpt=chatgpt,grok=grok,claude=claude,deepseek=deepseek,gemini=gemini,ladrao=ladrao,vovo=vovo,gemini_pijama=gemini_pijama).items():
+    s=Skin(9);s.i=f();fino(n,s);acaba(s,liso=('tronco','braco','perna') if n=='grok' else ());s.i.save(f'{sys.argv[1]}/{n}.png')

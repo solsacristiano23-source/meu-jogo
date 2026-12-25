@@ -55,14 +55,18 @@ for e in T['ev']:
     elif k=='espada':poe(fx,som('rpg-audio/drawKnife*.mp3',-10),t)
     elif k=='grilos':
         x=abre(f'{G}/opengameart/crickets-1.mp3');x/=np.abs(x).max();d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];poe(amb,fade(x,.25,min(.6,d/3)),t,.075*v)
-for o in T['ord']:poe(vo,abre(f"{voz}/{o['id']}.mp3",1),o['fala'])
+def nivela(x):
+    """cada voz no mesmo volume; sussurro sobe devagar até perto da fala normal, e um corte de grave tira o abafado"""
+    x=sosfiltfilt(butter(2,85,'high',fs=SR,output='sos'),x,axis=0).astype(np.float32);x=x+.35*sosfiltfilt(butter(1,[2200,6000],'band',fs=SR,output='sos'),x,axis=0).astype(np.float32)
+    x/=np.sqrt((x[np.abs(x)>.02*np.abs(x).max()]**2).mean());e=np.sqrt(uniform_filter1d(x[:,0]**2,int(.28*SR)));g=np.clip((1/np.maximum(e,.12))**.6,.6,2.6);g=uniform_filter1d(g,int(.12*SR));return (x*g[:,None]*.1).astype(np.float32)
+for o in T['ord']:poe(vo,nivela(abre(f"{voz}/{o['id']}.mp3",1)),o['fala'])
 # música: a segunda virada cai quando o Grok abre a porta; abaixa quando alguém fala
 m=abre(mus);vira=next(e['t'] for e in T['ev'] if e['tipo']=='vira');ref=float(sys.argv[6]) if len(sys.argv)>6 else 103.1;i0=int((ref-vira)*SR);m=m[i0:i0+N];m=np.pad(m,((0,N-len(m)),(0,0)));m=fade(m/np.sqrt((m**2).mean()),.8,1.6)
-en=np.abs(vo[:,0]);en=uniform_filter1d(maximum_filter1d(en[::48],160),220);en=np.interp(np.arange(N)/48,np.arange(len(en)),en);duck=1-.60*np.clip(en/(en.max()*.30),0,1)
+en=np.abs(vo[:,0]);en=uniform_filter1d(maximum_filter1d(en[::48],160),220);en=np.interp(np.arange(N)/48,np.arange(len(en)),en);duck=1-.70*np.clip(en/(en.max()*.22),0,1)
 r=lambda x:x/np.sqrt((x[np.abs(x)>.01]**2).mean());V=r(vo)*.145
 meio=sosfiltfilt(butter(1,[300,3200],'band',fs=SR,output='sos'),m,axis=0)  # abre espaço pra voz na faixa dela
-M=(m-meio*(.55*(1-duck)/.6)[:,None])*.088*duck[:,None]
-X=V+M+fx*.62*(1-.25*(1-duck)/.6)[:,None]+amb;X=np.tanh(X*1.05)
+M=(m-meio*(.62*(1-duck)/.7)[:,None])*.088*duck[:,None]
+X=V+M+fx*.62*(1-.35*(1-duck)/.7)[:,None]+amb;X=np.tanh(X*1.05)
 import wave;w=wave.open(out+'.t.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(X,-1,1)*32767).astype('<i2').tobytes());w.close()
 import re;I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-i',out+'.t.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
 subprocess.run(['ffmpeg','-v','error','-y','-i',out+'.t.wav','-af',f'volume={-14-I:.2f}dB,alimiter=limit=.86:attack=3:release=60:level=0','-ar',str(SR),out],check=True);subprocess.run(['rm',out+'.t.wav'])

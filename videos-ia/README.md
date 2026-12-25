@@ -31,14 +31,16 @@ Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
 
 Arquivos:
 
+- `../voz_gemini.py` vozes do Google AI Studio (`vozesGemini` no JSON: voz, jeito de falar e ritmo). As chaves ficam num arquivo fora do projeto, apontado por `GEMINI_CHAVES`. Plano grátis: 10 falas por dia, por chave e modelo; o original fica guardado em `*.bruto.npy`.
+- `../skins.py` desenha as skins, com sombreado e dobras de roupa.
 - `ator.js` simula um jogador: aceleração, cabeça antes do corpo, colisão com blocos, braços com peso, objetos carregados.
 - `cenarios.js` rua e casas. `porta.js` direção: o que cada um faz em cada tomada e a câmera, presos às palavras da fala.
-- `luz.js` luz, sombra, céu. `props.js` objetos. `modelos.mjs` lê os modelos do jogo e dos mods. `ceu.py` monta o céu.
+- `luz.js` luz, sombra, céu e física das plantas (vento, entortar com quem passa, voltar balançando). Planta só nasce onde não encosta em nada. `props.js` objetos. `modelos.mjs` lê os modelos do jogo e dos mods. `ceu.py` monta o céu.
 - `som.py` vozes, música e efeitos gravados. Nenhum efeito é sintetizado.
 
 Conferir antes de renderizar (`node src/casa/render.mjs ep voz saida ...`):
 
-- `--foto 5,12.3` fotos nesses segundos. `--valida 0-30` acusa quem entra em bloco. `--valida piscas` acusa faces que piscam.
+- `--foto 5,12.3` fotos nesses segundos. `--valida 0-30` acusa quem entra em bloco. `--valida piscas` acusa faces que piscam (casas, objetos e personagens). `--valida dentro` acusa objeto dentro de objeto.
 
 Créditos para a descrição do vídeo:
 

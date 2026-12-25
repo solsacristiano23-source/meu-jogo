@@ -63,5 +63,37 @@
    "quem": "GROK",
    "texto": "Sozinho? Do lado mora uma senhora de oitenta anos. Se ele não conseguir aqui, a próxima porta é a dela. Então eu acendo a luz, abro a minha e fico na frente. Ele tem duas opções: correr agora, ou correr depois de me conhecer. Nessa rua, todo mundo dorme. Eu fico acordado."
   }
- ]
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Charon",
+   "jeito": "Voz de quem conta uma situação tensa pra um amigo: baixa, próxima, ritmo ágil, deixando suspense no fim.",
+   "ritmo": 1.1
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa simpática e educada demais, calma, sorrindo enquanto entrega a casa inteira pro ladrão, como atendente gentil. Ritmo ágil.",
+   "ritmo": 1.02
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Frio, seco, calculista, humor sem expressão, frases cortadas como quem lê resultado de conta; orgulho contido em \"Parabéns, indústria nacional\". Ritmo rápido.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Puck",
+   "jeito": "Influenciador abrindo uma live, animado, exagerado, cochichando de empolgação em alguns trechos. Ritmo rápido.",
+   "ritmo": 1.1
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Pessoa sensata, tranquila e firme, falando baixo porque tem alguém na casa; começa com um \"Espera\" que freia a conversa. Ritmo ágil.",
+   "ritmo": 1.12
+  },
+  "GROK": {
+   "voz": "Algenib",
+   "jeito": "Voz grave e rouca, muito seguro, protetor, ameaça tranquila sem gritar, com pausas curtas antes das frases de efeito.",
+   "ritmo": 1.05
+  }
+ }
 }

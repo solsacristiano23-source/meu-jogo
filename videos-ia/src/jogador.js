@@ -6,8 +6,8 @@ const leitor=(d,W)=>(w,h,dd,u,v)=>(f,x,y)=>{ const [a,b]={f:[u+dd+x,v+dd+y],t:[u
 export function jogador(px,mat){
   const L=leitor(px,64), M=g=>new THREE.Mesh(g.fim(),mat), root=new THREE.Group(), corpo=new THREE.Group(); root.add(corpo); root.scale.setScalar(.9375);
   const J=(x,y,z=0)=>{const j=new THREE.Group();j.position.set(x*P,y*P,z*P);corpo.add(j);return j;};
-  const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.45)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel))); return j; };
-  const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.55), tor=parte(J(0,24),8,12,4,0,16,16,16,32), bd=parte(J(-6,22),4,12,4,2,40,16,40,32), be=parte(J(6,22),4,12,4,2,32,48,48,48), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48);
+  const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.45,dz=0)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel))); for(const m of j.children)if(m.isMesh)m.position.z=dz*P; return j; };
+  const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.55), tor=parte(J(0,24),8,12,4,0,16,16,16,32,.5), bd=parte(J(-6,22),4,12,4,2,40,16,40,32,.38), be=parte(J(6,22),4,12,4,2,32,48,48,48,.38), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32,.42,.04), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48,.33);
   const mao=b=>{const m=new THREE.Group();m.position.set(0,-9.5*P,0);b.add(m);return m;}, md=mao(bd),me=mao(be);
   return { root,corpo,cab,md,me,bd,be,tor,pd,pe,
     /* o: passo(fase) ritmo(0..1) agacha golpe(0..1) escudo pulo olhar[yaw,pitch] corre */

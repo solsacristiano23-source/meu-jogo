@@ -12,7 +12,9 @@ export class Geo { constructor(){this.p=[];this.n=[];this.c=[];this.i=[];}
     const F={ f:[w,h,(x,y)=>[-X+x,topo-y,Z],[1,0,0],[0,0,1]], t:[w,h,(x,y)=>[X-x,topo-y,-Z],[-1,0,0],[0,0,-1]], d:[d,h,(x,y)=>[X,topo-y,Z-x],[0,0,-1],[1,0,0]], e:[d,h,(x,y)=>[-X,topo-y,-Z+x],[0,0,1],[-1,0,0]], c:[w,d,(x,y)=>[-X+x,topo,-Z+y],[1,0,0],[0,1,0]], b:[w,d,(x,y)=>[-X+x,topo-h,Z-y],[1,0,0],[0,-1,0]] };
     for(const [k,[a,b,o,u,n]] of Object.entries(F)) for(let y=0;y<b;y++)for(let x=0;x<a;x++){ const c=cor(k,x,y); if(!c) continue;
       const p=o(x,y),q=o(x+1,y+1), m=v=>v.map(t=>t*P);
-      if(rel){ const lo=[0,1,2].map(i=>Math.min(p[i],q[i])-(n[i]?0:.02)),hi=[0,1,2].map(i=>Math.max(p[i],q[i])+(n[i]?0:.02)); for(let i=0;i<3;i++) if(n[i]){ if(n[i]>0) hi[i]+=rel; else lo[i]-=rel; } this.cubo(...m(lo),...m(hi),c); }
+      if(rel){ // camada de fora: casca inflada como no jogo, com borda onde o desenho acaba (sem peças sobrepostas)
+        const cy=topo-h/2,I=([a,b,e])=>[a*(X+rel)/X,cy+(b-cy)*(h/2+rel)/(h/2),e*(Z+rel)/Z],Q=[o(x,y+1),o(x+1,y+1),o(x+1,y),o(x,y)],V=Q.map(v=>m(I(v))),B=Q.map(m),v=k==='c'?[0,0,1]:k==='b'?[0,0,-1]:[0,-1,0],tem=(a1,b1)=>a1>=0&&b1>=0&&a1<a&&b1<b&&cor(k,a1,b1),e=c.map(t=>t*.8); this.quad(...V,n,c);
+        for(const [i,j,dx,dy,w] of [[0,1,0,1,v],[1,2,1,0,u],[2,3,0,-1,v.map(t=>-t)],[3,0,-1,0,u.map(t=>-t)]])if(!tem(x+dx,y+dy))this.quad(V[i],B[i],B[j],V[j],w,e); }
       else { const p1=o(x,y+1),p2=o(x+1,y+1),p3=o(x+1,y),p4=o(x,y); this.quad(m(p1),m(p2),m(p3),m(p4),n,c); } } return this; }
   fim(){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3)); g.setAttribute('aCor',new THREE.Float32BufferAttribute(this.c.map(v=>v**2.2),3)); g.setIndex(this.i); return g; } }
 
