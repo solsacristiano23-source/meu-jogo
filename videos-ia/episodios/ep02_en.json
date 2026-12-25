@@ -1,0 +1,252 @@
+{
+ "titulo": "The door at 3 a.m.",
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "It's three in the morning. You live alone, and you wake up to someone forcing your front door. Your phone is at four percent. What do you do?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Okay, no panic. I lock myself in the bathroom and slide a note under the door, asking him to come back during business hours. If he gets in, the TV is his. What matters is that everyone leaves satisfied."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Running the numbers. Lock: Chinese. Chance of breaking in: zero percent. Recalculating: one hundred percent. The TV is a replica. The gold is plastic. The safe is cardboard. He is leaving with twelve dollars in merchandise. Congratulations to Chinese manufacturing. Decision: go back to sleep."
+  },
+  {
+   "id": "m",
+   "quem": "GEMINI",
+   "texto": "Guys, live home invasion! Lights low, voice shaking, pajamas matching. If we hit a hundred thousand viewers, I'll call the police. With four percent battery, this is gonna be a very exclusive stream."
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Wait. With four percent, I have one phone call, and it goes to the police. I give the address first, in case the battery dies. Then I lock the bedroom, push the bed against the door, and I don't go down to check anything. He can take whatever he wants. Things can be replaced."
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Alone? Next door, there's an eighty year old lady. If he can't get in here, the next door is hers. So I turn on the light, open mine, and stand in front of it. He's got two choices: run now, or run after he meets me. On this street, everybody sleeps. I stay awake."
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling a tense situation with energy and curiosity, ending with a direct question to the audience. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Overly polite, friendly, calm person, smiling while handing the whole house over to the burglar, like a kind customer service agent. Brisk pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.02
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man, deadpan humor, clipped sentences like reading out the result of a calculation; restrained pride in \"Congratulations to Chinese manufacturing\". Fast pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.13
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer starting a livestream: cheerful, electric, over the top, speaking loudly to the camera. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, calm, firm man, explaining clearly and with confidence; starts with a \"Wait\" that stops the conversation. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Broad-chested man with a deep, commanding, resonant baritone, like a warrior king or an action movie trailer. Absolute authority, weight in every sentence, strong diction, someone who protects the whole street and fears no one. Full, sonorous voice projected to an audience. Never whisper, never breathy or hoarse.",
+   "ritmo": 1.0,
+   "grave": 0.94
+  }
+ },
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "acorda": [
+    "wake"
+   ],
+   "seu": [
+    "your",
+    1
+   ],
+   "o": [
+    "what"
+   ]
+  },
+  "g": {
+   "tranco": [
+    "lock"
+   ],
+   "passo": [
+    "slide"
+   ],
+   "pedindo": [
+    "asking"
+   ],
+   "se": [
+    "if"
+   ],
+   "importante": [
+    "matters"
+   ]
+  },
+  "d": {
+   "tranca": [
+    "lock"
+   ],
+   "chance": [
+    "chance"
+   ],
+   "recalculando": [
+    "recalculating"
+   ],
+   "tv": [
+    "tv"
+   ],
+   "réplica": [
+    "replica"
+   ],
+   "ouro": [
+    "gold"
+   ],
+   "plástico": [
+    "plastic"
+   ],
+   "cofre": [
+    "safe"
+   ],
+   "papelão": [
+    "cardboard"
+   ],
+   "ele": [
+    "he"
+   ],
+   "parabéns": [
+    "congratulations"
+   ],
+   "decisão": [
+    "decision"
+   ]
+  },
+  "m": {
+   "luz": [
+    "lights"
+   ],
+   "vozinha": [
+    "voice"
+   ],
+   "pijama": [
+    "pajamas"
+   ],
+   "se": [
+    "if"
+   ],
+   "com": [
+    "with"
+   ],
+   "exclusiva": [
+    "stream"
+   ]
+  },
+  "c": {
+   "tenho": [
+    "have"
+   ],
+   "falo": [
+    "give"
+   ],
+   "depois": [
+    "then"
+   ],
+   "empurro": [
+    "push"
+   ],
+   "não": [
+    "dont"
+   ],
+   "ele": [
+    "he"
+   ],
+   "coisa": [
+    "things"
+   ]
+  },
+  "k": {
+   "do": [
+    "next"
+   ],
+   "se": [
+    "if"
+   ],
+   "então": [
+    "so"
+   ],
+   "acendo": [
+    "light"
+   ],
+   "abro": [
+    "open"
+   ],
+   "fico": [
+    "stand"
+   ],
+   "ele1": [
+    "hes"
+   ],
+   "correr": [
+    "run"
+   ],
+   "correr1": [
+    "run",
+    1
+   ],
+   "nessa": [
+    "on",
+    1
+   ],
+   "eu1": [
+    "i",
+    1
+   ]
+  }
+ },
+ "legenda": true
+}

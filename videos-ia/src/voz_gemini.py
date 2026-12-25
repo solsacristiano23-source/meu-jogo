@@ -7,7 +7,8 @@ ep=json.load(open(sys.argv[1]));ref,out=sys.argv[2:4];so=sys.argv[4].split(',') 
 CH=[l.strip() for l in open(os.environ['GEMINI_CHAVES']) if l.strip() and l[0]!='#'];MOD=ep.get('modeloVoz','gemini-3.1-flash-tts-preview');SR=24000;os.makedirs(out,exist_ok=True)
 def fala(f,i):
     v=ep['vozesGemini'][f['quem']]
-    corpo={'contents':[{'parts':[{'text':f"# AUDIO PROFILE\nPersonagem brasileiro. {v['jeito']}\n\n### DIRECTOR'S NOTES\nStyle: conversa de verdade, sotaque brasileiro natural, nada de tom de locutor.\nPace: {v.get('passo','rápido')}.\n\n#### TRANSCRIPT\n{f['texto']}"}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':v['voz']}}}}}
+    en=ep.get('idioma')=='en';perfil=(f"American character. {v['jeito']}","real conversation, natural General American accent, not an announcer",'fast') if en else (f"Personagem brasileiro. {v['jeito']}","conversa de verdade, sotaque brasileiro natural, nada de tom de locutor",'rápido')
+    corpo={'contents':[{'parts':[{'text':f"# AUDIO PROFILE\n{perfil[0]}\n\n### DIRECTOR'S NOTES\nStyle: {perfil[1]}.\nPace: {v.get('passo',perfil[2])}.\n\n#### TRANSCRIPT\n{f['texto']}"}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':v['voz']}}}}}
     err=''
     for n in range(6):
         rq=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MOD}:generateContent',json.dumps(corpo).encode(),{'Content-Type':'application/json','x-goog-api-key':CH[(i+n)%len(CH)]})
@@ -43,8 +44,14 @@ def um(a):
     x=apara(np.load(bruto));r=ep['vozesGemini'][f['quem']].get('ritmo',1);gr=ep['vozesGemini'][f['quem']].get('grave',1);w=f"{out}/{f['id']}"
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'asetrate={int(SR*gr)},aresample={SR},atempo={r/gr:.4f}'+(',bass=g=1.5:f=140:w=.7' if gr<1 else ''),'-b:a','192k',w+'.mp3'],input=x.tobytes(),check=True)
     x=abre(w+'.mp3');g=alinha(abre(f"{ref}/{f['id']}.mp3"),x);P=[];ant=0
-    for t,d,p in json.load(open(f"{ref}/{f['id']}.json")):
-        s=max(ant,g(t));e=max(s+.05,g(t+d));P.append([round(s,3),round(e-s,3),p]);ant=s+.03
+    # começo de frase: gruda no instante exato em que o som volta depois da pausa
+    en=np.sqrt(np.convolve(x**2,np.ones(480)/480,'same'))[::240];lig=en>.035*np.percentile(en,97);ini=[k/100 for k in range(8,len(lig)) if lig[k] and not lig[k-8:k].any()];tk=f['texto'].split()
+    for n,(t,d,p) in enumerate(json.load(open(f"{ref}/{f['id']}.json"))):
+        q=g(t)
+        if n and len(tk)>n and tk[n-1][-1] in '.,!?:' and ini:
+            z=min(ini,key=lambda v:abs(v-q))
+            if abs(z-q)<.24:q=z
+        s=max(ant,q);e=max(s+.05,g(t+d));P.append([round(s,3),round(e-s,3),p]);ant=s+.03
     json.dump(P,open(w+'.json','w'),ensure_ascii=False);return f['id'],f'{len(x)/SR:.2f}s',f'(antes {json.load(open(ref+"/"+f["id"]+".json"))[-1][0]:.2f})'
 if __name__=='__main__':
     with ThreadPoolExecutor(3) as p:

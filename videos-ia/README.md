@@ -51,3 +51,7 @@ Créditos para a descrição do vídeo:
 ## Edit do final e som
 - `EDIT` em `src/casa/tempo.mjs` (batida, quantidade) e `edit()`/`efeito()` em `src/casa/porta.js`: cortes na batida, câmera lenta, zoom, brilho nos olhos. A explosão da música (segundo 103,07) cai no começo dela.
 - `src/casa/som.py`: todas as vozes saem no mesmo volume e a música fica em volume fixo, sem reagir às falas.
+
+## Outro idioma e legenda
+- `episodios/ep02_en.json`: versão em inglês. `idioma: en` troca o pedido de voz, `marcas` liga cada palavra que comanda a animação à palavra equivalente, `legenda: true` mostra uma palavra por vez (Montserrat, licença OFL em `midia/`).
+- `./fazer2.sh ep02_en` gera `prontos/ep02_en.mp4`.
