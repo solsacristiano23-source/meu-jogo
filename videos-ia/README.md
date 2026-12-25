@@ -47,3 +47,7 @@ Créditos para a descrição do vídeo:
 - Lua: "FullMoon2010", Gregory H. Revera, CC BY-SA 3.0 (Wikimedia Commons)
 - Retrato: "Xi Jinping 2019", Vice-Presidência da República, CC BY 2.0 (Wikimedia Commons)
 - Móveis: MrCrayfish's Furniture Mod (GPL v3) e Adorn (MIT). Mapa de estrelas: three-globe (MIT)
+
+## Edit do final e som
+- `EDIT` em `src/casa/tempo.mjs` (batida, quantidade) e `edit()`/`efeito()` em `src/casa/porta.js`: cortes na batida, câmera lenta, zoom, brilho nos olhos. A explosão da música (segundo 103,07) cai no começo dela.
+- `src/casa/som.py`: todas as vozes saem no mesmo volume e a música fica em volume fixo, sem reagir às falas.

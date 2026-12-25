@@ -41,7 +41,7 @@ def um(a):
     i,f=a;bruto=f"{out}/{f['id']}.bruto.npy"  # o limite grátis é de 10 falas por dia: guarda o original
     if not os.path.exists(bruto):np.save(bruto,fala(f,i))
     x=apara(np.load(bruto));r=ep['vozesGemini'][f['quem']].get('ritmo',1);gr=ep['vozesGemini'][f['quem']].get('grave',1);w=f"{out}/{f['id']}"
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'asetrate={int(SR*gr)},aresample={SR},atempo={r/gr:.4f}'+(',bass=g=4:f=140:w=.7' if gr<1 else ''),'-b:a','192k',w+'.mp3'],input=x.tobytes(),check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'asetrate={int(SR*gr)},aresample={SR},atempo={r/gr:.4f}'+(',bass=g=1.5:f=140:w=.7' if gr<1 else ''),'-b:a','192k',w+'.mp3'],input=x.tobytes(),check=True)
     x=abre(w+'.mp3');g=alinha(abre(f"{ref}/{f['id']}.mp3"),x);P=[];ant=0
     for t,d,p in json.load(open(f"{ref}/{f['id']}.json")):
         s=max(ant,g(t));e=max(s+.05,g(t+d));P.append([round(s,3),round(e-s,3),p]);ant=s+.03
