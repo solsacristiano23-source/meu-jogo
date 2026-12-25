@@ -13,7 +13,7 @@ mix=lambda a,b,k:tuple(round(p+(q-p)*k) for p,q in zip(H(a),H(b)))
 TODAS='efdtcb';LADO='efdt'
 
 def chatgpt():   # o apresentador simpático que só pensa nele: fraque, gravata-borboleta, piscadinha e relógio de ouro
-    s=Skin(1);M,Mc,Me='26403a','34534a','142420';F,Fe,Ce='16211f','0d1413','2c4640';V,Vc='1c7d5a','2aa277';W,O,Oc='f1f6f3','d9a63a','ffe08a';G,g='7dffc0','2fbf80'
+    s=Skin(1);M,Mc,Me='28332f','37443f','161d1b';F,Fe,Ce='16211f','0d1413','2c4640';V,Vc='1c7d5a','2aa277';W,O,Oc='f1f6f3','d9a63a','ffe08a';G,g='7dffc0','2fbf80'
     s.tudo(CAB,lambda f,x,y:'06110d' if f=='f' else M,.03)
     s.tudo(CHA,lambda f,x,y:Mc if f=='f' and(y==0 or x in(0,7)) else M if f=='f' and y==7 else Mc if(f,x) in(('e',7),('d',0)) or f in'cb' and y==7 else None,.02)
     D(s,CHA,'c',['.oooooo.','.oOOOOo.'],{'o':O,'O':Oc},'',0,3)                       # fita dourada no topo
@@ -23,7 +23,7 @@ def chatgpt():   # o apresentador simpático que só pensa nele: fraque, gravata
     D(s,COR,'f',['FFWWWWFF','FVBWWBVF','FVBggBVF','FVBWWBVF','FVVWWVVF','FVvOVVvF','FVVVVvVF','FVvOVVVF','FVVVVvVF','FVvOVVVF','FFVVVVFF','FFFFFFFF'],dict(F=F,W=W,V=V,v=Vc,B=g,g=G,O=Oc),'g')
     D(s,JAQ,'f',['LL....LL','LL....LL','LL....LL','FL....LF','FLL..LWF','FFL..LGF','FF....FF','FF....FF','FF....FF','LF....FL','F......F'],dict(L=Ce,F=F,W=W,G=G),'G')
     D(s,JAQ,'f',['OO','.O','..O'],{'O':Oc},'',2,8)                                                                    # corrente do relógio
-    s.face(JAQ,'t',lambda x,y:Ce if y==0 or x in(0,7) and y>8 else F,.04)
+    s.face(COR,'t',lambda x,y:Ce if y==0 or x in(0,7) and y>8 else F,.04)
     for f in'ed':s.face(JAQ,f,lambda x,y:F if y<11 else Fe,.04)
     s.tudo(JAQ,lambda f,x,y:F,.04,'c')
     membros(s,lambda f,x,y:F if y<8 else W if y==8 else 'e4ece8',lambda f,x,y:'10100f' if y>9 or f=='b' else '18191d')
@@ -64,7 +64,17 @@ def rosto_gemini(s):   # monitor branco com a estrela das quatro cores no lugar 
     M,Mc,Ms='eceaf2','ffffff','b9b5c6'
     s.tudo(CAB,lambda f,x,y:'100e18' if f=='f' else M,.02)
     s.tudo(CHA,lambda f,x,y:(Mc if y==0 else Ms if y==7 else M) if f=='f' and(x in(0,7) or y in(0,7)) else Mc if(f,x) in(('e',7),('d',0)) or f in'cb' and y==7 else None,.02)
-    D(s,CHA,'f',['..rr..','.orbb.','yybbbb','yyBBbb','.gGBb.','..GG..'],dict(r='f2474f',o='f08a3c',y='fbbc1c',b='3f8cff',B='2f74ea',g='7dbb42',G='1fae62'),'',1,1)
+    import math,colorsys
+    def cor(x,y):                                                                                                                             # gira pelas cores da logo: azul, vermelho, amarelo, verde
+        a=math.degrees(math.atan2(3.5-y,x-3.5))%360;R=[(0,215,.80,1),(90,355,.76,.96),(180,404,.88,1),(270,505,.80,.74),(360,575,.80,1)]
+        for p,q in zip(R,R[1:]):
+            if a<=q[0]:k=(a-p[0])/90;h,t,v=(p[n]+(q[n]-p[n])*k for n in(1,2,3));return tuple(round(c*255) for c in colorsys.hsv_to_rgb(h%360/360,t,v))
+    s.face(CAB,'f',lambda x,y:tuple(round(c*.42) for c in cor(x,y)) if 0<x<7 and 0<y<7 else '100e18',0)   # fundo: o degradê apagado
+    D(s,CAB,'f',['p....c','......','......','......','......','c...ww'],dict(c='35e6ff',p='ff3fa8',w='ffffff'),'',1,1)                       # pixels falhando
+    E=['...##...','..####..','.#####..','..#####.','..####..','...##...']                                                                     # estrela em degradê, cortada no meio pela falha
+    s.face(CHA,'f',lambda x,y:cor(x,y) if 0<y<7 and E[y-1][x]=='#' else None,0)
+    D(s,CHA,'f',['cc'],{'c':'35e6ff'},'',6,3);D(s,CHA,'f',['pp'],{'p':'ff3fa8'},'',0,4);  # pedaços que vazam para a moldura
+    D(s,CHA,'e',['..pp','cc..'],dict(c='35e6ff',p='ff3fa8'),'',4,3);D(s,CHA,'d',['cc..','..pp'],dict(c='35e6ff',p='ff3fa8'),'',0,3)
     for f in'ed':D(s,CAB,f,['kkkk','....','kkkk','....','kkkk'],{'k':'8f8a9f'},'',2,2)
     D(s,CAB,'t',['kkkk','k..k','k..k','kkkk'],{'k':Ms},'',2,2)
 
@@ -111,49 +121,45 @@ def claude():   # gente boa que pensa antes: gorro de tricô, cachecol, mochilin
     for P in(PD,PE):D(s,P,'f',['.WW.','.WW.'],{'W':Cr},'',0,9)
     return s.i
 
-def grok():   # cavaleiro da rua: armadura rachada por um corte de luz, gola de pelo, ombreira de espinho e capa rasgada
-    s=Skin(2);A,Ac,Ae,K='2f3239','565b66','1b1d22','0b0c0f';Z,Zc='8f97a6','c9d1de';L='dff0ff';F,Fc='70757f','a9afba';N,Nc,Ne='1a2340','2b3a66','10162a'
-    s.tudo(CAB,lambda f,x,y:A if f!='b' else K,.05)
-    D(s,CAB,'f',['aaaccaaa','aaaccaaa','kkkcckkk','kLLcakLL'[:8],'kkLccLkk','aakkkkaa','cakKKkac','.akkkka.'],dict(a=A,c=Ac,k=K,K=Ae,L=L),'L')            # viseira em V, olhos inclinados
-    D(s,CAB,'f',['kLLcccLL','kkLccLLk'],dict(k=K,L=L,c=Ac),'L',0,3);tinge(s,CAB,'f',[(7,3)],K);tinge(s,CAB,'f',[(5,3),(6,3)],L,True);tinge(s,CAB,'f',[(6,4)],K);tinge(s,CAB,'f',[(5,4)],L,True)
-    for f,m in(('e',0),('d',1)):
-        Q=['..aa.aaa','.aa.aaaa','ZZZZZZZZ','kkkkk...','.k.k....','kkkkk...','..aa....','ZZZZZZZZ'];Q=[l[::-1] for l in Q] if m else Q
-        D(s,CAB,f,Q,dict(a=Ac,Z=Z,k=K))
-    s.tudo(CHA,lambda f,x,y:{'c':Z if x in(3,4) else None,'t':Z if x in(3,4) and y<6 else None}.get(f),.05,'ct');D(s,CHA,'f',['cccZZccc','.ccZZcc.','...ZZ...','c......c','Z......Z','Zc....cZ','ZZc..cZZ','.ZZ..ZZ.'],dict(Z=Z,c=Ac))
-    for f,m in(('e',0),('d',1)):
-        Q=['Z...Z..Z','.Z.Z..Z.','........','........','......cc','.....ccZ','....cccZ','...cccZ.'];Q=[l[::-1] for l in Q] if m else Q;D(s,CHA,f,Q,dict(Z=Zc,c=Ac))
-    D(s,CHA,'f',['L..','.L.'],{'L':Zc},'',6,0);D(s,CAB,'f',['kkkaakkk','kLLkkLLk','kkLkkLkk','kkkkkkkk','kkakkakk'],dict(k=K,L=L,a=Ac),'L',0,2)      # olhos inclinados e um lasco de luz no elmo
-    s.tudo(COR,lambda f,x,y:Ae if y<10 else K,.06)
-    D(s,COR,'f',['kkaaaakk','kaaaaaak','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','kaaaaaak','kaccccak','bbbZZbbb','kkkkkkkk'],dict(a=A,c=Ac,Z=Z,L=L,k=Ae,b='3a2a1c'),'L')   # o corte do símbolo
-    D(s,COR,'f',['kkkkkkkk'],{'k':K},'',0,11)
-    P_=lambda f,x,y:(Fc if(x*3+y*2)%4==0 else F) if y<2 or y==2 and(x*5)%3==0 else None
-    s.tudo(JAQ,lambda f,x,y:P_(f,x,y),.08,LADO)                                                                                                  # gola de pelo
-    s.face(JAQ,'t',lambda x,y:P_('t',x,y) or(Ne if x in(0,7) else N),.06);
-    for f,x_ in(('e',0),('d',3)):s.face(JAQ,f,lambda x,y:P_(f,x,y) or(N if x==x_ else None),.06)
-    membros(s,lambda f,x,y:A if y<4 or f=='c' else Ae if y<6 else A if y<10 else K,lambda f,x,y:Ae if y<4 else A if y<11 else K)
+def grok():   # chefão: capuz e terno da skin base (skins/base/grok_terno.png), clareados para o corte aparecer, com os olhos inclinados
+    s=Skin(2);b=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../skins/base/grok_terno.png')).convert('RGBA')
+    T,Tc,Te,K='24262d','3a3d47','17181d','0c0d10';W,Wc,Wd='eef0f5','ffffff','b9bdc9';Z='9aa1b0'
+    for P,k,z in((CAB,1.2,14),(CHA,1.75,16)):                                      # capuz: o mesmo desenho, em cinza que se enxerga
+        for f in TODAS:
+            x0,y0,w,h=s.org(P,f)
+            for y in range(h):
+                for x in range(w):
+                    p=b.getpixel((x0+x,y0+y))
+                    if p[3]:v=min(255,p[0]*k+z*(p[0]>3));s.i.putpixel((x0+x,y0+y),(round(v*.93),round(v*.96),round(min(255,v*1.08)),255))
+    x0,y0,_,_=s.org(CHA,'f');[s.i.putpixel((x0+x,y0+3),(0,0,0,0)) for x in(1,2,5,6)]
+    D(s,CAB,'f',['kLLkkLLk','kkLkkLkk','aakkkkaa'],dict(k='07080a',L='dff0ff',a='4d515c'),'L',0,3)
+    risca=lambda x:T if x%3 else '2b2e37'                                         # risca de giz bem leve
+    s.tudo(COR,lambda f,x,y:risca(x) if f in LADO else T,.02)
+    D(s,COR,'f',['TWWgGWWT','TWWGgWWT','TWWgGWWT','TTWgGWTT','TTWgGWTT','TTvgGvTT','TTTvvTTT','TTTTkTTT','TTTTkTTT','TTTTkTTT','TTTkkTTT','bbbZZbbb'],dict(T=T,W=W,k=K,g='3c404c',G='565c6b',v=Tc,b=K,Z=Z))
+    D(s,JAQ,'f',['L......L','L......L','L......L','LL....LL','.L....L.','.LL..LL.','..LLLL..'],dict(L='454955'))   # lapela
+    tinge(s,COR,'f',[(3,8)],Z);tinge(s,JAQ,'f',[(0,9),(1,9),(6,9),(7,9)],Tc)                                                        # botão e bolsos
+    s.face(JAQ,'t',lambda x,y:Tc if y==0 else risca(x),.02)
+    membros(s,lambda f,x,y:risca(x) if y<9 and f in LADO else T if y<9 else W if y==9 else '15161a',lambda f,x,y:(Tc if f=='f' and x==(2 if y%5 else 1) else risca(x+1)) if y<10 else K)
     for P,a in((BD,'e'),(BE,'d')):
-        for f in LADO:tinge(s,P,f,[(x,6) for x in range(4)]+[(x,9) for x in range(4)],Z)
-        D(s,P,'f',['.cc.','.cc.'],{'c':Ac},'',0,7);D(s,P,'f',['Z.Z.'],{'Z':Ac},'',0,10)
-    s.tudo(MD,lambda f,x,y:(Zc if y==3 else Ac if y<3 else None) if f in LADO else Ac,.05,'efdtc');D(s,MD,'e',['.Z.Z','Z.Z.','.Z.Z'],{'Z':Zc},'',0,0);D(s,MD,'c',['Z..Z','.ZZ.','.ZZ.','Z..Z'],{'Z':Zc},'')       # ombreira de espinhos
-    s.tudo(ME,lambda f,x,y:(Fc if(x+y*3)%4==0 else F) if f=='c' or f in LADO and(y<2 or y==2 and x%2) else None,.08,'efdtc')                                       # o outro ombro é pelo
-    s.tudo(MD,lambda f,x,y:A if f in LADO and y in(7,8) else None,.05,LADO);s.tudo(ME,lambda f,x,y:L_ if(L_:=None) else(A if f in LADO and y in(7,8) else None),.05,LADO);
+        D(s,P,a,['..Z.'],{'Z':Z},'',0,9);D(s,P,'f',['g.g.'],{'g':'3d414c'},'',0,10);D(s,P,'t',['gg'],{'g':'5b6170'},'',1,10)                       # abotoadura e luvas
+    for P in(MD,ME):s.tudo(P,lambda f,x,y:(Tc if y==0 else T) if y<1 and f in LADO or f=='c' else None,.02,'efdtc')                              # ombro estruturado
     for P,C in((PD,CD),(PE,CE)):
-        D(s,P,'f',['kZZk','ZccZ','.ZZ.'],dict(k=A,Z=Z,c=Zc),'',0,4);D(s,P,'f',['.c..','.c..'],{'c':Ac},'',0,8);[tinge(s,P,f,[(x,10) for x in range(4)],Ac) for f in LADO]
-        s.face(C,'t',lambda x,y:(Nc if x==1 else N) if y<(9,6,8,5)[x if C is CD else 3-x] else None,.06)                                              # barra rasgada
+        s.tudo(C,lambda f,x,y:(Te if y==2 else T) if y<3 and f in LADO and not(f=='f' and x==(3 if P is PD else 0)) else None,.02,LADO)         # barra do paletó
+        D(s,P,'f',['.WW.','cccc'],{'W':'6d7484','c':'2a2c33'},'',0,10)                                                                            # sapato engraxado
     return s.i
+
 # logos: (caixa, face, desenho, cores, brilham, x, y); vão na camada de fora, em relevo
-NO=['.GGG.gg.','GGGGGggg','GGGGGggg','.gg..ggg','ggg..gg.','gggGGGGG','gggGGGGG','.gg.GGG.']
-ESTRELA=['...rr...','..orrb..','.yorbbb.','yyybbbbb','yyyBBbbb','.ygBBbb.','..gGBb..','...GG...']
-CORES_G=dict(r='ea4550',o='f08a3c',y='fbb51c',b='3f8cff',B='2f74ea',g='7dbb42',G='1fa05a')
+NO=['.ggg..','.ggggg','gg..gg','gg..gg','ggggg.','..ggg.']      # nó do ChatGPT: anel por dentro...
+PONTA=['..G...','.G..G.','.....G','G.....','.G..G.','...G..']   # ...e as pontas saltando por fora
+VERDE=dict(G='6fdf98',g='4fb877')
 LOGO=dict(
- chatgpt=[(CHA,'f',['.GG.g.','GGGGgg','.g..gg','gg..g.','ggGGGG','.g.GG.'],dict(G='6fe39b',g='47b978'),'',1,1),(JAQ,'t',NO,dict(G='66d992',g='43b073'),'',0,2)],
+ chatgpt=[(CAB,'f',NO,VERDE,'',1,1),(CHA,'f',PONTA,VERDE,'',1,1),(COR,'t',NO,VERDE,'',1,3),(JAQ,'t',PONTA,VERDE,'',1,3)],
  deepseek=[(JAQ,'t',['.....w.w','.....www','.www..w.','wwwwwww.','wkwwwww.','wwwwwww.','.sswww..'],dict(w='ffffff',s='b9cdf5',k='1c3191'),'',0,2)],
- gemini=[(JAQ,'t',ESTRELA,CORES_G,'',0,2)],gemini_pijama=[(JAQ,'t',ESTRELA,CORES_G,'',0,2)],
  claude=[(JAQ,'t',['c..cc..c','.c.cc.c.','..cccc..','cccccccc','cccccccc','..cccc..','.c.cc.c.','c..cc..c'],dict(c='fff0dc'),'',0,3)],
- grok=[(JAQ,'f',['WW...W','.WW.W.','..WW..','..WW..','.W.WW.','W...WW'],dict(W='f4f8ff'),'',1,3),(JAQ,'t',['.......W','..WWW.W.','.W...W..','.W..W.W.','.W.W..W.','..W...W.','.W.WWW..','W.......'],dict(W='eef2ff'),'',0,3)])
+ grok=[(JAQ,'f',['W.W','.W.','W.W'],dict(W='f4f8ff'),'',5,6),(JAQ,'t',['.......W','..WWW.W.','.W...W..','.W..W.W.','.W.W..W.','..W...W.','.W.WWW..','W.......'],dict(W='eef2ff'),'',0,3)])
 def poe_logos(s,n):
-    for P,f,L,pal,br,x,y in LOGO[n]:
-        if f=='t' and n not in('claude','grok'):          # a roupa das costas passa para a camada de dentro, para a logo saltar
+    for P,f,L,pal,br,x,y in LOGO.get(n,[]):
+        if f=='t' and P is JAQ and n in('deepseek','grok'):          # a roupa das costas passa para a camada de dentro, para a logo saltar
             a,b=s.org(JAQ,'t'),s.org(COR,'t')
             for j in range(a[3]):
                 for i in range(a[2]):
