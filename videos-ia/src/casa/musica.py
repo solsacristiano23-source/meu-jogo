@@ -19,7 +19,7 @@ def banco(padrao):
         m=re.search(r'_([A-G]#?)(-?\d)_',f);k=NT[m[1]]+12*(int(m[2])+2) if m else 21+2*int(re.search(r'_(\d+)\.wav',f)[1]);d.setdefault(k,[]).append(f)
     assert d,padrao;return d
 I={'piano':banco('Upright Piano/Player*_0[0-3]?.wav'),'spic':banco('spic_*_v2_*.wav'),'spicF':banco('spic_*_v1_*.wav'),'cello':banco('susvib_*_v1_*.wav'),'viol':banco('VlnEns*_v1.wav'),'trom':banco('tenortbn*_v2_*.wav'),'tuba':banco('Tuba3*_v2_*.wav'),'trompa':banco('MOHorn*_v2_*.wav')}
-P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato')}
+P={k:np.zeros((N+SR*6,2)) for k in('piano','cordas','spic','metal','baixo','bumbo','perc','prato','voz')}
 def poe(p,x,t,v=1,pan=0,solto=0):
     i=int((t+R.normal(0,solto))*SR)
     if i<0:x=x[-i:];i=0
@@ -105,6 +105,34 @@ for c in range(C0,5):
     if prim or w in'kE' and c in(-8,0):poe('prato',prato,t,.30 if prim else .55);poe('bumbo',bd[0],t,.5 if prim else .9)
     elif w=='b' and c%8==0:poe('prato',prato,t,.20)
     if w=='E' and c==2:poe('bumbo',bd[-1],t,.7);poe('prato',prato,t,.4)
+# vocal sem letra: vogais cantadas (midia/vocal), afinadas na melodia com deslize entre as notas e o vibrato original
+import pyworld as pw,os
+MV=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../midia/vocal/');VOG=[('a',.45,4.10),('a',5.75,8.40),('a',9.95,13.25),('b',.65,3.85),('b',5.10,8.20),('b',9.50,12.85),('b',14.10,17.35)]
+@lru_cache(None)
+def mundo(k):
+    n,a,b=VOG[k];x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',MV+n+'.flac','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)[int(a*SR):int(b*SR)].copy()
+    f0,t=pw.harvest(x,SR,f0_floor=120,f0_ceil=500);sp=pw.cheaptrick(x,f0,t,SR);ap=pw.d4c(x,f0,t,SR);f=np.where(f0>0,f0,np.median(f0[f0>0]));return f,sp,ap
+def canto(notas,k,brilho=1.0):
+    """notas: (duração em s, midi). Uma vogal só, ligando as notas"""
+    f,sp,ap=mundo(k);D=sum(d for d,_ in notas)+.35;n=int(D/.005);ix=np.linspace(4,len(f)-5,n) if n>len(f)-9 else np.arange(4,4+n);i0=ix.astype(int)
+    alvo=np.concatenate([np.full(int(round(d/.005)),float(m)) for d,m in notas]);alvo=np.pad(alvo,(0,max(0,n-len(alvo))),mode='edge')[:n];g=np.hanning(19);alvo=np.convolve(np.pad(alvo,9,mode='edge'),g/g.sum(),'valid')
+    des=12*np.log2(f/np.convolve(np.pad(f,60,mode='edge'),np.ones(121)/121,'valid'))[i0];t=np.arange(n)*.005;alvo=alvo+np.clip(des,-.5,.5)*.8+.16*np.sin(2*np.pi*5.3*t+R.random()*6)*np.clip((t-.5)/.6,0,1)-.9*np.exp(-t/.05)
+    y=pw.synthesize(440*2**((alvo-69)/12),sp[i0].copy(order='C'),ap[i0].copy(order='C'),SR,5.0);y=y/np.sqrt((y**2).mean())*.1;a,b=int(.07*SR),int(.38*SR);y[:a]*=np.linspace(0,1,a);y[-b:]*=np.linspace(1,0,b)**1.5;return y
+def poev(notas,t,v,pan,k):y=canto([(d*q,m) for d,m in notas],k);poe('voz',np.stack([y,y],1),t,v,pan,.008)
+FR={0:[(6,69),(2,70),(4,69),(4,65),(10,62)],4:[(8,74),(8,69),(12,70)],2:[(12,67),(4,70),(8,69)],6:[(4,70),(8,67),(4,65),(8,64)]}
+for c in range(C0,0):
+    t=V+c*4*B;ch=c>=-8;bl=(c+40)//8
+    if t<2.2:continue
+    if c%8 in((0,4) if not ch else (0,2,4)):
+        k=(c//2)%len(VOG);poev(FR[c%8],t,1 if not ch else 1.25,-.1,k)
+        if bl%2 or ch:poev([(d,m-12 if m>66 else m-5 if m in(65,62) else m) for d,m in FR[c%8][:1]]+[(d,m-12) for d,m in FR[c%8][1:]],t+.012,.45,.3,(k+3)%len(VOG))
+    if c%4==3 and c!=-1:                       # recortes curtos de "ah", como sample
+        for j,(i,m) in enumerate(((10,69),(11.5,69),(13,73),(14.5,69)) if bl%2 else ((8,64),(10,69),(13,73))):poev([(1.0,m)],t+i*q,.8,(-.35,.35)[j%2],j%3)
+# refrão na edit: coro de três vozes, na frente
+L1=[(4,69),(12,74),(6,74),(2,72),(8,70)];L2=[(6,70),(4,67),(6,70),(8,69),(10,73)]
+for ini,L,k in((0,L1,3),(8*B,L2,5)):
+    poev(L,V+ini,2.3,0,k);poev(L,V+ini+.017,1.1,-.5,0);poev([(d,m-12) for d,m in L],V+ini+.011,1.0,.5,2)
+poev([(4,69)],V-B*1.02,1.2,0,4)
 # respiro antes da edit: tudo para e a caixa puxa; metais crescem
 rv=prato[:int(B*SR)][::-1]*np.linspace(0,1,int(B*SR))[:,None]**2;poe('prato',rv,V-B,1.0);[poe('perc',caixa,V-B+i*B/6,.2+.09*i) for i in range(6)]
 # entrada do Grok: um golpe grave logo no começo da fala, na batida
@@ -117,6 +145,9 @@ dk=(1-.5*np.clip(np.interp(t,np.arange(len(e))*480,e),0,1))[:,None]
 nv=lambda k:P[k]/np.sqrt((P[k][np.abs(P[k]).max(1)>.01]**2).mean())
 ir=R.standard_normal((int(1.8*SR),2))*np.exp(-np.arange(int(1.8*SR))/SR*3.8)[:,None];ir=fl(fl(ir,5500,'low'),250,'high');ir/=np.sqrt((ir**2).sum(0))
 env=nv('piano')*.5+nv('cordas')*.6+nv('spic')*.45+nv('metal')*.5+nv('perc')*.12;sala=np.stack([fftconvolve(env[:,k],ir[:,k])[:n] for k in(0,1)],1)
-X=nv('piano')*.62*(.6+.4*dk)+fl(nv('cordas'),160,'high')*.42*dk+fl(nv('spic'),90,'high')*.50*dk+nv('metal')*.62*dk+fl(nv('baixo'),32,'high')*.58*dk+nv('bumbo')*.62+nv('perc')*.36+nv('prato')*.16+sala*.42
+vz=fl(P['voz'],220,'high');vz=vz/np.sqrt((vz[np.abs(vz).max(1)>.02]**2).mean());eco=np.zeros_like(vz)
+for k_ in(1,2,3):z=int(k_*3*q*SR);eco[z:]+=vz[:-z,::(-1 if k_%2 else 1)]*.34**k_
+ig=int(V*SR);esc=fl(vz,3200,'low');esc[ig:]=vz[ig:]*.85;sv=np.stack([fftconvolve((esc+eco)[:,k],ir[:,k])[:n] for k in(0,1)],1)
+X=(esc*.40+fl(eco,2600,'low')*.30+sv*.34)*(.75+.25*dk)+nv('piano')*.62*(.6+.4*dk)+fl(nv('cordas'),160,'high')*.42*dk+fl(nv('spic'),90,'high')*.50*dk+nv('metal')*.62*dk+fl(nv('baixo'),32,'high')*.58*dk+nv('bumbo')*.62+nv('perc')*.36+nv('prato')*.16+sala*.42
 X=X[:N];X=X+.7*fl(X,2200,'high',1);X/=np.sqrt((X**2).mean());X=np.tanh(X*.42);X/=np.abs(X).max()/.9
 w=wave.open(out,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close();print('edit',V,'grok',gk,[(k,round(float(np.abs(v).max()),1)) for k,v in P.items()])
