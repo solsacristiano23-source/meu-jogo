@@ -9,7 +9,7 @@ export const L={ uT:U.uT, uPa:{value:[...Array(24)].map(()=>new THREE.Vector4(0,
 const VAZ=`
 // o vazio: tudo que fica atrás da frente (z < uVaz.x) some, bloco por bloco; pouco antes de sumir o bloco racha como no jogo
 uniform vec4 uVaz; float hv(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
-float falta(vec3 w,vec3 n){ vec3 c=floor(w-n*.02); vec3 g=floor(c/5.); float r=hv(g)*6.+hv(floor(c/vec3(11.,14.,9.))+3.)*7.+hv(c+9.)*2.6; return c.z-(uVaz.x-r*uVaz.z); }
+float falta(vec3 w,vec3 n){ vec3 c=floor(w-n*.06); vec3 g=floor(c/5.); float r=hv(g)*6.+hv(floor(c/vec3(11.,14.,9.))+3.)*7.+hv(c+9.)*2.6; return c.z-(uVaz.x-r*uVaz.z); }
 `;
 const CEU=`
 uniform sampler2D uCeu,uNuv,uLua,uTerra; uniform vec3 uLD,uTD; uniform vec4 uInc; uniform float uDia,uGiro; uniform float uT; uniform vec4 uVaz;
