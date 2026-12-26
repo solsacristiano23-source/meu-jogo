@@ -89,7 +89,7 @@ const mira=(n,l,q,k=1)=>{if(k<=0)return;const m=pj[n][lad[l]],d=V(...q).sub(m.po
 const toca=(n,l,p,k=1)=>{const r=pj[n].root;r.updateMatrixWorld(true);mira(n,l,r.worldToLocal(V(...p)).toArray(),k);};
 const fone=(n,t,o={})=>{const c=PR.cel,m=pj[n].md;c.visible=true;m.add(c);c.position.set(0,-.6*P,3.2*P);c.rotation.set(1.5708,Math.PI,0);c.scale.setScalar(1);c.bat.visible=false;c.tela([.45,.6,.9]);};
 export function roteiro(){ const {C}=TL,w=(id,p,n=0)=>{const mk=D.ep.marcas?.[id]?.[p];if(mk)[p,n=0]=mk;const l=C[id].w.filter(q=>q.s===p);if(!l[n])throw Error(id+' '+p);return l[n].a;},T=(id,l,fim)=>l.forEach((k,i)=>takes.push({c:C[id],...k,ate:l[i+1]?.de??fim??C[id].t1})),ev=(tipo,t,o={})=>EV.push({tipo,t,...o});
-  const B=EDIT.batida,E1=C.k.fim+.15,b1=n=>E1+n*B,E0=TL.ord.at(-1).fim+EDIT.antes,b=n=>E0+n*B; ev('vento',0,{ate:E1,v:.55});ev('vento',C.i.t0,{ate:E0,v:.7});
+  const B=EDIT.batida,E1=C.k.fim+.15,b1=n=>E1+n*B,E0=TL.ord.at(-1).fim+EDIT.antes,b=n=>E0+n*B; ev('vento',0,{ate:E1,v:.55});ev('vento',C.i.t0,{ate:E0,v:.28});
   const LX={chatgpt:.9,gemini:1.85,claude:2.8,deepseek:3.75,grok:4.7},fila=(n,o={})=>({x:LX[n],z:[.2,-.15,.1,-.2,.15][Object.keys(LX).indexOf(n)],y:Y,calmo:1,...o});
   { // ===== abertura: o céu sumindo =====
     const c=C.n,s=w('n','só')-.12,q=w('n','ela')-.12,vo=w('n','vocês')-.14,qm=w('n','quem')-.1; ev('estrondo',.35,{v:.55});ev('pedras',.9,{v:.4});ev('estrondo',vo+.9,{v:.35});
