@@ -76,3 +76,4 @@ Créditos para a descrição do vídeo:
 - O vazio que apaga o mundo bloco por bloco fica no shader (`VAZ` em `src/casa/luz.js`) e usa as rachaduras do próprio jogo (`destroy_stage`). `S.vaz` diz até onde ele chegou; `S.racha` racha blocos do chão.
 - `src/casa/arranjo_nave.py`: escolhe os trechos da música do usuário (ela não fica no repositório) e põe as duas explosões nas duas edits. Depois: `som.py ... --pronta`.
 - Texturas: Faithful 64x, https://faithfulpack.net (crédito obrigatório na descrição).
+- `episodios/ep04_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês; `idioma` troca a tela da live). `src/casa/pausas.py` aperta ou abre as pausas de uma fala gravada.
