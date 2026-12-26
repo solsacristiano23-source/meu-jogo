@@ -1,0 +1,79 @@
+# Vídeos: perguntas para as IAs, em Minecraft
+
+`./fazer.sh ep01` gera `prontos/ep01.mp4` (1080x1920, 30 fps). Precisa de Node com Playwright/Chromium, Python 3 e ffmpeg.
+
+Novo episódio com a mesma situação (um creeper chega e explode): copie `episodios/ep01.json`, troque as falas e rode com o novo nome.
+O título, os textos de "morte" e os gestos ficam em `src/filme.js` (`interfaceTela`, `ATO`) e `src/timeline.mjs` (`MORTE`).
+
+- `voz.py` vozes e tempo de cada palavra. `pitch` (tom) e `rate` (ritmo) de cada personagem ficam no JSON.
+- `mundo.js` terreno e luz. `atores.js` personagens. `motor.js` shaders. `filme.js` câmera e atuação. `som.py` música e efeitos.
+
+Texturas: jogo Minecraft (Mojang), baixadas pelo pacote npm `minecraft-assets`; não ficam neste repositório.
+Paródia: as falas são inventadas. Não é um produto oficial de Minecraft.
+
+## Versão nova: só jogadores (imagens)
+
+`node src/imagens.mjs pasta` gera os quadros de `src/cenas.js`: sem texto, com o painel de logos e um círculo vermelho em quem fala.
+
+- `skins/*.png` skins 64x64 (as IAs vêm de `src/skins2.py skins`, com as logos em relevo; ladrão e vovó, de `src/skins.py`; as primeiras das IAs estão em `skins/v1`); servem no próprio Minecraft. `jogador.js` é o modelo e os movimentos.
+- Narrador: só a voz (Antônio), nunca aparece em cena; enquanto ele fala, nenhuma logo fica marcada.
+- Personalidades: Grok é o fodão que protege a galera; Claude age como uma pessoa normal; DeepSeek é patriota; ChatGPT é animado e tem plano para tudo; Gemini é curioso e confia em tudo que pesquisa.
+- `logos/` marcas das empresas (pacote npm `@lobehub/icons-static-svg`).
+
+## Episódio 2: "A porta às 3 da manhã" (`src/casa/`)
+
+`./fazer2.sh` gera `prontos/ep02.mp4`. Antes, baixe e aponte:
+
+- `CFM` = `src/main/resources/assets/cfm` de https://github.com/MrCrayfish/MrCrayfishFurnitureMod (GPL v3)
+- `ADORN` = raiz de https://github.com/Juuxel/Adorn (MIT)
+- `MUSICA` = arquivo da música de fundo (não fica neste repositório)
+- `SONS` = `public/sounds` do pacote npm `game-sound-effects` (gravações CC0)
+
+Arquivos:
+
+- `../voz_gemini.py` vozes do Google AI Studio (`vozesGemini` no JSON: voz, jeito de falar e ritmo). As chaves ficam num arquivo fora do projeto, apontado por `GEMINI_CHAVES`. Plano grátis: 10 falas por dia, por chave e modelo; o original fica guardado em `*.bruto.npy`.
+- `../skins.py` desenha as skins, com sombreado e dobras de roupa.
+- `ator.js` simula um jogador: aceleração, cabeça antes do corpo, colisão com blocos, braços com peso, objetos carregados.
+- `cenarios.js` rua e casas. `porta.js` direção: o que cada um faz em cada tomada e a câmera, presos às palavras da fala.
+- `luz.js` luz, sombra, céu e física das plantas (vento, entortar com quem passa, voltar balançando). Planta só nasce onde não encosta em nada. `props.js` objetos. `modelos.mjs` lê os modelos do jogo e dos mods. `ceu.py` monta o céu.
+- `som.py` vozes, música e efeitos gravados. Nenhum efeito é sintetizado.
+
+Conferir antes de renderizar (`node src/casa/render.mjs ep voz saida ...`):
+
+- `--foto 5,12.3` fotos nesses segundos. `--valida 0-30` acusa quem entra em bloco. `--valida piscas` acusa faces que piscam (casas, objetos e personagens). `--valida dentro` acusa objeto dentro de objeto.
+
+Créditos para a descrição do vídeo:
+
+- Lua: "FullMoon2010", Gregory H. Revera, CC BY-SA 3.0 (Wikimedia Commons)
+- Retrato: "Xi Jinping 2019", Vice-Presidência da República, CC BY 2.0 (Wikimedia Commons)
+- Móveis: MrCrayfish's Furniture Mod (GPL v3) e Adorn (MIT). Mapa de estrelas: three-globe (MIT)
+
+## Edit do final e som
+- `EDIT` em `src/casa/tempo.mjs` (batida, quantidade) e `edit()`/`efeito()` em `src/casa/porta.js`: cortes na batida, câmera lenta, zoom, brilho nos olhos. A explosão da música (segundo 103,07) cai no começo dela.
+- `src/casa/som.py`: todas as vozes saem no mesmo volume e a música fica em volume fixo, sem reagir às falas.
+
+## Outro idioma e legenda
+- `episodios/ep02_en.json`: versão em inglês. `idioma: en` troca o pedido de voz, `marcas` liga cada palavra que comanda a animação à palavra equivalente, `legenda: true` mostra uma palavra por vez (Montserrat, licença OFL em `midia/`).
+- `./fazer2.sh ep02_en` gera `prontos/ep02_en.mp4`.
+
+## Foto do canal
+- `node src/canal.mjs quadrada.png redonda.png` (com `MODULOS`).
+
+## Música própria
+- `musica.py tempo.json TR808WAV ORQUESTRA saida.wav` compõe a trilha presa à batida da edit, uma levada só do começo ao fim. Gravações: TR-808 (npm `@fluid-music/tr-808`) e orquestra VSCO-2-CE, CC0 (npm `@minicut/music-samples-1` e `-2`). Mixar com `som.py ... saida.wav SONS <segundo da edit> --edit 3.6 --nivel .35`.
+- Short com mais de 1 minuto e música reivindicada é bloqueado pelo YouTube, mesmo que só um trecho use a música. `som.py --musica-em k` faz a música entrar só nesse personagem.
+- Vocal sem letra: vogais em `midia/vocal`, afinadas na melodia dentro de `musica.py` (precisa de `pip install pyworld setuptools`).
+
+## ep03: Duas Terras, um botão
+- `episodios/ep03.json`: falas, ordem do painel, ritmo da edit e ajustes de cada voz (`aperta`). `src/casa/incursao.js`: cenários (terraço, Muralha, espaço, nuvens) e direção.
+- `./fazer3.sh` gera `prontos/ep03.mp4`. A música é do usuário e não fica no repositório.
+- `episodios/ep03_en.json`: versão em inglês. `marcas` liga cada deixa da direção à palavra em inglês; o celular troca de idioma por `idioma`; `gente` aponta os movimentos da rua montados para esse tempo.
+- Texturas dos blocos: pacote [Faithful 64x](https://faithfulpack.net) ([licença](https://faithfulpack.net/license)), lido de `FAITHFUL=.../textures/block`; sem ele, usa as do jogo. O pacote não fica no repositório e o crédito com link vai na descrição do vídeo. Lateral gramada, folhas fofas e água animada seguem a ideia dos mods Better Grass e Better Leaves.
+- `midia/terra.jpg`: Blue Marble (NASA, domínio público), via pacote `three-globe`.
+
+## ep04: Cinco IAs, quatro vagas
+- `episodios/ep04.json`: falas e ritmo das duas edits. `src/casa/nave.js`: cidade, plataforma, nave de quatro bancos e direção.
+- O vazio que apaga o mundo bloco por bloco fica no shader (`VAZ` em `src/casa/luz.js`) e usa as rachaduras do próprio jogo (`destroy_stage`). `S.vaz` diz até onde ele chegou; `S.racha` racha blocos do chão.
+- `src/casa/arranjo_nave.py`: escolhe os trechos da música do usuário (ela não fica no repositório) e põe as duas explosões nas duas edits. Depois: `som.py ... --pronta`.
+- Texturas: Faithful 64x, https://faithfulpack.net (crédito obrigatório na descrição).
+- `episodios/ep04_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês; `idioma` troca a tela da live). `src/casa/pausas.py` aperta ou abre as pausas de uma fala gravada.

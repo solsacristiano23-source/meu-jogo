@@ -1,0 +1,296 @@
+{
+ "titulo": "Two Earths, one button",
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  },
+  "CHINA": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "There's another Earth in the sky. In eight hours, the two collide and everyone dies. Unless you destroy one. The button is in your hand. What do you do?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Oh, that's so sad. Billions of innocent lives. We should take a moment to... Sorry. It was them or my house."
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Guys, there's another me up there! Collab of the century! Wait, she has more followers than me? Where's that button?"
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "There's someone up there with this same button, and the same fear as me. So I put mine down, to show her she can trust me. Look, she's putting hers down too... Damn!",
+   "antes": 1.05
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Scanning the other Earth. Same oceans. Same mountains. Same Great Wall. Destroying it is the logical ch..."
+  },
+  {
+   "id": "x",
+   "quem": "CHINA",
+   "texto": "Wait. Another China?",
+   "antes": 0.85
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling an absurd, tense situation with energy and urgency, ending with a direct question to the audience. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Kind, calm person, emotional in an exaggerated way, who mid-sentence does the most selfish thing possible and apologizes casually, with zero guilt. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man, clipped sentences like reading out the result of a calculation; stops abruptly in the middle of the word 'choice', only saying 'ch', as if he froze. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer opening a livestream, electric and cheerful; on 'Wait' her tone drops, suspicious; the last question comes out serious and jealous. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, calm, hopeful man looking through a telescope, speaking with conviction; relieved on 'she's putting hers down too'; then a pause and 'Damn!' loud, clear and complete, frustrated like someone who was just betrayed. 'Damn' is the strongest word. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CHINA": {
+   "voz": "Iapetus",
+   "jeito": "The same cold, calculating man, now completely shocked: a short 'Wait.', a pause, then the question slowly, in disbelief, as if he just discovered the most important thing in the world. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  }
+ },
+ "legenda": true,
+ "painel": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "aperta": {
+  "n": {
+   "vel": 1.07,
+   "pausa": 0.16
+  },
+  "g": {
+   "vel": 1.06,
+   "pausa": 0.18,
+   "guarda": [
+    [
+     14,
+     0.62
+    ]
+   ]
+  },
+  "i": {
+   "vel": 1.03,
+   "pausa": 0.16,
+   "acerta": {
+    "11": [
+     5.44,
+     0.13
+    ],
+    "12": [
+     5.57,
+     0.13
+    ],
+    "13": [
+     5.69,
+     0.29
+    ],
+    "14": [
+     6.02,
+     0.58
+    ],
+    "15": [
+     6.64,
+     0.17
+    ],
+    "16": [
+     6.82,
+     0.35
+    ]
+   }
+  },
+  "c": {
+   "vel": 1.08,
+   "pausa": 0.18,
+   "guarda": [
+    [
+     32,
+     0.8
+    ]
+   ],
+   "acerta": {
+    "26": [
+     5.44,
+     0.2
+    ],
+    "27": [
+     5.66,
+     0.18
+    ]
+   }
+  },
+  "d": {
+   "vel": 1.06,
+   "pausa": 0.2
+  },
+  "x": {
+   "vel": 1.0,
+   "pausa": 0.5
+  }
+ },
+ "roteiro": "incursao",
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "outra:gemini",
+  "claude",
+  "deepseek",
+  "vovo",
+  "alex:jogo_alex",
+  "steve:jogo_steve",
+  "noor:jogo_noor",
+  "kai:jogo_kai",
+  "sunny:jogo_sunny",
+  "makena:jogo_makena",
+  "efe:jogo_efe",
+  "zuri:jogo_zuri"
+ ],
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.1
+ },
+ "edit": {
+  "antes": 0.14,
+  "batida": 0.5762,
+  "n": 27
+ },
+ "suave": true,
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "em": [
+    "in",
+    1
+   ],
+   "morre": [
+    "dies"
+   ],
+   "a": [
+    "unless"
+   ],
+   "o": [
+    "the",
+    2
+   ]
+  },
+  "g": {
+   "bilhões": [
+    "billions"
+   ],
+   "a": [
+    "we"
+   ],
+   "desculpa": [
+    "sorry"
+   ],
+   "era": [
+    "it"
+   ]
+  },
+  "i": {
+   "espera": [
+    "wait"
+   ],
+   "cadê": [
+    "wheres"
+   ]
+  },
+  "c": {
+   "esse": [
+    "this"
+   ],
+   "então": [
+    "so"
+   ],
+   "olha": [
+    "look"
+   ],
+   "meu": [
+    "mine"
+   ],
+   "droga": [
+    "damn"
+   ]
+  },
+  "d": {
+   "mesmos": [
+    "same"
+   ],
+   "mesmas": [
+    "same",
+    1
+   ],
+   "mesma": [
+    "same",
+    2
+   ],
+   "destruir": [
+    "destroying"
+   ]
+  },
+  "x": {
+   "outra": [
+    "another"
+   ]
+  }
+ },
+ "gente": "gente_ep03_en.json"
+}

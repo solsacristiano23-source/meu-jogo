@@ -1,0 +1,100 @@
+{
+ "titulo": "A porta às 3 da manhã",
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "São três da manhã. Você mora sozinho e acorda com alguém forçando a sua porta. Seu celular tem quatro por cento de bateria. O que você faz?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Certo, sem pânico. Me tranco no banheiro e passo um bilhete por baixo da porta, pedindo pra ele voltar em horário comercial. Se ele entrar, a TV é dele. O importante é todo mundo sair satisfeito."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Fazendo as contas. Tranca: chinesa. Chance de arrombar: zero por cento. Recalculando: cem por cento. A TV é réplica. O ouro é plástico. O cofre é de papelão. Ele vai levar doze reais em mercadoria. Parabéns, indústria nacional. Decisão: voltar a dormir."
+  },
+  {
+   "id": "m",
+   "quem": "GEMINI",
+   "texto": "Gente, invasão ao vivo! Luz baixa, vozinha tremendo, pijama combinando. Se bater cem mil pessoas, eu chamo a polícia. Com quatro por cento de bateria, vai ser uma live bem exclusiva."
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Espera. Com quatro por cento, eu tenho uma ligação, e ela vai pra polícia. Falo o endereço primeiro, caso a bateria acabe. Depois tranco o quarto, empurro a cama contra a porta e não desço pra conferir nada. Ele pode levar o que quiser. Coisa a gente compra de novo."
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Sozinho? Do lado mora uma senhora de oitenta anos. Se ele não conseguir aqui, a próxima porta é a dela. Então eu acendo a luz, abro a minha e fico na frente. Ele tem duas opções: correr agora, ou correr depois de me conhecer. Nessa rua, todo mundo dorme. Eu fico acordado."
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador firme e envolvente, contando uma situação tensa com energia e curiosidade, terminando com uma pergunta direta pro público. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa simpática e educada demais, calma, sorrindo enquanto entrega a casa inteira pro ladrão, como atendente gentil. Ritmo ágil.",
+   "ritmo": 1.02
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Frio, seco, calculista, humor sem expressão, frases cortadas como quem lê resultado de conta; orgulho contido em \"Parabéns, indústria nacional\". Ritmo rápido.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Mulher jovem, influenciadora brasileira abrindo uma live: alegre, elétrica, exagerada, falando alto pra câmera. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Homem sensato, tranquilo e firme, explicando com clareza e segurança; começa com um \"Espera\" que freia a conversa. Voz cheia, projetada e clara, em volume normal de conversa. Nunca sussurrar, nunca cochichar, sem voz soprada.",
+   "ritmo": 1.0
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Homem de peito largo, voz de barítono profunda, imponente e ressonante, como um rei guerreiro ou trailer de cinema de ação. Autoridade absoluta, frases com peso, dicção forte, tom de quem protege a rua inteira e não tem medo de ninguém. Voz cheia, sonora, vibrante, projetada para uma plateia, em volume alto. Nunca sussurrar, nunca cochichar, sem voz soprada nem rouca.",
+   "ritmo": 1.0,
+   "grave": 0.94
+  }
+ }
+}
