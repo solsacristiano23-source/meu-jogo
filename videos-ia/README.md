@@ -70,3 +70,9 @@ Créditos para a descrição do vídeo:
 - `episodios/ep03_en.json`: versão em inglês. `marcas` liga cada deixa da direção à palavra em inglês; o celular troca de idioma por `idioma`; `gente` aponta os movimentos da rua montados para esse tempo.
 - Texturas dos blocos: pacote [Faithful 64x](https://faithfulpack.net) ([licença](https://faithfulpack.net/license)), lido de `FAITHFUL=.../textures/block`; sem ele, usa as do jogo. O pacote não fica no repositório e o crédito com link vai na descrição do vídeo. Lateral gramada, folhas fofas e água animada seguem a ideia dos mods Better Grass e Better Leaves.
 - `midia/terra.jpg`: Blue Marble (NASA, domínio público), via pacote `three-globe`.
+
+## ep04: Cinco IAs, quatro vagas
+- `episodios/ep04.json`: falas e ritmo das duas edits. `src/casa/nave.js`: cidade, plataforma, nave de quatro bancos e direção.
+- O vazio que apaga o mundo bloco por bloco fica no shader (`VAZ` em `src/casa/luz.js`) e usa as rachaduras do próprio jogo (`destroy_stage`). `S.vaz` diz até onde ele chegou; `S.racha` racha blocos do chão.
+- `src/casa/arranjo_nave.py`: escolhe os trechos da música do usuário (ela não fica no repositório) e põe as duas explosões nas duas edits. Depois: `som.py ... --pronta`.
+- Texturas: Faithful 64x, https://faithfulpack.net (crédito obrigatório na descrição).
