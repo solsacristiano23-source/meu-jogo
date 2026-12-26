@@ -54,6 +54,7 @@ for e in T['ev']:
     elif k=='disca':[poe(fx,som('ui-audio/click[1-5].mp3',-19),t+i) for i in(0,.19,.36)]
     elif k=='golpe':poe(fx,som('rpg-audio/knifeSlice*.mp3',-5,.8),t,v)
     elif k=='espada':poe(fx,som('rpg-audio/drawKnife*.mp3',-10),t)
+    elif k=='foto':poe(fx,som('opengameart/camera-[23].mp3',0),t,1.5)
     # incursão
     elif k=='clique':poe(fx,som('ui-audio/switch1[0-9].mp3',-3,.8),t);poe(fx,som('impact-sounds/impactMetal_light_*.mp3',-12,.8),t+.01)
     elif k=='explosao':poe(fx,som('sci-fi-sounds/lowFrequency_explosion_000.mp3',-1,.8),t,v);poe(fx,som('sci-fi-sounds/explosionCrunch_00[0-2].mp3',-7,.7),t+.03,v)

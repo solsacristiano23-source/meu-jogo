@@ -19,6 +19,6 @@ def rampa(x,a,b):
     if b:x[-b:]*=np.linspace(1,0,b)[:,None]
     return x
 M=np.zeros((N,2));poe=lambda x,t:M.__setitem__(slice(int(t*SR),int(t*SR)+len(x)),x[:N-int(t*SR)])
-poe(rampa(fundo(pega(0,E1,d1,E1)),.5,.004),0);poe(rampa(forte(pega(E1,E1+8*B,d1,E1),.14),.002,.012),E1)
+poe(rampa(fundo(pega(0,E1,d1,E1)),.5,.004),0);poe(rampa(forte(pega(E1,E1+10*B,d1,E1),.14),.002,.012),E1)
 poe(rampa(fundo(pega(volta,E0,d2,E0)),.5,.004),volta);poe(rampa(forte(pega(E0,N/SR,d2,E0),.155),.002,.05),E0)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',out],input=M.astype('<f4').tobytes(),check=True)

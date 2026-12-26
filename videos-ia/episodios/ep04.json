@@ -62,7 +62,7 @@
    "id": "k",
    "quem": "GROK",
    "texto": "Ninguém fica pra trás. Claude, Gemini, entrem. Os dois lugares são de vocês. O fim do mundo tá vindo? Ótimo. Cansei de esperar por ele.",
-   "depois": 4.444
+   "depois": 5.518
   },
   {
    "id": "i",
@@ -141,7 +141,7 @@
  "edit": {
   "antes": 0.14,
   "batida": 0.5368,
-  "n": 17
+  "n": 15
  },
  "suave": true,
  "dono_edit": "gemini"
