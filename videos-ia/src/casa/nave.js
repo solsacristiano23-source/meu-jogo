@@ -175,3 +175,5 @@ export function roteiro(){ const {C}=TL,w=(id,p,n=0)=>{const mk=D.ep.marcas?.[id
   const ed=takes.filter(k=>k.ed&&k.c===C.z);ed.forEach((k,i)=>k.ate=ed[i+1]?.de??C.z.t1);
 }
 export async function pecas(){ MOUSE.q=JSON.parse(D.ent.gente).mouse; }
+
+export {voa,dia,fone,toca,mira,lascas,poeIlha,parado,voz,Y};

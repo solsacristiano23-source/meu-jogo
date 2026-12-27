@@ -77,3 +77,4 @@ Créditos para a descrição do vídeo:
 - `src/casa/arranjo_nave.py`: escolhe os trechos da música do usuário (ela não fica no repositório) e põe as duas explosões nas duas edits. Depois: `som.py ... --pronta`.
 - Texturas: Faithful 64x, https://faithfulpack.net (crédito obrigatório na descrição).
 - `episodios/ep04_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês; `idioma` troca a tela da live). `src/casa/pausas.py` aperta ou abre as pausas de uma fala gravada.
+- `episodios/ep05.json` + `src/casa/herois.js`: "Você lutaria contra os vilões?" (por enquanto só as imagens das cenas). `src/skins3.py skins` desenha vilões, Grok rasgado e hologramas.
