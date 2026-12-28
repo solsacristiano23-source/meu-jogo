@@ -1,0 +1,275 @@
+{
+ "titulo": "Now it's quiet",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "A man on the bus ripped off your son's hearing aid because it was beeping. It was blue, with a dinosaur sticker. He threw it out the window and laughed: There. Now it's quiet. And he rides the same bus every day. What do you do?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I'd file a complaint with the company. They respond within thirty business days."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "I buy another one. Made in China. This one can hear thoughts."
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Guys, I was gonna post a video crying and... wait. Blue? With a dinosaur? That's my son!"
+  },
+  {
+   "id": "j",
+   "quem": "GEMINI2",
+   "texto": "Hi, mister! Remember the dinosaur kid? Just a little pinch. Wow, you're heavy! But messing with other people's kids is light work, huh? What a beautiful day for a boat ride! Oh, right. You're asleep."
+  },
+  {
+   "id": "k",
+   "quem": "GEMINI3",
+   "texto": "You're awake! Like it? No bus, no kids, no noise. You threw away his hearing aid. I throw away your phone. Scream all you want. Nobody can hear you out here."
+  },
+  {
+   "id": "z",
+   "quem": "GEMINI4",
+   "texto": "There. Now it's quiet.",
+   "antes": 2.75
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling an outrageous injustice with urgency. On 'There. Now it's quiet.' he mockingly imitates the villain. Ends with a direct question to the audience. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic, smiling man, like a clerk who trusts the system far too much. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and clipped sentences; 'Made in China.' with restrained pride. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.05
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young, laid-back female influencer recording a phone video, upbeat and shallow; on 'wait' the voice changes and gets serious; asks 'Blue? With a dinosaur?' realizing everything; 'That's my son!' comes out with a mother's anger. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "GEMINI2": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer getting revenge with fake sweetness and great humor, talking nonstop to a man: 'Hi, mister!' way too sweet; 'Just a little pinch.' cute; complains about his weight, laughing; talks about the boat ride like a vacation vlog; 'Oh, right.' remembering. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "GEMINI3": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer getting revenge with fake sweetness: 'You're awake! Like it?' upbeat, like showing off a hotel room; then cold and firm on 'You threw away his hearing aid. I throw away your phone.'; and mocking on 'Scream all you want. Nobody can hear you out here.' Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "GEMINI4": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer, satisfied, calm, mocking, saying the last word with a smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  }
+ },
+ "legenda": true,
+ "aperta": {},
+ "roteiro": "onibus",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.12
+ },
+ "suave": true,
+ "skins": [
+  "chatgpt:jogadores/chatgpt",
+  "deepseek:jogadores/deepseek",
+  "gemini:jogadores/gemini",
+  "filho:jogadores/filho",
+  "vilao:jogadores/vilao",
+  "alex:jogadores/alex",
+  "noor:jogadores/noor",
+  "kai:jogadores/kai",
+  "zuri:jogadores/zuri",
+  "efe:jogadores/efe",
+  "ari:jogadores/ari",
+  "sunny:jogadores/sunny"
+ ],
+ "edit": {
+  "antes": 0.3,
+  "batida": 0.5,
+  "n": 1
+ },
+ "grito": [0.18,0.26,0.25,0.3,0.59,0.86,0.89,0.84,0.8,0.78,0.7,0.46,0.18,0.07,0.04,0.03,0.08,0.39,0.82,0.91,0.72,0.56,0.5,0.5,0.53,0.53,0.52,0.5,0.49,0.46,0.46,0.49,0.5,0.51,0.52,0.5,0.52,0.62,0.65,0.52,0.38,0.37,0.34,0.17,0.04,0.06,0.11,0.1,0.04,0.0,0.0,0.0,0.01,0.04,0.17,0.51,0.82,0.82,0.68,0.61,0.65,0.77,0.89,0.94,0.92,0.94,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.93,0.74,0.45,0.15,0.06,0.13,0.12,0.04,0.0,0.0,0.0,0.01,0.03,0.04,0.05,0.06,0.06,0.04,0.05,0.07,0.11,0.35,0.78,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.97,0.94,0.94,0.89,0.75,0.58,0.5,0.54,0.56,0.38,0.13,0.03,0.05,0.08,0.08,0.04,0.01,0.0,0.0,0.0,0.02,0.2,0.6,0.9,0.93,0.88,0.8,0.51,0.18,0.04,0.24,0.68,0.92,0.96,0.99,0.93,0.81,0.82,0.93,0.98,0.99,1.0,0.96,0.92,0.8,0.58,0.53,0.58,0.62,0.58,0.37,0.27,0.46,0.64,0.65,0.6,0.56,0.5,0.46,0.43,0.44,0.54,0.61,0.55,0.44,0.32,0.17,0.05,0.03,0.05,0.05,0.03,0.01,0.0,0.0,0.01,0.05,0.21,0.55,0.88,0.98,0.95,0.95,0.98,0.99,0.95,0.93,0.97,0.94,0.87,0.83,0.79,0.77,0.78,0.82,0.89,0.87,0.85,0.83,0.84,0.93,0.97,0.92,0.88,0.88,0.87,0.8,0.74,0.72,0.7,0.7,0.69,0.66,0.66,0.67,0.67,0.69,0.72,0.7,0.64,0.71,0.85,0.8,0.65,0.69,0.82,0.69,0.31,0.06,0.03,0.06,0.06,0.03,0.01,0.0,0.0,0.0,0.0],
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "arrancou": [
+    "ripped"
+   ],
+   "porque": [
+    "because"
+   ],
+   "apitava": [
+    "beeping"
+   ],
+   "era": [
+    "was",
+    1
+   ],
+   "jogou": [
+    "threw"
+   ],
+   "riu": [
+    "laughed"
+   ],
+   "pronto": [
+    "there"
+   ],
+   "agora": [
+    "now"
+   ],
+   "silêncio": [
+    "quiet"
+   ],
+   "e1": [
+    "and",
+    1
+   ],
+   "o2": [
+    "what"
+   ]
+  },
+  "g": {
+   "eles": [
+    "they"
+   ],
+   "trinta": [
+    "thirty"
+   ]
+  },
+  "d": {
+   "outro": [
+    "another"
+   ],
+   "esse": [
+    "this"
+   ]
+  },
+  "i": {
+   "eu": [
+    "i"
+   ],
+   "vídeo": [
+    "video"
+   ],
+   "chorando": [
+    "crying"
+   ],
+   "peraí": [
+    "wait"
+   ],
+   "com": [
+    "with"
+   ],
+   "esse": [
+    "thats"
+   ]
+  },
+  "j": {
+   "moço": [
+    "mister"
+   ],
+   "só": [
+    "just"
+   ],
+   "picadinha": [
+    "pinch"
+   ],
+   "nossa": [
+    "wow"
+   ],
+   "pra": [
+    "but"
+   ],
+   "olha": [
+    "what"
+   ],
+   "ih": [
+    "oh"
+   ],
+   "lembra": [
+    "remember"
+   ]
+  },
+  "k": {
+   "gostou": [
+    "like"
+   ],
+   "sem": [
+    "no"
+   ],
+   "sem1": [
+    "no",
+    1
+   ],
+   "sem2": [
+    "no",
+    2
+   ],
+   "você": [
+    "you"
+   ],
+   "jogo": [
+    "throw"
+   ],
+   "pode": [
+    "scream"
+   ],
+   "aqui": [
+    "nobody"
+   ]
+  }
+ },
+ "nao": [0.07,0.08,0.26,0.64,0.86,0.91,0.96,1.0,1.0,0.98,0.96,0.97,0.98,0.92,0.85,0.84,0.81,0.69,0.54,0.45,0.45,0.39,0.25]
+}

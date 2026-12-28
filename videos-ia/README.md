@@ -86,3 +86,6 @@ Créditos para a descrição do vídeo:
 - `"prova":1` no json mostra só as skins, de frente e de costas.
 - `src/skins_jogadores.py skins/jogadores`: baixa as skins feitas por jogadores (minecraft.how) e põe só a logo na tela das IAs. São dos autores, então ficam fora do repositório; rode antes de renderizar.
 - O evento `grito` usa `grito.mp3` da pasta de vozes (a boca segue o campo `grito` do json) e some com a subida da câmera.
+- Rosto de pixels (`ROSTO` em `onibus.js`): boca em quatro aberturas, pálpebras e sobrancelhas nas cores da skin. `vivo` dá respiração, peso e piscadas ao homem.
+- `src/casa/grito.py grito.wav ep.json vozes inicioNao fimNao`: prepara o grito e o "Não!" e grava a abertura da boca no json.
+- `episodios/ep06_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês).

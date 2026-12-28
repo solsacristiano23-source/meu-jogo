@@ -126,6 +126,7 @@ for e in T['ev']:   # silêncio de verdade: nada além da voz
     if e['tipo']=='mudo':
         i=int(e['t']*SR);k=int(.05*SR);q=np.zeros((N,1),np.float32);q[:i]=1;q[i-k:i,0]=np.linspace(1,0,k);M=M*q;fx=fx*q;amb=amb*q
 for e in T['ev']:   # grito: perto no começo, vai sumindo com a subida da câmera e fica atrás da fala
+    if e['tipo']=='nao':poe(globals().setdefault('vo2',np.zeros_like(vo)),nivela(abre(f'{voz}/nao.mp3',1))*.42,e['t'],1)
     if e['tipo']=='grito':
         x=nivela(abre(f'{voz}/grito.mp3',1))*1.05;i=int(e['t']*SR);x=x[:N-i];tt=np.arange(len(x))/SR+e['t'];u=np.clip((tt-e['sobe'])/(e['ate']-e['sobe']),0,1)
         d=np.clip(u/.8,0,1);lg=grave(x,900);x=x*(1-d[:,None]**.5)+lg*d[:,None]**.5;g=10**(-(21*np.clip(u/.10,0,1)+30*d)/20)
