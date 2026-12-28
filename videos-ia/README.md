@@ -84,3 +84,5 @@ Créditos para a descrição do vídeo:
 - `src/skins4.py skins`: o menino e o homem do ônibus. Em `skins2.py`, `assenta` impede pixel solto levantado: só peça inteira fica em relevo, e as logos são estampa.
 - `src/casa/arranjo_onibus.py musica tempo.json arr.wav` e depois `som.py ... arr.wav sons --pronta`. O evento `mudo` corta tudo, menos a voz.
 - `"prova":1` no json mostra só as skins, de frente e de costas.
+- `src/skins_jogadores.py skins/jogadores`: baixa as skins feitas por jogadores (minecraft.how) e põe só a logo na tela das IAs. São dos autores, então ficam fora do repositório; rode antes de renderizar.
+- O evento `grito` usa `grito.mp3` da pasta de vozes (a boca segue o campo `grito` do json) e some com a subida da câmera.
