@@ -128,7 +128,7 @@ for e in T['ev']:   # silêncio de verdade: nada além da voz
 for e in T['ev']:   # grito: perto no começo, vai sumindo com a subida da câmera e fica atrás da fala
     if e['tipo']=='grito':
         x=nivela(abre(f'{voz}/grito.mp3',1))*1.05;i=int(e['t']*SR);x=x[:N-i];tt=np.arange(len(x))/SR+e['t'];u=np.clip((tt-e['sobe'])/(e['ate']-e['sobe']),0,1)
-        d=np.clip(u/.8,0,1);lg=grave(x,900);x=x*(1-d[:,None]**.5)+lg*d[:,None]**.5;g=10**(-(16*np.clip(u/.12,0,1)+26*d)/20)
+        d=np.clip(u/.8,0,1);lg=grave(x,900);x=x*(1-d[:,None]**.5)+lg*d[:,None]**.5;g=10**(-(21*np.clip(u/.10,0,1)+30*d)/20)
         for a,v in((0,1),(.19,.16),(.41,.08)):poe(vo2:=globals().setdefault('vo2',np.zeros_like(vo)),(x*(g*v)[:,None]).astype(np.float32),e['t']+a)
         k=int(.45*SR);M=M.copy();M[-k:]*=np.linspace(1,0,k)[:,None];vo2[-k:]*=np.linspace(1,0,k)[:,None]
 X=vo+M+fx*.5+amb+globals().get('vo2',0);X=np.tanh(X*1.02)
