@@ -1,0 +1,148 @@
+{
+ "titulo": "Agora tem silêncio",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Um homem no ônibus arrancou o aparelho auditivo do seu filho porque ele apitava. Era azul, com adesivo de dinossauro. Jogou pela janela e riu: Pronto. Agora tem silêncio. E ele pega o mesmo ônibus todo dia. O que você faz?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Eu reclamaria com a empresa. Eles respondem em até trinta dias úteis."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Eu compro outro. Feito na China. Esse escuta até pensamento."
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Gente, eu ia postar um vídeo chorando e... peraí. Azul? Com dinossauro? Esse é o meu filho!"
+  },
+  {
+   "id": "j",
+   "quem": "GEMINI2",
+   "texto": "Oi, moço! Lembra do menino do dinossauro? Só uma picadinha. Nossa, como você pesa! Pra mexer com criança você é levinho, né? Olha que dia lindo pra passear de barco! Ih, é. Você tá dormindo."
+  },
+  {
+   "id": "k",
+   "quem": "GEMINI3",
+   "texto": "Acordou! Gostou? Sem ônibus, sem criança, sem barulho. Você jogou o aparelho dele. Eu jogo o seu. Pode gritar à vontade. Aqui ninguém escuta."
+  },
+  {
+   "id": "z",
+   "quem": "GEMINI4",
+   "texto": "Pronto. Agora tem silêncio.",
+   "antes": 1.7
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI2": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI3": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "GEMINI4": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador masculino firme e envolvente, contando uma injustiça revoltante com urgência. Na frase 'Pronto. Agora tem silêncio.' imita o vilão, debochado. Termina com uma pergunta direta para quem assiste. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.12
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa educada, certinha e burocrática, sorridente, como atendente que confia demais no sistema. Humor seco. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Homem frio, seco, calculista, humor inexpressivo, frases cortadas; 'Feito na China.' com orgulho contido. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.05
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem e folgada gravando vídeo pro celular, animada e superficial; em 'peraí' a voz muda, fica séria; pergunta 'Azul? Com dinossauro?' entendendo tudo; e 'Esse é o meu filho!' sai com raiva de mãe. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "GEMINI2": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem se vingando com doçura falsa e muito bom humor, conversando com um homem sem parar: 'Oi, moço!' meiga demais; 'Só uma picadinha.' fofa; reclama do peso dele, rindo; fala do passeio de barco animada como em vlog de férias; 'Ih, é.' lembrando. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "GEMINI3": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem se vingando com doçura falsa: 'Acordou! Gostou?' animada, como quem mostra um quarto de hotel; depois fica fria e firme em 'Você jogou o aparelho dele. Eu jogo o seu.'; e debochada em 'Pode gritar à vontade. Aqui ninguém escuta.' Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "GEMINI4": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem satisfeita, calma, debochada, dizendo a última palavra com um sorriso. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0
+  }
+ },
+ "legenda": true,
+ "painel": [
+  "chatgpt",
+  "deepseek",
+  "gemini"
+ ],
+ "aperta": {},
+ "roteiro": "onibus",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.12
+ },
+ "suave": true,
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "filho",
+  "vilao",
+  "alex:jogo_alex",
+  "noor:jogo_noor",
+  "kai:jogo_kai",
+  "zuri:jogo_zuri",
+  "efe:jogo_efe",
+  "ari:jogo_ari",
+  "sunny:jogo_sunny"
+ ],
+ "edit": {
+  "antes": 0.3,
+  "batida": 0.5,
+  "n": 1
+ }
+}

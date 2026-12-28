@@ -28,7 +28,7 @@ def chatgpt():   # o apresentador simpático que só pensa nele: fraque, gravata
     s.tudo(JAQ,lambda f,x,y:F,.04,'c')
     membros(s,lambda f,x,y:F if y<8 else W if y==8 else 'e4ece8',lambda f,x,y:'10100f' if y>9 or f=='b' else '18191d')
     for P,a in((BD,'e'),(BE,'d')):
-        D(s,P,a,['L.LL','.LL.'],{'L':Ce},'',0,0);D(s,P,'f',['O'],{'O':Oc},'',1,7);D(s,P,'f',['.kk.'],{'k':'c3cec9'},'',0,10);D(s,P,'t',['k.k.'],{'k':'c3cec9'},'',0,10)
+        D(s,P,'f',['O'],{'O':Oc},'',1,7);D(s,P,'f',['.kk.'],{'k':'c3cec9'},'',0,10);D(s,P,'t',['k.k.'],{'k':'c3cec9'},'',0,10)
     s.tudo(ME,lambda f,x,y:(Oc if f=='d' and x in(1,2) else O) if y==8 and f in LADO else None,.02);D(s,ME,'d',['OWWO','OWWO'],{'O':O,'W':'8fe8c0'},'',0,7)  # relógio
     for P,C,a in((PD,CD,'e'),(PE,CE,'d')):
         for x in(1,2):tinge(s,P,a,[(x,y) for y in range(9)],Ce)
@@ -69,12 +69,8 @@ def rosto_gemini(s):   # monitor branco com a estrela das quatro cores no lugar 
         a=math.degrees(math.atan2(3.5-y,x-3.5))%360;R=[(0,215,.80,1),(90,355,.76,.96),(180,404,.88,1),(270,505,.80,.74),(360,575,.80,1)]
         for p,q in zip(R,R[1:]):
             if a<=q[0]:k=(a-p[0])/90;h,t,v=(p[n]+(q[n]-p[n])*k for n in(1,2,3));return tuple(round(c*255) for c in colorsys.hsv_to_rgb(h%360/360,t,v))
-    s.face(CAB,'f',lambda x,y:tuple(round(c*.42) for c in cor(x,y)) if 0<x<7 and 0<y<7 else '100e18',0)   # fundo: o degradê apagado
-    D(s,CAB,'f',['p....c','......','......','......','......','c...ww'],dict(c='35e6ff',p='ff3fa8',w='ffffff'),'',1,1)                       # pixels falhando
-    E=['...##...','..####..','.#####..','..#####.','..####..','...##...']                                                                     # estrela em degradê, cortada no meio pela falha
-    s.face(CHA,'f',lambda x,y:cor(x,y) if 0<y<7 and E[y-1][x]=='#' else None,0)
-    D(s,CHA,'f',['cc'],{'c':'35e6ff'},'',6,3);D(s,CHA,'f',['pp'],{'p':'ff3fa8'},'',0,4);  # pedaços que vazam para a moldura
-    D(s,CHA,'e',['..pp','cc..'],dict(c='35e6ff',p='ff3fa8'),'',4,3);D(s,CHA,'d',['cc..','..pp'],dict(c='35e6ff',p='ff3fa8'),'',0,3)
+    E=['..##..','.+##+.','######','######','.+##+.','..##..']                                                                       # estrela de quatro pontas, lisa na tela
+    s.face(CAB,'f',lambda x,y:tuple(round(c*{'#':1,'+':.34,'.':.07}[E[y-1][x-1]]) for c in cor(x,y)) if 0<x<7 and 0<y<7 else '100e18',0)
     for f in'ed':D(s,CAB,f,['kkkk','....','kkkk','....','kkkk'],{'k':'8f8a9f'},'',2,2)
     D(s,CAB,'t',['kkkk','k..k','k..k','kkkk'],{'k':Ms},'',2,2)
 
@@ -149,25 +145,49 @@ def grok():   # chefão: capuz e terno da skin base (skins/base/grok_terno.png),
     return s.i
 
 # logos: (caixa, face, desenho, cores, brilham, x, y); vão na camada de fora, em relevo
-NO=['.ggg..','.ggggg','gg..gg','gg..gg','ggggg.','..ggg.']      # nó do ChatGPT: anel por dentro...
-PONTA=['..G...','.G..G.','.....G','G.....','.G..G.','...G..']   # ...e as pontas saltando por fora
+NO=['.ggG..','.ggggg','gG..gg','gg..Gg','ggggg.','..Ggg.']      # nó do ChatGPT em dois verdes, liso na tela
 VERDE=dict(G='6fdf98',g='4fb877')
 LOGO=dict(
- chatgpt=[(CAB,'f',NO,VERDE,'',1,1),(CHA,'f',PONTA,VERDE,'',1,1),(COR,'t',NO,VERDE,'',1,3),(JAQ,'t',PONTA,VERDE,'',1,3)],
+ chatgpt=[(CAB,'f',NO,VERDE,'',1,1),(COR,'t',NO,VERDE,'',1,3)],
  deepseek=[(JAQ,'t',['.....w.w','.....www','.www..w.','wwwwwww.','wkwwwww.','wwwwwww.','.sswww..'],dict(w='ffffff',s='b9cdf5',k='1c3191'),'',0,2)],
  claude=[(JAQ,'t',['c..cc..c','.c.cc.c.','..cccc..','cccccccc','cccccccc','..cccc..','.c.cc.c.','c..cc..c'],dict(c='fff0dc'),'',0,3)],
  grok=[(JAQ,'f',['W.W','.W.','W.W'],dict(W='f4f8ff'),'',5,6),(JAQ,'t',['.......W','..WWW.W.','.W...W..','.W..W.W.','.W.W..W.','..W...W.','.W.WWW..','W.......'],dict(W='eef2ff'),'',0,3)])
-def poe_logos(s,n):
+PAR={CAB:CHA,COR:JAQ,BD:MD,BE:ME,PD:CD,PE:CE};DENTRO={b:a for a,b in PAR.items()}
+def poe_logos(s,n):   # a logo é estampa: cada pixel vai na camada que já está por cima, sem criar degrau
     for P,f,L,pal,br,x,y in LOGO.get(n,[]):
-        if f=='t' and P is JAQ and n in('deepseek','grok'):          # a roupa das costas passa para a camada de dentro, para a logo saltar
-            a,b=s.org(JAQ,'t'),s.org(COR,'t')
-            for j in range(a[3]):
-                for i in range(a[2]):
-                    p=s.i.getpixel((a[0]+i,a[1]+j))
-                    if p[3]:s.i.putpixel((b[0]+i,b[1]+j),p)
-                    s.i.putpixel((a[0]+i,a[1]+j),(0,0,0,0))
-        pal={k:v for k,v in pal.items() if v};D(s,P,f,[''.join(c if c in pal else '.' for c in l) for l in L],pal,br,x,y)
+        a=DENTRO.get(P,P);b=PAR[a]
+        for j,l in enumerate(L):
+            for i,c in enumerate(l):
+                if c in pal:
+                    x0,y0,_,_=s.org(b,f);Q=b if s.i.getpixel((x0+x+i,y0+y+j))[3] else a;D(s,Q,f,[c],pal,br,x+i,y+j)
+def assenta(s,minimo=8):
+    """como nas skins do jogo: só peça inteira fica levantada (capuz, paletó, moldura). Pedacinho solto da camada de fora desce para a de dentro."""
+    for a,b in PAR.items():
+        _,_,w,h,d=b;V={}
+        for f in TODAS:
+            x0,y0,W,A=s.org(b,f)
+            for y in range(A):
+                for x in range(W):
+                    if s.i.getpixel((x0+x,y0+y))[3]:V[(f,x,y)]=(x0+x,y0+y)
+        roda=[('e',x) for x in range(d)]+[('f',x) for x in range(w)]+[('d',x) for x in range(d)]+[('t',x) for x in range(w)];pos={k:i for i,k in enumerate(roda)}
+        def viz(k):
+            f,x,y=k
+            if f in LADO:
+                i=pos[(f,x)];yield from((*roda[(i+o)%len(roda)],y) for o in(-1,1));yield(f,x,y-1);yield(f,x,y+1)
+                if y==0:yield('c',*{'f':(x,d-1),'t':(w-1-x,0),'e':(0,x),'d':(w-1,d-1-x)}[f])
+            else:
+                yield from((f,x+i,y+j) for i,j in((1,0),(-1,0),(0,1),(0,-1)))
+                if f=='c':yield from([('f',x,0)]*(y==d-1)+[('t',w-1-x,0)]*(y==0)+[('e',y,0)]*(x==0)+[('d',d-1-y,0)]*(x==w-1))
+        falta=set(V)
+        while falta:
+            g=[falta.pop()]
+            for k in g:
+                for q in viz(k):
+                    if q in falta:falta.discard(q);g.append(q)
+            if len(g)<minimo:
+                for f,x,y in g:
+                    p=V[(f,x,y)];x0,y0,_,_=s.org(a,f);s.i.putpixel((x0+x,y0+y),s.i.getpixel(p));s.i.putpixel(p,(0,0,0,0))
 if __name__=='__main__':
     os.makedirs(sys.argv[1],exist_ok=True)
     for n,f in dict(chatgpt=chatgpt,deepseek=deepseek,gemini=gemini,gemini_pijama=gemini_pijama,claude=claude,grok=grok).items():
-        s=Skin(9);s.i=f();acaba(s,liso=('tronco','braco','perna') if n=='grok' else ());poe_logos(s,n);s.i.save(f'{sys.argv[1]}/{n}.png')
+        s=Skin(9);s.i=f();acaba(s,liso=('tronco','braco','perna') if n=='grok' else ());poe_logos(s,n);assenta(s);s.i.save(f'{sys.argv[1]}/{n}.png')

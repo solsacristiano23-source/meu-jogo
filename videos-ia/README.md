@@ -78,3 +78,9 @@ Créditos para a descrição do vídeo:
 - Texturas: Faithful 64x, https://faithfulpack.net (crédito obrigatório na descrição).
 - `episodios/ep04_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês; `idioma` troca a tela da live). `src/casa/pausas.py` aperta ou abre as pausas de uma fala gravada.
 - `episodios/ep05.json` + `src/casa/herois.js`: "Você lutaria contra os vilões?" (por enquanto só as imagens das cenas). `src/skins3.py skins` desenha vilões, Grok rasgado e hologramas.
+
+## ep06: Agora tem silêncio
+- `episodios/ep06.json` + `src/casa/onibus.js`: rua que se repete, ônibus, balcão, praia, mar e ilha. O barco e o papagaio são os modelos do jogo.
+- `src/skins4.py skins`: o menino e o homem do ônibus. Em `skins2.py`, `assenta` impede pixel solto levantado: só peça inteira fica em relevo, e as logos são estampa.
+- `src/casa/arranjo_onibus.py musica tempo.json arr.wav` e depois `som.py ... arr.wav sons --pronta`. O evento `mudo` corta tudo, menos a voz.
+- `"prova":1` no json mostra só as skins, de frente e de costas.

@@ -22,7 +22,7 @@ def poe(B,x,t,v=1,pan=0):
 def grave(x,f):return sosfiltfilt(butter(2,f,fs=SR,output='sos'),x,axis=0).astype(np.float32)
 def fade(x,a,b):
     a,b=int(a*SR),int(b*SR);x=x.copy();x[:a]*=np.linspace(0,1,a)[:,None];x[-b:]*=np.linspace(1,0,b)[:,None];return x
-PE={'madeira':'impact-sounds/footstep_wood_*.mp3','tapete':'impact-sounds/footstep_carpet_*.mp3','grama':'impact-sounds/footstep_grass_*.mp3','pedra':'impact-sounds/footstep_concrete_*.mp3'}
+PE={'madeira':'impact-sounds/footstep_wood_*.mp3','tapete':'impact-sounds/footstep_carpet_*.mp3','grama':'impact-sounds/footstep_grass_*.mp3','areia':'impact-sounds/footstep_snow_*.mp3','pedra':'impact-sounds/footstep_concrete_*.mp3'}
 for e in T['ev']:
     k,t,v,p=e['tipo'],e['t'],e.get('v',1),R.uniform(-.25,.25);ate=e.get('ate',t+1)
     if k=='passo':poe(fx,som(PE[e.get('chao','madeira')],-15),t,.35+.65*min(1.2,v),p)
@@ -70,6 +70,29 @@ for e in T['ev']:
     elif k=='foco':poe(fx,som('ui-audio/click[1-5].mp3',-12,.9),t);poe(fx,som('ui-audio/click[1-5].mp3',-16,1.2),t+.09)
     elif k=='vento':
         x=som('*/wind-[1-4].mp3',0);d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];x/=np.sqrt((x**2).mean())*8;poe(amb,fade(x,.15,min(.12,d/4)),t,.16*v)
+    # ônibus, rua, mar (ep06)
+    elif k=='ruido':
+        x=np.concatenate([fade(som('sci-fi-sounds/spaceEngineLow_00[0-4].mp3',0,.8),.4,.4) for _ in range(3)]);x=grave(x,420);n=int((ate-t)*SR);h=int(.4*SR);L=len(x)//3;y=np.zeros((n+L,2),np.float32)
+        for i in range(0,n,L-h):y[i:i+L]+=x[:L][:len(y)-i]
+        y=y[:n]/np.sqrt((y[:n]**2).mean());poe(amb,fade(y,.05,.05),t,.012*v)
+    elif k=='bip':poe(fx,som('digital-audio/highUp.mp3',-19,1.25)[:int(.09*SR)],t,v)
+    elif k=='sino':poe(fx,som('opengameart/ding-1.mp3',-9),t,v)
+    elif k=='clique2':poe(fx,som('ui-audio/switch1[0-9].mp3',-7),t,v)
+    elif k=='passaro':poe(fx,som('opengameart/bird-[1-3].mp3',-5)[:int(.9*SR)],t,v)
+    elif k=='gaivota':poe(fx,fade(som('opengameart/seagull-*.mp3',-14)[:int(1.4*SR)],.05,.4),t,v,p)
+    elif k=='impacto2':poe(fx,som('opengameart/ground_slam-*.mp3',-5),t,v)
+    elif k=='seringa':poe(fx,som('opengameart/plastic-*.mp3',-8),t-.05);poe(fx,som('opengameart/squish-*.mp3',-13),t+.03)
+    elif k=='arrastaA':
+        q=t
+        while q<ate-.2:poe(fx,fade(som('impact-sounds/footstep_snow_*.mp3',-13,.7),.03,.1),q,1,p);q+=.31
+    elif k=='ondas':
+        q=t
+        while q<ate-.3:
+            x=som('opengameart/ocean_wave-*.mp3',-20)[:int((ate-q)*SR)];poe(amb,fade(x,min(.5,len(x)/SR/3),min(.6,len(x)/SR/3)),q,v);q+=max(1.2,len(x)/SR-.6)
+    elif k=='remo':poe(fx,som('opengameart/water_flow-*.mp3',-15)[:int(.7*SR)]*np.linspace(1,0,int(.7*SR))[:,None][:1<<30],t,v,p)
+    elif k=='mergulho':poe(fx,som('opengameart/splash-*.mp3',-3),t,v)
+    elif k=='voo2':poe(fx,som('opengameart/whoosh-*.mp3',-7),t,v)
+    elif k=='areiaSom':poe(fx,som('impact-sounds/footstep_snow_*.mp3',-10,.8),t,v)
     elif k=='grilos':
         x=abre(f'{G}/opengameart/crickets-1.mp3');x/=np.abs(x).max();d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];poe(amb,fade(x,.25,min(.6,d/3)),t,.075*v)
 def lufs(x):
@@ -99,6 +122,9 @@ if '--musica-em' in sys.argv:
     j=int(ent*1000);k=j-90+int(np.argmax(np.diff(np.sqrt(uniform_filter1d((M.astype(np.float64)**2).mean(1),240))[::48])[j-90:j+90]));ie=k*48-240
     M[:ie]=0;M[ie:ie+144]*=np.linspace(0,1,144)[:,None];print('fala',f0,'batida',round(ent,3),'música entra',ie/SR)
 if '--sem-musica' in sys.argv:M=M*0
+for e in T['ev']:   # silêncio de verdade: nada além da voz
+    if e['tipo']=='mudo':
+        i=int(e['t']*SR);k=int(.05*SR);q=np.zeros((N,1),np.float32);q[:i]=1;q[i-k:i,0]=np.linspace(1,0,k);M=M*q;fx=fx*q;amb=amb*q
 X=vo+M+fx*.5+amb;X=np.tanh(X*1.02)
 import wave;w=wave.open(out+'.t.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(X,-1,1)*32767).astype('<i2').tobytes());w.close()
 import re;I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-i',out+'.t.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
