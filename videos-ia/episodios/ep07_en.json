@@ -1,0 +1,303 @@
+{
+ "titulo": "Not alone",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Your daughter turned seven and invited her whole class. Nobody came. One mom texted the group: Don't bring anyone. I want to watch her blow out that candle alone. And she did. What do you do?",
+   "antes": 0.1,
+   "depois": 0.2186
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I would send a polite message to the group. Already wrote it. It's fourteen paragraphs.",
+   "antes": 0.05,
+   "depois": 0.1519
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Guys, I'm literally crying. Look at this girl. Look at this candle. Look at this... wait, what flavor is this cake?",
+   "antes": 0.35,
+   "depois": 1.0449
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "I'd knock on every single door, until I found someone who'd come.",
+   "antes": 0.05,
+   "depois": 0.5271
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Grab your coat, sweetheart. We're going to Grandma's house.",
+   "antes": 0.55,
+   "depois": 0.6421
+  },
+  {
+   "id": "p",
+   "quem": "GROK2",
+   "texto": "Your grandparents baked another cake.",
+   "antes": 0.95,
+   "depois": 0.5071
+  },
+  {
+   "id": "s",
+   "quem": "GROK3",
+   "texto": "Now blow it out again. Not alone.",
+   "antes": 0.3,
+   "depois": 0.8076
+  },
+  {
+   "id": "b",
+   "quem": "GROK4",
+   "texto": "Higher? Fine. But don't tell anyone I'm nice.",
+   "antes": 3.75,
+   "depois": 0.8079
+  },
+  {
+   "id": "e",
+   "quem": "GROK5",
+   "texto": "I'm not stuck. I'm resting.",
+   "antes": 0.8,
+   "depois": 0.7941
+  },
+  {
+   "id": "z",
+   "quem": "GROK6",
+   "texto": "Next year, we do this again. And I'm bringing the cake.",
+   "antes": 0.95
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling an outrageous injustice with urgency. On 'Don't bring anyone. I want to watch her blow out that candle alone.' he imitates a cruel, mocking woman. Ends with a direct question to the audience. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic, smiling man, like a clerk who trusts the system far too much. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer recording a phone video, dramatic but with very crisp, clear articulation of every word, not sobbing over the words; at 'Wait. What flavor is this cake?' she drops the drama and gets curious and hungry, saying 'What flavor' very clearly. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind, determined man speaking with simple sincerity. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.06
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. Calls her with firmness and tenderness. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. Gives her a nice surprise, smiling. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. Invites her to blow out the cake candle again. Says both sentences almost without pause; 'Not alone.' firm and caring. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. Playing with her at the swing, outdoors. 'Higher?' amused; 'Fine.' giving in; then warns her, serious and funny. Speaks up, like in a park, not a secret. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. Stuck in a playground slide and denying it with full dignity. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested American dad, deep warm baritone, serious on the outside and soft-hearted, talking to his little daughter. A tender promise at the end of a happy day. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calm, natural"
+  }
+ },
+ "legenda": true,
+ "aperta": {},
+ "roteiro": "festa",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.1799999999999997,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "grok",
+  "menina:jogadores/menina",
+  "vovo:jogadores/vovo",
+  "vovo2:jogadores/vovo2",
+  "mae:jogadores/mae"
+ ],
+ "frase": [
+  "Life goes by fast.",
+  "Enjoy the people by your side."
+ ],
+ "semBrilho": [
+  "grok"
+ ],
+ "bpm": 70.0,
+ "vira": "k",
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "ninguém": [
+    "nobody"
+   ],
+   "convidou": [
+    "invited"
+   ],
+   "uma": [
+    "one"
+   ],
+   "não": [
+    "dont"
+   ],
+   "e1": [
+    "and",
+    1
+   ],
+   "soprou": [
+    "did"
+   ],
+   "o": [
+    "what"
+   ],
+   "sozinha": [
+    "alone"
+   ]
+  },
+  "g": {
+   "tem": [
+    "its"
+   ]
+  },
+  "i": {
+   "nossa": [
+    "wait"
+   ],
+   "olha": [
+    "look"
+   ],
+   "vela": [
+    "candle"
+   ]
+  },
+  "c": {
+   "até": [
+    "until"
+   ]
+  },
+  "k": {
+   "a": [
+    "were"
+   ],
+   "vó": [
+    "house"
+   ]
+  },
+  "p": {
+   "fizeram": [
+    "baked"
+   ]
+  },
+  "s": {
+   "sozinha": [
+    "not"
+   ]
+  },
+  "b": {
+   "mas": [
+    "but"
+   ]
+  },
+  "e": {
+   "eu1": [
+    "im",
+    1
+   ]
+  }
+ }
+}
