@@ -89,3 +89,10 @@ Créditos para a descrição do vídeo:
 - Rosto de pixels (`ROSTO` em `onibus.js`): boca em quatro aberturas, pálpebras e sobrancelhas nas cores da skin. `vivo` dá respiração, peso e piscadas ao homem.
 - `src/casa/grito.py grito.wav ep.json vozes inicioNao fimNao`: prepara o grito e o "Não!" e grava a abertura da boca no json.
 - `episodios/ep06_en.json`: versão em inglês (`marcas` liga cada deixa à palavra em inglês).
+
+## ep07: Sozinha não
+- `episodios/ep07.json` + `src/casa/festa.js`: festa vazia, casa da mãe do Grok, parquinho, volta no fim da tarde e o cartão final (`frase` no json). Texturas atuais do próprio jogo (sem `FAITHFUL`).
+- As IAs usam as skins daqui (`skins/`); as pessoas usam skins de jogadores (`skins_jogadores.py`). `semBrilho` apaga os olhos acesos de quem estiver na lista.
+- Corpo igual ao do jogo: camada de fora com .5 px na cabeça e .25 no resto, braço fino de 3 px reconhecido sozinho.
+- Shader (`luz.js`): raios de sol que passam entre as folhas (`S.vol`), luz que rebate com a cor do que está perto e pôr do sol com nuvens (`S.por`).
+- `src/casa/musica_festa.py tempo.json arr.wav VSCO1 VSCO2`: trilha original com notas gravadas de piano, violoncelo e violinos (VSCO-2-CE, CC0). Depois `som.py ... arr.wav SONS --pronta`.

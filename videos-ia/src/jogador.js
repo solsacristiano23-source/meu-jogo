@@ -4,16 +4,17 @@ import { Geo, P } from './atores.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const leitor=(d,W)=>(w,h,dd,u,v)=>(f,x,y)=>{ const [a,b]={f:[u+dd+x,v+dd+y],t:[u+dd+w+dd+x,v+dd+y],d:[u+dd+w+x,v+dd+y],e:[u+x,v+dd+y],c:[u+dd+x,v+y],b:[u+dd+w+x,v+dd-1-y]}[f]; const i=(b*W+a)*4; if(d[i+3]<100) return null; const k=d[i+3]===254?1.55:1; return [d[i]/255*k,d[i+1]/255*k,d[i+2]/255*k]; };
 export function jogador(px,mat){
-  const L=leitor(px,64), M=g=>new THREE.Mesh(g.fim(),mat), root=new THREE.Group(), corpo=new THREE.Group(); root.add(corpo); root.scale.setScalar(.9375);
+  const L=leitor(px,64),fino=px[(22*64+54)*4+3]<100&&px[(22*64+55)*4+3]<100,lb=fino?3:4,ob=fino?.5:1, M=g=>new THREE.Mesh(g.fim(),mat), root=new THREE.Group(), corpo=new THREE.Group(); root.add(corpo); root.scale.setScalar(.9375);
   const J=(x,y,z=0)=>{const j=new THREE.Group();j.position.set(x*P,y*P,z*P);corpo.add(j);return j;};
-  const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.45,dz=0)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel))); for(const m of j.children)if(m.isMesh)m.position.z=dz*P; return j; };
-  const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.55), tor=parte(J(0,24),8,12,4,0,16,16,16,32,.5), bd=parte(J(-6,22),4,12,4,2,40,16,40,32,.38), be=parte(J(6,22),4,12,4,2,32,48,48,48,.38), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32,.42,.04), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48,.33);
-  const mao=b=>{const m=new THREE.Group();m.position.set(0,-9.5*P,0);b.add(m);return m;}, md=mao(bd),me=mao(be);
+  /* medidas do jogo: cabeça .5 px maior na camada de fora, resto .25; casca lisa, sem borda; braço gira no ombro */
+  const parte=(j,w,h,d,topo,u,v,u2,v2,rel=.25,dz=0,dx=0)=>{ j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u,v)))); j.add(M(new Geo().caixa(w,h,d,topo,L(w,h,d,u2,v2),rel,false))); for(const m of j.children)if(m.isMesh)m.position.set(dx*P,0,dz*P); return j; };
+  const cab=parte(J(0,24),8,8,8,8,0,0,32,0,.5), tor=parte(J(0,24),8,12,4,0,16,16,16,32,.27), bd=parte(J(-5,22),lb,12,4,2,40,16,40,32,.24,0,-ob), be=parte(J(5,22),lb,12,4,2,32,48,48,48,.24,0,ob), pd=parte(J(-1.95,12),4,12,4,0,0,16,0,32,.25,.03), pe=parte(J(1.95,12),4,12,4,0,16,48,0,48,.22);
+  const mao=b=>{const m=new THREE.Group();m.position.set((b===bd?-ob:ob)*P,-9.5*P,0);b.add(m);return m;}, md=mao(bd),me=mao(be);
   return { root,corpo,cab,md,me,bd,be,tor,pd,pe,
     /* o: passo(fase) ritmo(0..1) agacha golpe(0..1) escudo pulo olhar[yaw,pitch] corre */
     pose({passo=0,ritmo=0,agacha=0,golpe=0,escudo=0,olhar=[0,0],segura=[0,0],braco,bracoE,t=0,sentado=0}={}){
       const s=Math.sin(passo),r=.9*ritmo; pd.rotation.set(s*r*1.2,0,0); pe.rotation.set(-s*r*1.2,0,0); bd.rotation.set(-s*r-(segura[0]?.31:0),0,-.05-Math.cos(t*1.8)*.03); be.rotation.set(s*r-(segura[1]?.31:0),0,.05+Math.cos(t*1.8)*.03);
-      tor.rotation.set(0,0,0); cab.position.set(0,24*P,0); tor.position.set(0,24*P,0); bd.position.set(-6*P,22*P,0); be.position.set(6*P,22*P,0); pd.position.z=pe.position.z=0; pd.position.y=pe.position.y=12*P;
+      tor.rotation.set(0,0,0); cab.position.set(0,24*P,0); tor.position.set(0,24*P,0); bd.position.set(-5*P,22*P,0); be.position.set(5*P,22*P,0); pd.position.z=pe.position.z=0; pd.position.y=pe.position.y=12*P;
       if(golpe){ const g=Math.sin(golpe*Math.PI),k=Math.sin((1-(1-golpe)**4)*Math.PI); tor.rotation.y=-Math.sin(Math.sqrt(golpe)*Math.PI*2)*.2; bd.rotation.x-=k*1.2+g*.6; bd.rotation.y+=tor.rotation.y*2; bd.rotation.z+=g*.4; }
       if(escudo) be.rotation.set(-.95,-.5*escudo,0);
       if(sentado){ pd.rotation.set(-1.45,.2,.05); pe.rotation.set(-1.45,-.2,-.05); }

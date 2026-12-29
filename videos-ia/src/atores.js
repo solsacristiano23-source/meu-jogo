@@ -8,13 +8,13 @@ export class Geo { constructor(){this.p=[];this.n=[];this.c=[];this.i=[];}
   quad(a,b,c,d,n,col){ const o=this.p.length/3; this.p.push(...a,...b,...c,...d); for(let k=0;k<4;k++){this.n.push(...n);this.c.push(...col);} this.i.push(o,o+1,o+2,o,o+2,o+3); }
   cubo(x0,y0,z0,x1,y1,z1,col){ this.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],col);this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],col);this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],col);this.quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],col);this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],col);this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],col); }
   // caixa w,h,d (px) centrada em x/z, topo em y=topo; cor(face,x,y)->[r,g,b]|null; rel>0 = relevo
-  caixa(w,h,d,topo,cor,rel=0){ const X=w/2,Z=d/2;
+  caixa(w,h,d,topo,cor,rel=0,borda=true){ const X=w/2,Z=d/2;
     const F={ f:[w,h,(x,y)=>[-X+x,topo-y,Z],[1,0,0],[0,0,1]], t:[w,h,(x,y)=>[X-x,topo-y,-Z],[-1,0,0],[0,0,-1]], d:[d,h,(x,y)=>[X,topo-y,Z-x],[0,0,-1],[1,0,0]], e:[d,h,(x,y)=>[-X,topo-y,-Z+x],[0,0,1],[-1,0,0]], c:[w,d,(x,y)=>[-X+x,topo,-Z+y],[1,0,0],[0,1,0]], b:[w,d,(x,y)=>[-X+x,topo-h,Z-y],[1,0,0],[0,-1,0]] };
     for(const [k,[a,b,o,u,n]] of Object.entries(F)) for(let y=0;y<b;y++)for(let x=0;x<a;x++){ const c=cor(k,x,y); if(!c) continue;
       const p=o(x,y),q=o(x+1,y+1), m=v=>v.map(t=>t*P);
       if(rel){ // camada de fora: casca inflada como no jogo, com borda onde o desenho acaba (sem peças sobrepostas)
         const cy=topo-h/2,I=([a,b,e])=>[a*(X+rel)/X,cy+(b-cy)*(h/2+rel)/(h/2),e*(Z+rel)/Z],Q=[o(x,y+1),o(x+1,y+1),o(x+1,y),o(x,y)],V=Q.map(v=>m(I(v))),B=Q.map(m),v=k==='c'?[0,0,1]:k==='b'?[0,0,-1]:[0,-1,0],tem=(a1,b1)=>a1>=0&&b1>=0&&a1<a&&b1<b&&cor(k,a1,b1),e=c.map(t=>t*.8); this.quad(...V,n,c);
-        for(const [i,j,dx,dy,w] of [[0,1,0,1,v],[1,2,1,0,u],[2,3,0,-1,v.map(t=>-t)],[3,0,-1,0,u.map(t=>-t)]])if(!tem(x+dx,y+dy))this.quad(V[i],B[i],B[j],V[j],w,e); }
+        if(borda)for(const [i,j,dx,dy,w] of [[0,1,0,1,v],[1,2,1,0,u],[2,3,0,-1,v.map(t=>-t)],[3,0,-1,0,u.map(t=>-t)]])if(!tem(x+dx,y+dy))this.quad(V[i],B[i],B[j],V[j],w,e); }
       else { const p1=o(x,y+1),p2=o(x+1,y+1),p3=o(x+1,y),p4=o(x,y); this.quad(m(p1),m(p2),m(p3),m(p4),n,c); } } return this; }
   fim(){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3)); g.setAttribute('aCor',new THREE.Float32BufferAttribute(this.c.map(v=>v**2.2),3)); g.setIndex(this.i); return g; } }
 

@@ -95,6 +95,22 @@ for e in T['ev']:
     elif k=='areiaSom':poe(fx,som('impact-sounds/footstep_snow_*.mp3',-10,.8),t,v)
     elif k=='grilos':
         x=abre(f'{G}/opengameart/crickets-1.mp3');x/=np.abs(x).max();d=ate-t;x=np.tile(x,(int(d*SR//len(x))+1,1))[:int(d*SR)];poe(amb,fade(x,.25,min(.6,d/3)),t,.075*v)
+    # aniversário e parquinho (ep07)
+    elif k=='sopro':poe(fx,som('opengameart/breath-[1-3].mp3',-6,1.1)[:int(.9*SR)],t,v)
+    elif k in('viva','riso'):
+        x=abre(f'{voz}/{k}.mp3');x=x[:int((ate-t)*SR)] if k=='riso' else x;x/=np.sqrt((x[np.abs(x)>.02]**2).mean());poe(amb,fade(x,.04,min(.6,len(x)/SR/3)),t,(.085 if k=='viva' else .055)*v)
+    elif k=='palmas':
+        q=t
+        while q<ate:
+            for pp in(-.5,-.15,.2,.5):poe(fx,som('opengameart/clap-[1-3].mp3',-19,R.uniform(.85,1.2)),q+R.uniform(0,.16),R.uniform(.5,1)*min(1,(ate+.2-q)*1.5),pp)
+            q+=.27
+    elif k=='mordida':poe(fx,som('opengameart/eat-[1-5].mp3',-7)[:int(1.3*SR)],t,v)
+    elif k=='toque':poe(fx,som('impact-sounds/impactWood_medium_*.mp3',-7,1.15),t,v)
+    elif k=='passaros':
+        q=t+.1
+        while q<ate-.8:poe(amb,fade(som('opengameart/bird-[1-3].mp3',-24)[:int(1.6*SR)],.05,.3),q,v,R.uniform(-.6,.6));q+=R.uniform(1.6,2.8)
+    elif k=='escorrega':poe(fx,fade(som('rpg-audio/cloth[1-4].mp3',-12,.6),.03,.1)[:int((ate-t)*SR)],t,v);poe(fx,fade(som('impact-sounds/footstep_carpet_*.mp3',-16,.5),.02,.1),t+.25,v)
+    elif k=='entala':poe(fx,som('impact-sounds/impactSoft_medium_*.mp3',-5),t,v);poe(fx,som('impact-sounds/impactWood_medium_*.mp3',-15,.8),t+.02,v)
 def lufs(x):
     p=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-af','ebur128','-f','null','-'],input=x.astype('<f4').tobytes(),capture_output=True).stderr.decode()
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',p)[-1])
