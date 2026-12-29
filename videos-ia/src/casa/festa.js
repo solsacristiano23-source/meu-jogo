@@ -106,7 +106,7 @@ export function roteiro(){ const {C}=TL,w=(id,p,n=0)=>{const mk=D.ep.marcas?.[id
   // ---------- Claude: de porta em porta ----------
   const c=C.c,at_=w('c','até')-.10;for(let k=0;k<4;k++)ev('toque',c.t0+.22+k*.19);
   T('c',[{de:c.t0,set:'rua',at:{claude:gente(9.5,.62,Math.PI,{olha:[9.5,1.6,-1],be:[-.15,0,.08]})},q:t=>{sol(t,{alvo:[9,1,1]});const k=Math.max(0,Math.sin((t-c.t0-.12)/.19*Math.PI*1))*(t<c.t0+1.05?1:0);toca('claude','d',[9.62,1.42,mix(.24,.10,k)],1-fx(t,c.t0+1.1,c.t0+1.4));},cam:(t,q)=>({p:[mix(11.75,11.6,q),1.50,mix(1.55,1.45,q)],o:[9.6,1.28,.42],fov:48,ab:.04})},
-   {de:at_,set:'rua',at:{claude:gente(9.2,3.0,-Math.PI/2,{rota:[[1.5,3.0]],v:4.4,quieto:0,calmo:0,olha:null})},q:t=>{sol(t,{alvo:[6,1,2],raio:14});},cam:(t,q)=>({p:[mix(7.4,3.6,q),1.7,mix(8.2,8.0,q)],o:[mix(7.9,3.3,q),1.25,2.4],fov:50,ab:.02})}]);
+   {de:at_,set:'rua',at:{claude:gente(9.2,3.0,-Math.PI/2,{rota:[[1.5,3.0]],v:3.7,quieto:0,calmo:0,olha:null})},q:t=>{sol(t,{alvo:[6,1,2],raio:14});},cam:(t,q)=>({p:[8.85-.75*ez(fx(t,gr(at_),gr(at_)+.9))-3.6*(t-gr(at_)),1.7,mix(7.6,7.2,q)],o:[8.75-.75*ez(fx(t,gr(at_),gr(at_)+.9))-3.6*(t-gr(at_)),1.25,2.4],fov:50,ab:.02})}]);
   // ---------- Grok na porta ----------
   const k=C.k,ag=w('k','a')-.10;ev('portaAbre',k.t0+.02);ev('passo',k.t0+.35,{v:1.1});ev('passo',k.t0+.72,{v:1.1});
   const lk=t=>{dentro(t,{k:.74,al:[2,0,3.4],p:[3.2,3.7,4.5]});baloes(t,BC);poe('chap',[0,8.0*P,0],[0,.3,.06],.95,pj.menina.cab);portas.festa.abre(-1.45*fx(t,k.t0-.1,k.t0+.35));vela(t,'bolo',...BOLO,.50,false);pt(-1.6,2.0,3.5,5,[2.2,1.9,1.4]);};
