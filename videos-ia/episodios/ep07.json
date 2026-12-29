@@ -4,58 +4,71 @@
   {
    "id": "n",
    "quem": "HOST",
-   "texto": "Sua filha fez sete anos e convidou a sala inteira. Ninguém foi. Uma mãe mandou no grupo: Não levem ninguém. Quero ver ela soprar a vela sozinha. E ela soprou. O que você faz?"
+   "texto": "Sua filha fez sete anos e convidou a sala inteira. Ninguém foi. Uma mãe mandou no grupo: Não levem ninguém. Quero ver ela soprar a vela sozinha. E ela soprou. O que você faz?",
+   "antes": 0.1,
+   "depois": 0.2119
   },
   {
    "id": "g",
    "quem": "CHATGPT",
-   "texto": "Eu mandaria uma mensagem educada no grupo. Já escrevi. Tem quatorze parágrafos."
+   "texto": "Eu mandaria uma mensagem educada no grupo. Já escrevi. Tem quatorze parágrafos.",
+   "antes": 0.03,
+   "depois": 0.3526
   },
   {
    "id": "i",
    "quem": "GEMINI",
-   "texto": "Gente, eu tô chorando. Olha essa menina. Olha essa vela. Olha esse... nossa, esse bolo é de quê?"
+   "texto": "Gente, eu tô chorando. Olha essa menina. Olha essa vela. Olha esse... nossa, esse bolo é de quê?",
+   "antes": 0.03,
+   "depois": 0.3443
   },
   {
    "id": "c",
    "quem": "CLAUDE",
-   "texto": "Eu bateria de porta em porta, até achar alguém que viesse."
+   "texto": "Eu bateria de porta em porta, até achar alguém que viesse.",
+   "antes": 0.05,
+   "depois": 0.2786
   },
   {
    "id": "k",
    "quem": "GROK",
-   "texto": "Pega o casaco. A gente vai pra casa da minha mãe.",
-   "antes": 0.45
+   "texto": "Pega o casaco, filha. A gente vai pra casa da sua vó.",
+   "antes": 0.3,
+   "depois": 0.0601
   },
   {
    "id": "p",
    "quem": "GROK2",
-   "texto": "Essa é minha filha. Esses são meus pais. Eles fizeram outro bolo.",
-   "antes": 0.35
+   "texto": "Seus avós fizeram outro bolo.",
+   "antes": 1.05,
+   "depois": 0.2866
   },
   {
    "id": "s",
    "quem": "GROK3",
    "texto": "Agora sopra de novo. Sozinha não.",
-   "antes": 0.7
+   "antes": 0.22,
+   "depois": 0.5416
   },
   {
    "id": "b",
    "quem": "GROK4",
    "texto": "Mais alto? Tá. Mas não conta pra ninguém que eu sou legal.",
-   "antes": 2.3
+   "antes": 3.75,
+   "depois": 0.094
   },
   {
    "id": "e",
    "quem": "GROK5",
    "texto": "Eu não tô preso. Eu tô descansando.",
-   "antes": 1.1
+   "antes": 0.4,
+   "depois": 0.2577
   },
   {
    "id": "z",
    "quem": "GROK6",
    "texto": "Ano que vem tem de novo. E eu levo o bolo.",
-   "antes": 1.2
+   "antes": 0.95
   }
  ],
  "vozes": {
@@ -133,14 +146,14 @@
   },
   "GROK": {
    "voz": "Charon",
-   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, falando calmo e carinhoso com uma menininha. Convida com firmeza e ternura. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "jeito": "Pai enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, chamando a própria filha pequena com firmeza e ternura. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
    "ritmo": 1.0,
    "grave": 0.95,
    "passo": "calmo, natural"
   },
   "GROK2": {
    "voz": "Charon",
-   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, falando calmo e carinhoso com uma menininha. Apresenta a família com orgulho. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "jeito": "Pai enorme de peito largo, voz de barítono grave e quente, coração mole, dando uma boa surpresa para a filha pequena, sorrindo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
    "ritmo": 1.0,
    "grave": 0.95,
    "passo": "calmo, natural"
@@ -184,9 +197,9 @@
  },
  "suave": true,
  "edit": {
-  "antes": 1.2,
-  "batida": 1,
-  "n": 4
+  "antes": 2.78,
+  "batida": 0.0001,
+  "n": 1
  },
  "skins": [
   "chatgpt",
@@ -194,7 +207,6 @@
   "claude",
   "grok",
   "menina:jogadores/menina",
-  "filha:jogadores/filha",
   "vovo:jogadores/vovo",
   "vovo2:jogadores/vovo2",
   "mae:jogadores/mae"
@@ -205,5 +217,7 @@
  ],
  "semBrilho": [
   "grok"
- ]
+ ],
+ "bpm": 70.0,
+ "vira": "k"
 }
