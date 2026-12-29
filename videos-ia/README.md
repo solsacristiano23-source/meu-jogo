@@ -96,5 +96,5 @@ Créditos para a descrição do vídeo:
 - Corpo igual ao do jogo: camada de fora com .5 px na cabeça e .25 no resto, braço fino de 3 px reconhecido sozinho.
 - Shader (`luz.js`): raios de sol que passam entre as folhas (`S.vol`), luz que rebate com a cor do que está perto e pôr do sol com nuvens (`S.por`).
 - `src/casa/grade.py`: faz cada fala terminar numa meia batida da música; em `festa.js`, cortes, pulos, palmas, balanço e passos seguem a mesma batida (`bpm`, `vira`).
-- `src/casa/arranjo_festa.py musica tempo.json arr.wav`: música do usuário (fora do repositório), calma na festa vazia e explosão quando o Grok abre a porta. Vídeo com menos de 1 minuto por causa do bloqueio de Shorts.
+- `src/casa/arranjo_festa.py musica tempo.json arr.wav`: música do usuário (fora do repositório), um trecho contínuo, sem emendas, com a explosão quando o Grok abre a porta. Vídeo com menos de 1 minuto por causa do bloqueio de Shorts.
 - Alternativa: `src/casa/musica_festa.py tempo.json arr.wav VSCO1 VSCO2`: trilha original com notas gravadas de piano, violoncelo e violinos (VSCO-2-CE, CC0). Depois `som.py ... arr.wav SONS --pronta`.
