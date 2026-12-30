@@ -98,3 +98,7 @@ Créditos para a descrição do vídeo:
 - `src/casa/grade.py`: faz cada fala terminar numa meia batida da música; em `festa.js`, cortes, pulos, palmas, balanço e passos seguem a mesma batida (`bpm`, `vira`).
 - `src/casa/arranjo_festa.py musica tempo.json arr.wav`: música do usuário (fora do repositório), um trecho contínuo, sem emendas, com a explosão quando o Grok abre a porta. Vídeo com menos de 1 minuto por causa do bloqueio de Shorts.
 - Alternativa: `src/casa/musica_festa.py tempo.json arr.wav VSCO1 VSCO2`: trilha original com notas gravadas de piano, violoncelo e violinos (VSCO-2-CE, CC0). Depois `som.py ... arr.wav SONS --pronta`.
+
+## ep08: A aposta
+- `episodios/ep08.json` + `src/casa/patio.js`: fora no pátio da escola, ideias das IAs (sala, hospital subindo, banco, cantina), aposta inventada pelo Grok, volta pela rua, praça e cartão final. Só o narrador e as IAs falam; a turma e o amigo reagem com o rosto e o corpo.
+- Música do usuário (fora do repositório) com `arranjo_festa.py`: a explosão cai na entrada do Grok. `riso.mp3` e `riso1.mp3` ficam na pasta das vozes.

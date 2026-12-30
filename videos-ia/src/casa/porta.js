@@ -9,7 +9,7 @@ import { cenarios } from './cenarios.js';
 import { simular, vestir, HZ } from './ator.js';
 import { montar, FPS, EDIT } from './tempo.mjs';
 const W=1080,H=1920,V=(x,y,z)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ez=x=>{x=cl(x);return x*x*(3-2*x);},fx=(t,a,b)=>ez((t-a)/(b-a)),mv=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
-let LOGOS=['chatgpt','deepseek','gemini','claude','grok'],DONO={HOST:null,CHATGPT:'chatgpt',DEEPSEEK:'deepseek',GEMINI:'gemini',CLAUDE:'claude',GROK:'grok',CHINA:'deepseek',DROGA:'claude',GEMINI2:'gemini',GEMINI3:'gemini',GEMINI4:'gemini',GROK2:'grok',GROK3:'grok',GROK4:'grok',GROK5:'grok',GROK6:'grok'};
+let LOGOS=['chatgpt','deepseek','gemini','claude','grok'],DONO={HOST:null,CHATGPT:'chatgpt',DEEPSEEK:'deepseek',GEMINI:'gemini',CLAUDE:'claude',GROK:'grok',CHINA:'deepseek',DROGA:'claude',GEMINI2:'gemini',GEMINI3:'gemini',GEMINI4:'gemini',GROK2:'grok',GROK3:'grok',GROK4:'grok',GROK5:'grok',GROK6:'grok',GROK7:'grok'};
 let extra_,D,TL,M,mt,cena,pj={},R,PR={},set={},portas={},cv,ctx,logos={},takes=[],EV=[],S;
 const px=async(u,w,h)=>{const i=await img(u),c=document.createElement('canvas');c.width=w||i.width;c.height=h||i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);return [g.getImageData(0,0,c.width,c.height).data,c.width,c.height];};
 const cams={};

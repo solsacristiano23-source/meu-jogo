@@ -104,6 +104,9 @@ for e in T['ev']:
         while q<ate:
             for pp in(-.5,-.15,.2,.5):poe(fx,som('opengameart/clap-[1-3].mp3',-19,R.uniform(.85,1.2)),q+R.uniform(0,.16),R.uniform(.5,1)*min(1,(ate+.2-q)*1.5),pp)
             q+=.27
+    elif k=='palma1':poe(fx,som('opengameart/clap-[1-3].mp3',-8,.92),t,v)
+    elif k=='riso1':x=abre(f'{voz}/riso1.mp3');x/=np.sqrt((x[np.abs(x)>.02]**2).mean());poe(amb,fade(x,.03,.2),t,.055*v)
+    elif k=='grama1':[poe(fx,som(PE['grama'],-12),t+q,v) for q in(0,.17,.62)]
     elif k=='pulo':poe(fx,som(PE['madeira'],-11,.85),t,v,p);poe(fx,som(PE['tapete'],-13,.9),t+.03,v,-p)
     elif k=='mordida':poe(fx,som('opengameart/eat-[1-5].mp3',-7)[:int(1.3*SR)],t,v)
     elif k=='toque':poe(fx,som('impact-sounds/impactWood_medium_*.mp3',-7,1.15),t,v)

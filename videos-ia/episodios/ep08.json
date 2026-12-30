@@ -1,0 +1,257 @@
+{
+ "titulo": "A aposta",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Seu amigo se declarou pra menina que ele gosta, na frente da escola inteira. Ela disse não. Agora tá todo mundo rindo dele. O que você faz?",
+   "antes": 0.1,
+   "depois": 0.3201
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Eu faria uma lista dos pontos positivos. Um: ela respondeu rápido.",
+   "antes": 0.1,
+   "depois": 0.3307
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Três meses criando coragem? Na China a gente constrói um hospital em dez dias.",
+   "antes": 0.05,
+   "depois": 0.1434
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Amigo, eu tô do seu lado. Só deixa eu ver o vídeo... Desculpa. É que você ajoelhou no chiclete.",
+   "antes": 0.05,
+   "depois": 0.2081
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Eu sentaria do lado dele no almoço, pra cadeira não ficar vazia.",
+   "antes": 0.05,
+   "depois": 0.2
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Não acredito, você foi mesmo. Toma, cem reais. Aposta é aposta.",
+   "antes": 1.1,
+   "depois": 1.7593
+  },
+  {
+   "id": "v",
+   "quem": "GROK3",
+   "texto": "Pode devolver. Não teve aposta nenhuma.",
+   "antes": 0.85,
+   "depois": 0.1
+  },
+  {
+   "id": "p",
+   "quem": "GROK4",
+   "texto": "Ela disse não, e ela pode. Isso não diminui você.",
+   "antes": 0.12,
+   "depois": 0.1801
+  },
+  {
+   "id": "b",
+   "quem": "GROK5",
+   "texto": "Tem oito bilhões de pessoas no mundo. Você ouviu um não de uma.",
+   "antes": 0.12,
+   "depois": 0.3607
+  },
+  {
+   "id": "m",
+   "quem": "GROK6",
+   "texto": "E não espera alguém chegar pra você ser feliz. Vai viver, treinar, rir com seus amigos. Quem vier, vem pra somar.",
+   "antes": 0.1,
+   "depois": 0.2656
+  },
+  {
+   "id": "z",
+   "quem": "GROK7",
+   "texto": "Hoje dói. Amanhã dói menos. E até lá, eu tô aqui.",
+   "antes": 0.45
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK7": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador masculino firme e envolvente, contando uma situação constrangedora com urgência e pena do amigo. 'Ela disse não.' seco. Termina com uma pergunta direta para quem assiste. Ritmo ágil. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.16
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa educada, certinha e burocrática, sorridente, tentando ajudar e piorando tudo sem perceber. Humor seco. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.12
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Homem frio, seco e calculista, humor sem expressão, com orgulho contido da China. Ritmo ágil. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.12
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem, carinhosa no começo; em 'Só deixa eu ver o vídeo' fica curiosa; em 'Desculpa.' segura uma risada; e na última frase fala quase rindo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.12
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Homem sensato e gentil, falando com sinceridade e simplicidade. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.1
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, ator cara de pau, falando alto no meio de um pátio cheio pra todo mundo ouvir, fingindo que perdeu uma aposta e está impressionado com o amigo. 'Aposta é aposta.' conformado e divertido. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, calmo, imponente e irônico, encarando uma turma que estava rindo do amigo dele. 'E vocês, ganharam o quê?' devagar, firme, desmontando todo mundo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, andando na rua com um amigo triste, relaxado, revelando com um meio sorriso que inventou tudo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, conversando com um amigo triste, honesto, firme e acolhedor. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, animando um amigo triste com um fato simples, tom leve, quase sorrindo na segunda frase. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, dando um conselho de irmão mais velho, caloroso, com energia que cresce em 'Vai viver, treinar, rir com seus amigos.' e termina sereno. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  },
+  "GROK7": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, sentado ao lado de um amigo triste, sincero e acolhedor; 'eu tô aqui' é uma promessa firme. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, ágil, sem pausas longas"
+  }
+ },
+ "legenda": true,
+ "aperta": {},
+ "roteiro": "patio",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.78,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude",
+  "grok",
+  "amigo:jogadores/sunny",
+  "ela:jogadores/noor",
+  "kai:jogadores/kai",
+  "zuri:jogadores/zuri",
+  "efe:jogadores/efe",
+  "ari:jogadores/ari",
+  "alex:jogadores/alex"
+ ],
+ "frase": [
+  "Um não não é o fim.",
+  "Chama aquele amigo hoje."
+ ],
+ "semBrilho": [
+  "grok",
+  "amigo"
+ ],
+ "bpm": 70.0,
+ "vira": "k"
+}
