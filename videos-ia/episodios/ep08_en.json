@@ -25,9 +25,9 @@
   {
    "id": "i",
    "quem": "GEMINI",
-   "texto": "Buddy, I'm on your side. Just let me see the video... Sorry. It's just, you knelt in gum.",
+   "texto": "Buddy, I'm on your side. Just let me see the video... Sorry. It's just, you've got gum on your knee.",
    "antes": 0.05,
-   "depois": 0.115
+   "depois": 0.495
   },
   {
    "id": "c",
@@ -297,7 +297,7 @@
     "its"
    ],
    "ajoelhou": [
-    "knelt"
+    "gum"
    ]
   },
   "c": {
