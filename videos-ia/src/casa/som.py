@@ -115,7 +115,7 @@ for e in T['ev']:
     elif k=='trovao':poe(amb,fade(som('opengameart/thunder-1.mp3',-13)[:int(4*SR)],.05,1.5),t,v)
     elif k=='latido':poe(fx,som(LATE,-11),t,v)
     elif k=='choro':[poe(fx,som('opengameart/dog-3.mp3',-17,.95),t+q,v) for q in(0,.42)]
-    elif k=='fogos':poe(fx,fade(som('sci-fi-sounds/lowFrequency_explosion_00[01].mp3',-10,1.25),.002,.5),t+.05,v);[poe(fx,som('impact-sounds/impactPlank_medium_*.mp3',-23,1.7),t+.45+.05*i+.03*(i%3),v) for i in range(9)]
+    elif k=='fogos':poe(fx,fade(som('sci-fi-sounds/lowFrequency_explosion_00[01].mp3',-5,1.25),.002,.5),t+.05,v);[poe(fx,som('impact-sounds/impactPlank_medium_*.mp3',-23,1.7),t+.45+.05*i+.03*(i%3),v) for i in range(9)]
     elif k=='racao':[poe(fx,som('casino-audio/chip-lay-*.mp3',-20,.8),t+q,v) for q in(0,.07,.12,.2)]
     elif k=='riso2':x=abre(f'{voz}/riso1.mp3',2,.86);x/=np.sqrt((x[np.abs(x)>.02]**2).mean());poe(amb,fade(x[:int(1.5*SR)],.03,.4),t,.040*v)
     elif k=='grama1':[poe(fx,som(PE['grama'],-12),t+q,v) for q in(0,.17,.62)]

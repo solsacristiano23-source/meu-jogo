@@ -2,7 +2,7 @@
 import {THREE,D,px,V} from './porta.js';
 import {hash} from '../mundo.js';
 const CAP=36000,TI=20,lin=v=>Math.pow(v/255,2.2),cor=h=>[h>>16&255,h>>8&255,h&255].map(lin);
-export const TINTA={vermelho:0xB3312C,verde:0x3B511A,azul:0x253192,roxo:0x7B2FBE,ciano:0x287697,rosa:0xD88198,lima:0x41CD34,amarelo:0xDECF2A,azulclaro:0x6689D3,magenta:0xC354CD,laranja:0xEB8844,branco:0xF0F0F0};
+export const TINTA={vermelho:0xB3312C,verde:0x3B511A,azul:0x253192,roxo:0x7B2FBE,ciano:0x287697,rosa:0xD88198,lima:0x41CD34,amarelo:0xDECF2A,azulclaro:0x6689D3,magenta:0xC354CD,laranja:0xEB8844,branco:0xF0F0F0,ceu:0x3AB3DA,pink:0xF0609A};
 const ESTRELA=[[0,1],[.3455,.309],[.9511,.309],[.3796,-.1265],[.6122,-.8041],[0,-.3592]],CREEPER=[[0,.2],[.2,.2],[.2,.6],[.6,.6],[.6,.2],[.2,.2],[.2,0],[.4,0],[.4,-.6],[.2,-.6],[.2,-.4],[0,-.4]];
 // velocidades iniciais (blocos por tique), como no FireworkParticles do jogo
 function saidas(tipo,s){ let k=0;const r=()=>hash(s,k++,31),ga=()=>(r()+r()+r()-1.5)*1.15,o=[];
@@ -10,6 +10,9 @@ function saidas(tipo,s){ let k=0;const r=()=>hash(s,k++,31),ga=()=>(r()+r()+r()-
   else if(tipo==='estouro'){const a=ga()*.05,b=ga()*.05;for(let i=0;i<70;i++)o.push([.5*(ga()*.25+a),.5*(ga()*.25+.5),.5*(ga()*.25+b)].map(v=>v*1.1));}
   else {const P=tipo==='estrela'?ESTRELA:CREEPER,e=tipo==='estrela'?.34:.034;o.push([P[0][0]*.5,P[0][1]*.5,0]);for(let i=0;i<3;i++){const g=i*Math.PI*e;for(let j=1;j<P.length;j++)for(let t=.25;t<=1;t+=.25){const x=(P[j-1][0]+(P[j][0]-P[j-1][0])*t)*.5,y=(P[j-1][1]+(P[j][1]-P[j-1][1])*t)*.5;for(const q of [-1,1])o.push([x*Math.cos(g)*q,y,x*Math.sin(g)*q]);}}}
   return o; }
+// letras 5x7: cada quadradinho aceso vira 4 faíscas
+const FONTE={H:'1000110001100011111110001'+'1000110001',A:'0111010001100011111110001'+'1000110001',P:'1111010001100011111010000'+'1000010000',Y:'1000110001010100010000100'+'0010000100',N:'1000111001101011001110001'+'1000110001',E:'1111110000100001111010000'+'1000011111',W:'1000110001100011010110101'+'1101110001',R:'1111010001100011111010100'+'1001010001'};
+const letras=w=>{const o=[],n=w.length*6-1;[...w].forEach((c,i)=>[...FONTE[c]].forEach((b,j)=>{if(b==='1')for(const a of [-.25,.25])for(const e of [-.25,.25])o.push([i*6+j%5-(n-1)/2+a,3-Math.floor(j/5)+e]);}));return o;};
 const memo={};
 export async function fazFogos(){ const N=10,T=32,a=new Uint8Array(N*T*T*4);
   for(let i=0;i<N;i++){const [p,w,h]=await px(D.ent['fogos'+i]);const n=Math.round(Math.sqrt(p.length/4));for(let y=0;y<T;y++)for(let x=0;x<T;x++){const o=(Math.floor(y*n/T)*n+Math.floor(x*n/T))*4,d=(y*N*T+i*T+x)*4;for(let e=0;e<4;e++)a[d+e]=p[o+e];}}
@@ -26,7 +29,11 @@ export function fogos(m,t,L){ const {position:P,aQ:Q,aCo:C}=m.A;let n=0;const on
   L.forEach(([t0,X,Y,Z,tipo,cs,fim,o={}],i)=>{const u=(t-t0)*TI,su=subida(Y),br=[.8,.8,.8];
     // foguete subindo com o rastro branco
     if(u>-su&&u<0){const k=u+su;poe(X,.3+.05*k+.02*k*k,Z,.42,9,[1,1,1],1,.75);} if(u>-su&&u<50)for(let k=0;k<su;k++){const ag=u+su-k;if(ag<=0)continue;const vy=.05+.04*k,g=e=>(hash(k,i,e)-.5)*.10;vive(X+g(1)*an(ag),.3+.05*k+.02*k*k-vy*.5*an(ag)-cai(ag),Z+g(2)*an(ag),.075+.075*hash(k,i,4),ag+14,48+12*hash(k,i,5),br);}
-    if(u<0)return;const key=tipo+i,vs=memo[key]??=saidas(tipo,i+1),cc=cs.map(q=>cor(TINTA[q])),fc=fim?cor(TINTA[fim]):null;on.push([cc[0],Math.exp(-u/9)]);if(u<4)poe(X,Y,Z,3.55*Math.sin((u*.9+.25)*.25*Math.PI),8,cc[0].map(v=>v*.6+.4),Math.max(0,.6-u*.125),1.5);
+    if(u<0)return;const key=tipo+(o.w||'')+i,vs=memo[key]??=o.w?letras(o.w):saidas(tipo,i+1),cc=cs.map(q=>cor(TINTA[q])),fc=fim?cor(TINTA[fim]):null;on.push([cc[0],Math.exp(-u/9)]);if(u<4)poe(X,Y,Z,(tipo==='bolinha'?1.5:3.55)*Math.sin((u*.9+.25)*.25*Math.PI),8,cc[0].map(v=>v*.6+.4),Math.max(0,.6-u*.125),1.5);
+    // palavra: as faíscas saem do estouro, param formando as letras e ficam brilhando; em volta, um estouro comum que some rápido
+    if(o.w){const ab=1-Math.pow(.80,u),cs2=memo['b'+i]??=saidas('bola',i+40),[ux,uy,uz]=o.cima;
+      cs2.forEach((v,j)=>{const vi=16+Math.floor(9*hash(j,i,7));vive(X+v[0]*an(u),Y+v[1]*an(u)-cai(u),Z+v[2]*an(u),.07+.06*hash(j,i,8),u,vi,cc[j%cc.length],null);});
+      vs.forEach(([a,b],j)=>{const x=-a*o.e*ab,y=b*o.e*ab,q=(hash(j,i,3)-.5)*.05,c=cc[0],br_=Math.floor(u/2+hash(j,i,4)*9)%5;poe(X+x+q,Y+y*uy-.0035*u,Z+y*uz,o.e*(br_===0?.40:.47),br_===0?2:br_%2?0:3,c,1,1.75);});return;}
     vs.forEach((v,j)=>{const vi=48+Math.floor(12*hash(j,i,7)),s=.075+.075*hash(j,i,8),c=cc[Math.floor(hash(j,i,9)*cc.length)],em=k=>[X+v[0]*an(k),Y+v[1]*an(k)-cai(k),Z+v[2]*an(k)];
       if(!o.pisca||u<vi/3||Math.floor((Math.floor(u)+vi)/3)%2===0)vive(...em(u),s,u,vi,c,fc);
       if(o.rastro)for(let k=(vi%2?1:2);k<Math.min(u,vi/2);k+=2)vive(...em(k),.075+.075*hash(j,k,i),vi/2+u-k,vi,c,fc);});});
