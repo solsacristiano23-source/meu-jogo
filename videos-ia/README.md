@@ -112,3 +112,4 @@ Créditos para a descrição do vídeo:
 - Nunca mostrar o fim do mapa: usar `vale` + `calca` (`terreno.js`), que fazem a rua virar atrás do morro com floresta.
 - Céu sempre com nuvens, de dia e no pôr do sol (`uCob` em `luz.js`: quanto menor, mais nuvem). Nada de céu liso.
 - Janela nunca com bloco ou parede clara atrás: usar `dentroDaCasa`, que monta uma sala escura com estante, mesa, abajur e cortina estreita.
+- Bicho e gente andam em velocidade natural (trote do cachorro: 1 a 3 blocos por segundo; corrida: até 7). Ninguém troca de lugar em um piscar de olhos nem entre um corte e outro.
