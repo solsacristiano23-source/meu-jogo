@@ -102,3 +102,8 @@ Créditos para a descrição do vídeo:
 ## ep08: A aposta
 - `episodios/ep08.json` + `src/casa/patio.js`: fora no pátio da escola, ideias das IAs (sala, hospital subindo, banco, cantina), aposta inventada pelo Grok, volta pela rua, praça e cartão final. Só o narrador e as IAs falam; a turma e o amigo reagem com o rosto e o corpo.
 - Música do usuário (fora do repositório) com `arranjo_festa.py`: a explosão cai na entrada do Grok. `riso.mp3` e `riso1.mp3` ficam na pasta das vozes.
+
+## ep09: The gate (só em inglês)
+- `episodios/ep09_en.json` + `src/casa/portao.js`: o cachorro do avô espera no portão, ideias das IAs, Grok na chuva, casaco, banco, bolinha e a espera que muda de dono. O cachorro usa o modelo e a textura do lobo domesticado do jogo (função `cao`: sentado, andando, correndo, deitado, rabo, orelhas, olhar).
+- Skin `grok_visor.png`: Grok sem branco nos olhos.
+- Música original com notas gravadas CC0: `musica_portao.py tempo.json saida.wav mc1/package/VSCO-2-CE mc2/package/VSCO-2-CE`.

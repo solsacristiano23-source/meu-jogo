@@ -1,5 +1,5 @@
 """Trilha original do ep09 (mesmo instrumento do ep07), tocada com notas gravadas de piano, violoncelo e violinos (VSCO-2-CE, CC0). Começa só no piano, triste;
-quando o Grok chega (evento 'edit') a harmonia abre e as cordas entram; o último acorde soa no cartão preto.
+quando o Grok chega (evento 'edit') a harmonia abre e as cordas entram; o último acorde soa no fim, na tela preta.
 uso: musica_portao.py tempo.json saida.wav pastaVSCO1 pastaVSCO2"""
 import sys,json,glob,re,subprocess,numpy as np
 from scipy.signal import butter,sosfiltfilt,fftconvolve
