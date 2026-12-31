@@ -22,6 +22,7 @@ def poe(B,x,t,v=1,pan=0):
 def grave(x,f):return sosfiltfilt(butter(2,f,fs=SR,output='sos'),x,axis=0).astype(np.float32)
 def fade(x,a,b):
     a,b=int(a*SR),int(b*SR);x=x.copy();x[:a]*=np.linspace(0,1,a)[:,None];x[-b:]*=np.linspace(1,0,b)[:,None];return x
+LATE='opengameart/dog-2.mp3'
 PE={'madeira':'impact-sounds/footstep_wood_*.mp3','tapete':'impact-sounds/footstep_carpet_*.mp3','grama':'impact-sounds/footstep_grass_*.mp3','areia':'impact-sounds/footstep_snow_*.mp3','pedra':'impact-sounds/footstep_concrete_*.mp3'}
 for e in T['ev']:
     k,t,v,p=e['tipo'],e['t'],e.get('v',1),R.uniform(-.25,.25);ate=e.get('ate',t+1)
@@ -106,6 +107,16 @@ for e in T['ev']:
             q+=.27
     elif k=='palma1':poe(fx,som('opengameart/clap-[1-3].mp3',-8,.92),t,v)
     elif k=='riso1':x=abre(f'{voz}/riso1.mp3');x/=np.sqrt((x[np.abs(x)>.02]**2).mean());poe(amb,fade(x,.03,.2),t,.055*v)
+    # chuva e cachorro (ep09)
+    elif k=='chuva':
+        x=abre(f'{G}/opengameart/rain-1.mp3');x/=np.sqrt((x**2).mean());d=ate-t;h=int(.5*SR);y=x
+        while len(y)<d*SR:z=x.copy();z[:h]*=np.linspace(0,1,h)[:,None];y=y.copy();y[-h:]*=np.linspace(1,0,h)[:,None];y[-h:]+=z[:h];y=np.concatenate([y,z[h:]])
+        poe(amb,fade(y[:int(d*SR)],.35,.5),t,.020*v)
+    elif k=='trovao':poe(amb,fade(som('opengameart/thunder-1.mp3',-13)[:int(4*SR)],.05,1.5),t,v)
+    elif k=='latido':poe(fx,som(LATE,-11),t,v)
+    elif k=='choro':[poe(fx,som('opengameart/dog-3.mp3',-17,.95),t+q,v) for q in(0,.42)]
+    elif k=='racao':[poe(fx,som('casino-audio/chip-lay-*.mp3',-20,.8),t+q,v) for q in(0,.07,.12,.2)]
+    elif k=='riso2':x=abre(f'{voz}/riso1.mp3',2,.86);x/=np.sqrt((x[np.abs(x)>.02]**2).mean());poe(amb,fade(x[:int(1.5*SR)],.03,.4),t,.040*v)
     elif k=='grama1':[poe(fx,som(PE['grama'],-12),t+q,v) for q in(0,.17,.62)]
     elif k=='pulo':poe(fx,som(PE['madeira'],-11,.85),t,v,p);poe(fx,som(PE['tapete'],-13,.9),t+.03,v,-p)
     elif k=='mordida':poe(fx,som('opengameart/eat-[1-5].mp3',-7)[:int(1.3*SR)],t,v)

@@ -1,0 +1,257 @@
+{
+ "titulo": "The gate",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Your grandpa passed away. But his dog still waits out front, every single day, for him to come home. What do you do?",
+   "antes": 0.1,
+   "depois": 0.49
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I'd explain it to him. In five bullet points.",
+   "antes": 0.35,
+   "depois": 0.3417
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "In China, one robot can pet three dogs at once.",
+   "antes": 0.3,
+   "depois": 0.3547
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "I was gonna film this, because it's so touching... No. I can't.",
+   "antes": 0.2,
+   "depois": 0.1683
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "I'd bring his food out to the gate. He shouldn't have to leave his spot.",
+   "antes": 0.25,
+   "depois": 0.2363
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "I keep looking at that gate too.",
+   "antes": 2.2,
+   "depois": 1.154
+  },
+  {
+   "id": "a",
+   "quem": "GROK2",
+   "texto": "He's not coming back, buddy. But you were the best part of his day.",
+   "antes": 0.45,
+   "depois": 0.5163
+  },
+  {
+   "id": "s",
+   "quem": "GROK3",
+   "texto": "Missing him isn't a sickness. It's love with nowhere to go.",
+   "antes": 0.35,
+   "depois": 0.2307
+  },
+  {
+   "id": "b",
+   "quem": "GROK4",
+   "texto": "So go ahead, miss him. It only hurts because it was good.",
+   "antes": 0.35,
+   "depois": 0.2743
+  },
+  {
+   "id": "q",
+   "quem": "GROK5",
+   "texto": "But he wouldn't want you stuck at that gate. He'd want to see you run!",
+   "antes": 0.35,
+   "depois": 0.4907
+  },
+  {
+   "id": "m",
+   "quem": "GROK6",
+   "texto": "We don't forget the ones who leave. We carry them with us.",
+   "antes": 0.45,
+   "depois": 0.2333
+  },
+  {
+   "id": "z",
+   "quem": "GROK7",
+   "texto": "He still waits at the gate. Only now, he's waiting for me. And I always come back.",
+   "antes": 0.8
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK7": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Warm, serious male narrator telling a touching true story, simple and direct, a little weight on 'every single day'. Ends asking the audience a sincere question. Steady pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.16
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic man who sincerely wants to help and doesn't notice how absurd he is. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and restrained pride in China. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer, bright at first, then on 'No. I can't.' honest and moved, voice still clear and full. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man speaking with simple sincerity. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, sitting down in the rain next to his late grandfather's dog, honest, calm, heavy-hearted but steady. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, telling a dog the truth about his late grandfather, gentle and firm; the second sentence warmer, with a small smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, walking down the road with a dog, thoughtful, warm, natural conversation. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, talking to a dog in front of an empty bench, welcoming, comforting, smiling on the last words. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, cheering up a dog with a ball in his hand; the second sentence is playful and energetic, big smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, serene, strong, meaningful, like the moral of a story. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK7": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, telling the end of the story with pride and tenderness; 'And I always come back.' is a firm, happy promise. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  }
+ },
+ "legenda": true,
+ "roteiro": "portao",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.28,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude",
+  "grok:grok_visor",
+  "vo:jogadores/vovo2",
+  "efe:jogadores/efe",
+  "zuri:jogadores/zuri",
+  "mae:jogadores/mae"
+ ],
+ "semBrilho": [
+  "grok"
+ ],
+ "bpm": 72.0,
+ "vira": "k",
+ "idioma": "en",
+ "aperta": {}
+}
