@@ -76,7 +76,7 @@ export async function pecas(){ MOUSE.q=JSON.parse(D.ent.gente).mouse;fazRostos(n
   nova('casaco2',solido(f=>{f(-3.2,-.6,-4.4,3.2,.9,4.4,pano);f(-3.3,-7,-4.2,-2.2,.6,4.2,pan2);f(2.2,-5.6,-4.0,3.3,.6,4.0,pan2);f(-3.35,-2.6,-.4,-3.28,-2.0,.3,[.85,.68,.25]);}));
   nova('bola',solido(f=>{const a=[.80,.90,.22];f(-1.2,-1.7,-1.2,1.2,1.7,1.2,a);f(-1.7,-1.2,-1.2,1.7,1.2,1.2,a);f(-1.2,-1.2,-1.7,1.2,1.2,1.7,a);f(-1.45,-1.45,-1.45,1.45,1.45,1.45,a);f(-1.75,-.2,-1.1,1.75,.2,1.1,[.97,.97,.94]);f(-1.1,-.2,-1.75,1.1,.2,1.75,[.97,.97,.94]);}));
   // chuva: riscos finos num bloco que se repete na vertical; vazio embaixo do guarda-chuva
-  const chv=()=>luzente(f=>{for(let i=0;i<820;i++){const x=(hash(i,1,7)-.5)*15,z=(hash(i,2,7)-.5)*13,y=hash(i,3,7)*7,l=.16+.24*hash(i,4,7);if(Math.abs(x)<.78&&Math.abs(z+1.35)<.80)continue;f(x*16-.09,y*16,z*16-.09,x*16+.09,(y+l)*16,z*16+.09,[1,1,1]);}},[.50,.56,.66]);
+  const chv=()=>luzente(f=>{for(let i=0;i<820;i++){const x=(hash(i,1,7)-.5)*15,z=(hash(i,2,7)-.5)*13,y=hash(i,3,7)*7,l=.16+.24*hash(i,4,7);if(Math.abs(x)<.78&&Math.abs(z+1.35)<.80||[[-.9,-4.15],[.33,1.5],[-.93,.5]].some(([a,b])=>Math.hypot(x-a,z-b)<1.0))continue;f(x*16-.09,y*16,z*16-.09,x*16+.09,(y+l)*16,z*16+.09,[1,1,1]);}},[.50,.56,.66]);
   for(let i=0;i<2;i++)nova('chuva'+i,chv());for(let i=0;i<46;i++)nova('pingo'+i,luzente(f=>{f(-.35,0,-.35,.35,.5,.35,[1,1,1]);f(-1.3,.3,-.2,-.9,.8,.2,[1,1,1]);f(.9,.2,-.2,1.3,.7,.2,[1,1,1]);},[.52,.58,.68])); }
 // ---------- luz ----------
 const dia=(t,o={})=>{sol(t,{alvo:[0,1,-1],raio:11,...o});};
