@@ -107,3 +107,8 @@ Créditos para a descrição do vídeo:
 - `episodios/ep09_en.json` + `src/casa/portao.js`: o cachorro do avô espera no portão, ideias das IAs, Grok na chuva, casaco, banco, bolinha e a espera que muda de dono. O cachorro usa o modelo e a textura do lobo domesticado do jogo (função `cao`: sentado, andando, correndo, deitado, rabo, orelhas, olhar).
 - Skin `grok_visor.png`: Grok sem branco nos olhos.
 - Música original com notas gravadas CC0: `musica_portao.py tempo.json saida.wav mc1/package/VSCO-2-CE mc2/package/VSCO-2-CE`.
+
+## Regras de cenário (valem para todo vídeo novo)
+- Nunca mostrar o fim do mapa: usar `vale` + `calca` (`terreno.js`), que fazem a rua virar atrás do morro com floresta.
+- Céu sempre com nuvens, de dia e no pôr do sol (`uCob` em `luz.js`: quanto menor, mais nuvem). Nada de céu liso.
+- Janela nunca com bloco ou parede clara atrás: usar `dentroDaCasa`, que monta uma sala escura com estante, mesa, abajur e cortina estreita.

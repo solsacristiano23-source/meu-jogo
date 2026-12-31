@@ -24,3 +24,17 @@ export function arvore(c,x,y,z,tipo,alt){ const G=c.pedaco(x,z),i0=G.c.length/4,
   // dentro e embaixo da copa é mais escuro
   for(let i=i0;i<G.c.length/4;i++){const X=G.p[i*3]-x-.5,Y=G.p[i*3+1]-y,Z=G.p[i*3+2]-z-.5,k=Math.max(.42,Math.min(1.08,.36+.62*Math.min(1,Y/(alt+1))+.05*Math.hypot(X,Z)));for(let e=0;e<3;e++)G.c[i*4+e]*=k;} }
 export function floresta(c,{A,x0,x1,z0,z1,dens=.5,fora,tipo,neve=70}){ let n=0; for(let z=z0;z<z1;z+=5)for(let x=x0;x<x1;x+=5){ const X=x+Math.floor(hash(x,1,z)*4),Z=z+Math.floor(hash(z,2,x)*4),y=A(X,Z); if(fora(X,Z)||hash(X,6,Z)>dens*su((rl(X,Z,30)-.28)/.34)||Math.abs(A(X+1,Z)-A(X-1,Z))+Math.abs(A(X,Z+1)-A(X,Z-1))>5||y>neve)continue; const t=tipo?tipo(X,Z,y):rl(X+200,Z,45)>.5||y>28?'spruce':hash(X,9,Z)<.18?'birch':'oak';arvore(c,X,y,Z,t,t==='spruce'?7+Math.floor(hash(X,4,Z)*4):4+Math.floor(hash(X,4,Z)*3));n++; } return n; }
+
+// ---------- regras de cenário para todo vídeo ----------
+// rua que faz curva e some atrás do morro (nunca mostra o fim do mapa). reta = metade do trecho reto; devolve a altura do terreno e onde a rua passa
+export function vale({z:zr,reta=30,curva=.02,lado=-1,livre=7,alto=22,centro=[0,0],raio=30}){ const rua=x=>zr+lado*curva*Math.max(0,Math.abs(x)-reta)**2,larg=x=>Math.hypot(1,2*curva*Math.max(0,Math.abs(x)-reta));
+  const A=(x,z)=>{const dr=Math.abs(z-rua(x))/larg(x),d=Math.max(0,Math.hypot((x-centro[0])*.8,z-centro[1])-raio),k=su((dr-livre)/16),fe=su((Math.abs(x)-reta-14)/26);return Math.round(k*Math.min(alto,d*.36)*Math.max(.5+.38*Math.sin(x*.07+1)*Math.sin(z*.06+2)+.24*rl(x,z,23),.72*fe));};
+  return {A,rua,larg,perto:(x,z,m)=>Math.abs(z-rua(x))/larg(x)<m}; }
+export function calca(c,v,{x0,x1,meia=1.7,piso='mc:smooth_stone',guia='mc:polished_andesite',cor=[.92,.88,.8]}){ for(let x=x0;x<x1;x++){const z=v.rua(x+.5),w=meia*v.larg(x+.5),a=Math.abs(v.rua(x+1)-v.rua(x))>1e-6?1:0,z0=a?Math.floor(z-w):z-w,z1=a?Math.ceil(z+w):z+w;c.cx(piso,x,-.5,z0,x+1,.03,z1,{f:'u',mole:1,cor});for(const [p,q] of [[z0-.2,z0],[z1,z1+.2]])c.cx(guia,x,-.5,p,x+1,.05,q,{f:a?'unsew':'uns',mole:1});} }
+// casa por dentro, vista da janela: sala escura com estante, mesa, abajur aceso e cortina estreita. Nada de parede clara colada no vidro
+export function dentroDaCasa(c,{x0,x1,z0,z1,alt=4,janelas=[],cort,par='mc:spruce_planks'}){ const P=(t,a,b,d,e,f,g,k,o={})=>c.cx(t,a,b,d,e,f,g,{mole:1,cor:[k*1.12,k*.92,k*.74],...o}),e=.02;
+  P(par,x0,0,z0,x1,alt,z0+e,.30,{f:'s'});P(par,x0,0,z0,x0+e,alt,z1,.24,{f:'e'});P(par,x1-e,0,z0,x1,alt,z1,.24,{f:'w'});P('mc:oak_planks',x0,0,z0,x1,e,z1,.30,{f:'u'});P('mc:dark_oak_planks',x0,alt-e,z0,x1,alt,z1,.16,{f:'d'});
+  janelas.forEach((x,i)=>{const m=x+.5;P('mc:bookshelf',m-1,0,z0+e,m+1,2.9,z0+.6,.46,{f:'sew'});P('mc:dark_oak_planks',m-1.05,2.9,z0+e,m+1.05,3.0,z0+.66,.40,{f:'sewud'});
+    const t=z1-2.3,q=m+(i%2?.22:-.22);P('mc:oak_planks',q-.55,.92,t-.4,q+.55,1.0,t+.4,.55);for(const a of [-.48,.40])for(const b of [-.34,.26])P('mc:oak_planks',q+a,0,t+b,q+a+.08,.92,t+b+.08,.45);
+    P('mc:dark_oak_planks',q-.05,1,t-.05,q+.05,1.3,t+.05,.5);c.cx('mc:white_wool',q-.17,1.3,t-.17,q+.17,1.62,t+.17,{mole:1,cor:[1.0,.52,.20],gl:.55});
+    if(cort)for(const [a,b,k] of [[-.10,.05,.55],[.05,.17,.42],[.83,.95,.42],[.95,1.10,.55]])c.cx(cort,x+a,1.03,z1+.12+(k>.5?0:.04),x+b,3.0,z1+.18+(k>.5?0:.04),{mole:1,cor:[k,k,k]});}); }

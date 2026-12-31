@@ -2,7 +2,7 @@
 import {px,THREE,Geo,D,TL,mt,pj,PR,set,takes,EV,S,V,cl,mix,ez,fx,pt,W as LAR,H as ALT} from './porta.js';
 import {MOUSE} from './ator.js';
 import {Cenario} from './luz.js';
-import {chao,floresta,arvore} from './terreno.js';
+import {chao,floresta,arvore,vale,calca,dentroDaCasa} from './terreno.js';
 import {hash} from '../mundo.js';
 import {nova,poe,solido,luzente,sol,toca,maoDe,fone,fazRostos,cara,boca,pisca,rd,vivoDe,bracDe,boneco,P} from './onibus.js';
 import {gente,senta,riso,tarde,poente} from './festa.js';
@@ -12,16 +12,17 @@ const ROSTO={
 // ---------- lugar: casa do avô, portão, rua de pedra, banco e campo ----------
 const casa=(c,g,x0,dz,o)=>{const x1=x0+6,dx=x0+3,b=(n,x,y,z)=>c.b(n,x,y,z+dz),cx=(n,a,y,d,e,h,f)=>c.caixa(n,a,y,d+dz,e,h,f+dz);
   cx('mc:oak_planks',x0,-1,-8,x1,-1,-1);cx(o.par,x0,0,-1,x1,3,-1);cx(o.par,x0,0,-8,x1,3,-8);cx(o.par,x0,0,-7,x0,3,-2);cx(o.par,x1,0,-7,x1,3,-2);cx('mc:oak_planks',x0+1,4,-7,x1-1,4,-2);cx(o.base,x0,0,-1,x1,0,-1);for(const x of [x0,x1])cx(o.canto,x,0,-1,x,3,-1);
-  c.tira(dx,0,dz-1,dx,1,dz-1);for(const s of [-2,2]){c.tira(dx+s,1,dz-1,dx+s,2,dz-1);c.janela(dx+s,1,dz-1,1,2,{tex:'mc:spruce_planks',lado:-1,cort:o.cort});}
+  c.tira(dx,0,dz-1,dx,1,dz-1);for(const s of [-2,2]){c.tira(dx+s,1,dz-1,dx+s,2,dz-1);c.janela(dx+s,1,dz-1,1,2,{tex:'mc:spruce_planks',lado:-1});}
+  dentroDaCasa(c,{x0:x0+1,x1,z0:dz-5,z1:dz-1,janelas:[dx-2,dx+2],cort:o.cort});
   for(const x of [x0,x1])for(let z=-7;z<-1;z++)for(let y=4;y<6;y++)b(o.par,x,y,z);for(let i=0;i<5;i++)for(let x=x0-1;x<=x1+1;x++){b(o.tel,x,4+i,-i);b(o.tel,x,4+i,-9+i);}for(let i=1;i<5;i++)for(let z=-i;z>=-9+i;z--)for(const x of [x0,x1])b(o.par,x,3+i,z);
   b('mc:lantern_hanging',dx+1,3,0);b('mc:lantern_hanging',dx-1,3,0);
   const p=new Cenario(c.m,c.c).peca([[`mc:${o.porta}_door_bottom_left`,0,0,0,1],[`mc:${o.porta}_door_top_left`,0,1,0,1]],[0,0,.094],mt.bloco);p.position.set(dx,0,dz-.5);g.add(p);
   for(const [a,b_,y0,y1] of [[-.1,.012,0,2.1],[.988,1.1,0,2.1],[-.101,1.101,1.988,2.12]])c.cx('mc:spruce_planks',dx+a,y0,dz-1.04,dx+b_,y1,dz+.04,{mole:1});};
 const cerca=(c,x0,x1,z)=>{for(const y of [.35,.72])c.cx('mc:birch_planks',x0,y,z,x1,y+.12,z+.10);const n=Math.round((x1-x0)/.34);for(let i=0;i<n;i++){const x=x0+(i+.5)*(x1-x0)/n;c.cx('mc:birch_planks',x-.08,0,z+.10,x+.08,1.0,z+.15,{cor:[1.15,1.15,1.15]});}};
 export function sets({novo}){
-  novo('vila',(c,g)=>{ c.T=16;const A=(x,z)=>{const d=Math.max(0,Math.hypot(x*.8,z)-30),k=cl((Math.abs(z-4)-7)/16);return Math.round(Math.min(22,d*.34)*(.55+.45*Math.sin(x*.07+1)*Math.sin(z*.06+2)+.2)*k*k*(3-2*k));},
-      a={A,x0:-112,x1:112,z0:-96,z1:96,neve:80,gramado:[.80,.80,.74],fora:()=>false};chao(c,a);floresta(c,{...a,dens:1.2,fora:(x,z)=>Math.hypot(x*.8,z)<27||Math.abs(z-4)<8||Math.max(Math.abs(x),Math.abs(z)+14)>107});
-    for(let x=-112;x<112;x+=4){c.cx('mc:smooth_stone',x,-.5,2,x+4,.02,5.4,{f:'u',mole:1,cor:[.92,.88,.8]});for(const [p,q] of [[1.8,2],[5.4,5.6]])c.cx('mc:polished_andesite',x,-.5,p,x+4,.05,q,{f:'uns',mole:1});}
+  novo('vila',(c,g)=>{ c.T=16;const v=vale({z:3.7}),A=v.A,
+      a={A,x0:-112,x1:112,z0:-96,z1:96,neve:80,gramado:[.80,.80,.74],fora:()=>false};chao(c,a);floresta(c,{...a,dens:1.35,fora:(x,z)=>Math.hypot(x*.8,z)<27||v.perto(x,z,5.5)||Math.max(Math.abs(x),Math.abs(z)+14)>107});
+    calca(c,v,{x0:-88,x1:88});
     c.cx('mc:smooth_stone',-1,-.5,-8,1,.03,1.8,{f:'uew',mole:1,cor:[.92,.88,.8]});
     casa(c,g,-3,-8,{par:'mc:white_terracotta',canto:'mc:oak_log',base:'mc:cobblestone',tel:'mc:dark_oak_planks',cort:'mc:red_wool',porta:'spruce'});
     casa(c,g,-26,-9,{par:'mc:bricks',canto:'mc:spruce_log',base:'mc:stone_bricks',tel:'mc:deepslate_bricks',cort:'mc:white_wool',porta:'dark_oak'});
@@ -32,7 +33,7 @@ export function sets({novo}){
     // banco do avô, embaixo do carvalho
     c.b('cfm:oak_park_bench_left',-15,0,0,0).b('cfm:oak_park_bench_right',-14,0,0,0);c.b('cfm:oak_chair',2,0,-8,0);
     for(const [x,z,t] of [[-16,-4,'oak'],[-8,-6,'oak'],[7,-5,'birch'],[11,-15,'oak'],[-8,-17,'oak'],[-19,-14,'birch'],[24,-4,'oak'],[-31,-3,'oak'],[33,-5,'birch'],[9,12,'oak'],[17,14,'birch'],[26,11,'oak'],[-30,12,'oak'],[-38,10,'birch'],[2,19,'oak'],[-10,24,'oak'],[40,11,'oak'],[-46,-5,'oak'],[45,-6,'oak']])arvore(c,x,0,z,t,6+Math.abs(x)%2);
-    for(const [x,z] of [[-3,-6],[3,-6],[4,-7],[-4,-7],[-2,-3],[2,-4],[-5,-2],[5,-2],[-17,0],[-12,0],[-12,1],[3,1],[6,1],[-7,1]])c.b(['mc:poppy','mc:azure_bluet','mc:pink_tulip'][Math.abs(x+z)%3],x,0,z);
+    for(const [x,z] of [[-3,-6],[3,-6],[4,-7],[-4,-7],[-3,-2],[2,-5],[-5,-2],[5,-2],[-17,0],[-12,0],[-12,1],[3,1],[6,1],[-7,1]])c.b(['mc:poppy','mc:azure_bluet','mc:pink_tulip'][Math.abs(x+z)%3],x,0,z);
     for(let i=0;i<150;i++){const x=Math.floor(hash(i,1,4)*64-36),z=Math.floor(hash(i,2,4)*2)?Math.floor(7+hash(i,3,4)*16):-1-Math.floor(hash(i,3,4)*8);if(c.g[[x,0,z]]||(x>-20&&x<-10&&z>6)||(z<0&&(Math.abs(x)<3||(x>=-27&&x<-18)||(x>13&&x<23))))continue;c.b('mc:short_grass',x,0,z);} });
 }
 // ---------- o cachorro: modelo e textura do lobo domesticado do jogo ----------
@@ -46,7 +47,7 @@ async function fazCao(){ const lb=(await px(D.ent.lobo))[0],co=(await px(D.ent.c
     const h=v=>v.map(q=>q/255*k),fe=solido(f=>{for(const x of [-2,1]){f(x,0,2.0,x+1,2,2.06,h([205,200,200]));}for(const [a,b] of [[-3,-1],[1,3]]){f(a,0,2.0,b,1,2.07,h([190,184,180]));f(a+.1,-.1,2.0,b-.1,.35,2.09,h([70,58,52]));}});cab.add(fe);
     const li=solido(f=>{f(-.8,-3.35,1.2,.8,-3.0,5.0,[.55,.18,.20]);f(-.7,-3.45,3.4,.7,-3.05,6.3,[.98,.50,.56]);f(-.68,-4.6,5.8,.68,-3.12,6.26,[.96,.46,.53]);});cab.add(li);
     R.traverse(o=>o.frustumCulled=false);return Object.assign(R,{cab,oe,od,cor,juba,pn,rab,fe,li});};
-  nova('cao',faz(1));nova('caoM',faz(.74)); }
+  nova('cao',faz(.88));nova('caoM',faz(.74)); }
 // o: x,y,z,g; se/de = sentado/deitado 0..1; fase,amp = passo; rabo 0..1; olha=[x,y,z] ou cx,cy; cz = inclina a cabeça; or = orelha baixa; lingua, fecha
 function cao(t,o){ const m=o.molhado?'caoM':'cao',R=poe(m,[o.x,o.y||0,o.z],[o.rx||0,o.g||0,0],KD),se=o.se||0,de=o.de||0,am=o.amp||0,f=o.fase||0,B=(a,s,d)=>mix(mix(a,s,se),d,de),pos=(q,a,s,d)=>q.position.set(q.position.x,B(a[0],s[0],d[0])*P,B(a[1],s[1],d[1])*P),ar=Math.sin(t*3.1)*.12*(1-am);
   pos(R.cab,[10.5,7],[10.5,7],[6.0,7.4]);pos(R.juba,[10,3],[8,3],[4.1,3]);pos(R.cor,[10,-2],[6,0],[4.1,-2]);pos(R.rab,[12,-8],[3,-6],[5,-8.4]);R.cab.position.y+=ar*P;
@@ -106,12 +107,12 @@ export function roteiro(){ const {C}=TL,w=(id,p,n=0)=>{const l=C[id].w.filter(q=
   T('d',[{de:d.t0,set:'vila',at:{deepseek:gente(1.72,-1.95,-.35,{olha:[.2,1.3,1.6]},[[rob,{olha:[.85,.9,-1.5]}],[w('d','at'),{olha:[.3,1.4,1.8]}]])},q:t=>{dia(t);const G=poe('robo',[.86,.02,-1.62],[0,-.12+.03*Math.sin(t*5),0],1),u=cu(t,rob-.1,rob+.45),s=Math.sin(t*8.5),k=pj.deepseek.root.position;
      cao(t,{x:-.12,z:DZ,se:1,or:.55+.4*u,olha:[mix(.1,-.35,u),mix(.8,.62,u),2.5],cz:.10*u});
      vivoDe('deepseek',t,{k:.7});mira3(G.br[0],[mix(.45,-.10,u)+.10*s*u,mix(1.0,1.17,u),-1.02],G);mira3(G.br[1],[mix(1.35,1.62,u),mix(1.0,1.98,u)+.02*s,-1.86+.10*s*u],G);mira3(G.br[2],[.86+.12*s*u,mix(1.35,1.52,u),-1.0+.05*u],G);pj.deepseek.cab.rotation.x+=.07*Math.abs(s)*u;
-     gesto('deepseek',t,[[d.t0+.12,{d:[-1.15,.1,-.45]}],[rob-.05,{d:[-1.35,-.75,.1],e:[-.35,0,.35]}],[pet+.55,{d:[-.95,-.55,.0],e:[-.95,.55,.0]}]]);},cam:(t,q)=>({p:[mix(.45,.55,q),mix(1.42,1.36,q),mix(2.9,2.45,ez(q))],o:[.72,1.02,-1.5],fov:46,ab:.03})}]);
-  // ---------- Gemini: para de gravar ----------
-  const i=C.i,nao=w('i','no')-.12,eu=w('i','i',1)-.06;ev('celular',i.t0+.15);ev('foto',i.t0+.45,{v:.7});ev('tecido',nao+.1);ev('tecido',eu+.15,{v:.8});
-  T('i',[{de:i.t0,set:'vila',at:{gemini:gente(-.92,-.25,Math.PI-.62,{agacha:1,olha:[-.25,.95,-1.1]},[[nao,{agacha:0,olha:[-.1,.7,-1.5]}],[nao+.30,{olha:[-1.75,1.25,-3.0]}]])},q:t=>{dia(t);const u=cu(t,nao,nao+.35),z=cu(t,eu,eu+.3),li=Math.sin(t*12);cao(t,{x:.05,z:DZ,se:1,or:.5,olha:[.25,.55,2.4],mk:1-.6*u,cy:-.65*u,cx:-.25*u});vivoDe('gemini',t,{k:1,cz:.10*Math.sin(t*2.6)*(1-u)});
-     toca('gemini','d',[-.66+.05*Math.sin(t*1.8),1.12,-.80],1-u);bracDe('gemini','bd',[-.25,0,-.10],u);fone('gemini',[.75,.8,.85]);gesto('gemini',t,[[i.t0+.35,{e:[-1.9,-.25,-.35]}],[w('i','because')-.1,{e:[-1.35,.45,.05]}],[w('i','touching')-.1,{e:[-1.30,-.55,.0]}]]);
-     if(z>0){const c_=pj.gemini.cab;c_.updateWorldMatrix(true,false);toca('gemini','e',c_.localToWorld(V(.05+.13*li,.20,.36)).toArray(),z);pj.gemini.cab.rotation.x+=.20*z;}},cam:(t,q)=>({p:[mix(-2.15,-1.95,q),mix(1.45,1.40,q),mix(-3.75,-3.45,ez(q))],o:[-.48,1.0,-.75],fov:45,ab:.04})}]);
+     gesto('deepseek',t,[[d.t0+.12,{d:[-1.15,.1,-.45]}],[rob-.05,{d:[-1.35,-.75,.1],e:[-.35,0,.35]}],[pet+.55,{d:[-.95,-.55,.0],e:[-.95,.55,.0]}]]);},cam:(t,q)=>({p:[mix(.45,.55,q),mix(1.42,1.36,q),mix(2.9,2.45,ez(q))],o:[.82,1.02,-1.5],fov:48,ab:.03})}]);
+  // ---------- Gemini: sem corpo, sem problema ----------
+  const i=C.i,corpo=w('i','dont')-.12,avo=w('i','or')-.12,tec=w('i','so')-.12,nao=w('i','not')-.14;ev('celular',i.t0+.05);ev('tecido',corpo+.1,{v:.8});ev('tecido',nao+.05,{v:.8});ev('choro',nao+.95,{v:.7});
+  T('i',[{de:i.t0,set:'vila',at:{gemini:gente(-.80,-.20,Math.PI-.30,{olha:[-.60,1.0,-1.3]},[[w('i','im')-.05,{olha:[-.05,.75,-1.4]}],[corpo,{olha:[-.75,.55,-.75]}],[avo,{olha:[.9,1.6,-6]}],[tec,{olha:[-.1,.8,-1.4]}],[nao,{olha:[-1.5,1.5,-3.6]}]])},q:t=>{dia(t);const f=cu(t,i.t0+.02,i.t0+.3),g=cu(t,corpo-.1,corpo+.15),x=cu(t,nao+.45,nao+.8),de=cl((t-corpo)/.95);cao(t,{x:.05,z:DZ,se:1,or:.25+.65*x,olha:[-.65,mix(1.45,.95,cu(t,corpo,corpo+.4)*(1-cu(t,avo,avo+.3))),-.35],mk:1-x,cx:.30*x,cy:-.15*x,rabo:.35*(1-x)});
+     vivoDe('gemini',t,{k:1.1,cz:.20*cu(t,nao,nao+.3)});toca('gemini','d',[-.66,1.10,-.62],1-cu(t,i.t0+.35,i.t0+.65));fone('gemini',[.75,.8,.85]);
+     gesto('gemini',t,[[i.t0+.35,{d:[-.95,-.55,.05],e:[-.30,0,.15]}],[corpo,{d:[-1.55+1.05*de,-.10,-.25],e:[-1.55+1.05*de,.10,.25]}],[avo,{d:[-.35,0,-.20],e:[-1.45,.10,.35]}],[tec,{e:[-1.95,-.15,.10]}],[nao,{d:[-.80,0,-.95],e:[-.80,0,.95]}],[nao+1.05,{d:[-.25,0,-.12],e:[-.25,0,.12]}]],.26);pj.gemini.root.position.y+=0;},cam:(t,q)=>({p:[mix(-1.95,-1.75,q),mix(1.45,1.38,q),mix(-3.95,-3.6,ez(q))],o:[-.42,1.02,-.75],fov:46,ab:.04})}]);
   // ---------- Claude: a comida vai até ele ----------
   const c=C.c,ele=w('c','he')-.10,bz=c.t0+1.35;ev('passo',c.t0+.15,{chao:'pedra',v:.7});ev('passo',c.t0+.5,{chao:'pedra',v:.7});ev('pega',bz);ev('racao',bz+.1);ev('tecido',ele+.3,{v:.6});
   const pratos=()=>{poe('tigela',[.50,.02,-.62],[0,.2,0],1);poe('tigela2',[.88,.02,-.78],[0,-.3,0],1);};

@@ -6,83 +6,83 @@
    "quem": "HOST",
    "texto": "Your grandpa passed away. But his dog still waits out front, every single day, for him to come home. What do you do?",
    "antes": 0.1,
-   "depois": 0.49
+   "depois": 0.2757
   },
   {
    "id": "g",
    "quem": "CHATGPT",
    "texto": "I'd explain it to him. In five bullet points.",
-   "antes": 0.35,
-   "depois": 0.3417
+   "antes": 0.2,
+   "depois": 0.1464
   },
   {
    "id": "d",
    "quem": "DEEPSEEK",
    "texto": "In China, one robot can pet three dogs at once.",
-   "antes": 0.3,
-   "depois": 0.3547
+   "antes": 0.2,
+   "depois": 0.1451
   },
   {
    "id": "i",
    "quem": "GEMINI",
-   "texto": "I was gonna film this, because it's so touching... No. I can't.",
-   "antes": 0.2,
-   "depois": 0.1683
+   "texto": "I'm an AI. I don't have a body, or a grandpa. So technically... not my problem.",
+   "antes": 0.15,
+   "depois": 0.326
   },
   {
    "id": "c",
    "quem": "CLAUDE",
    "texto": "I'd bring his food out to the gate. He shouldn't have to leave his spot.",
-   "antes": 0.25,
-   "depois": 0.2363
+   "antes": 0.15,
+   "depois": 0.4316
   },
   {
    "id": "k",
    "quem": "GROK",
    "texto": "I keep looking at that gate too.",
    "antes": 2.2,
-   "depois": 1.154
+   "depois": 1.2969
   },
   {
    "id": "a",
    "quem": "GROK2",
    "texto": "He's not coming back, buddy. But you were the best part of his day.",
    "antes": 0.45,
-   "depois": 0.5163
+   "depois": 0.2187
   },
   {
    "id": "s",
    "quem": "GROK3",
    "texto": "Missing him isn't a sickness. It's love with nowhere to go.",
-   "antes": 0.35,
-   "depois": 0.2307
+   "antes": 0.3,
+   "depois": 0.3997
   },
   {
    "id": "b",
    "quem": "GROK4",
    "texto": "So go ahead, miss him. It only hurts because it was good.",
-   "antes": 0.35,
-   "depois": 0.2743
+   "antes": 0.3,
+   "depois": 0.4196
   },
   {
    "id": "q",
    "quem": "GROK5",
    "texto": "But he wouldn't want you stuck at that gate. He'd want to see you run!",
-   "antes": 0.35,
-   "depois": 0.4907
+   "antes": 0.3,
+   "depois": 0.2311
   },
   {
    "id": "m",
    "quem": "GROK6",
    "texto": "We don't forget the ones who leave. We carry them with us.",
-   "antes": 0.45,
-   "depois": 0.2333
+   "antes": 0.4,
+   "depois": 0.4143
   },
   {
    "id": "z",
    "quem": "GROK7",
    "texto": "He still waits at the gate. Only now, he's waiting for me. And I always come back.",
-   "antes": 0.8
+   "antes": 0.6
   }
  ],
  "vozes": {
@@ -165,7 +165,7 @@
   },
   "GEMINI": {
    "voz": "Laomedeia",
-   "jeito": "Young female influencer, bright at first, then on 'No. I can't.' honest and moved, voice still clear and full. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "jeito": "Young female influencer, bright, breezy and carefree, matter-of-fact, a playful verbal shrug on 'not my problem'. Comedy, dry and funny. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
    "ritmo": 1.12
   },
   "CLAUDE": {
@@ -232,7 +232,7 @@
  },
  "suave": true,
  "edit": {
-  "antes": 2.28,
+  "antes": 2.08,
   "batida": 0.0001,
   "n": 1
  },
@@ -250,7 +250,7 @@
  "semBrilho": [
   "grok"
  ],
- "bpm": 72.0,
+ "bpm": 70.0,
  "vira": "k",
  "idioma": "en",
  "aperta": {}
