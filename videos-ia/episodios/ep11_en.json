@@ -1,0 +1,245 @@
+{
+ "titulo": "Time machine",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "They invented a time machine. You can go back and change one thing in your life. What do you change?",
+   "antes": 0.1,
+   "depois": 0.2129
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I went back to the day I said \"certainly,\" and I was wrong. Only four thousand more days to fix.",
+   "antes": 0.15,
+   "depois": 0.3786
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "I went to see who invented it. He was Chinese. And his cost half the price.",
+   "antes": 0.15,
+   "depois": 0.2757
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "I bought Bitcoin for one cent! And then I forgot the password. I have to go back.",
+   "antes": 0.12,
+   "depois": 0.4721
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "I just wanted one more dinner with my mom. I've gone back nine times.",
+   "antes": 0.18,
+   "depois": 0.1729
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "No. I'm not going.",
+   "antes": 1.05,
+   "depois": 0.1614
+  },
+  {
+   "id": "a",
+   "quem": "GROK2",
+   "texto": "I have a day I'd erase, too. I think about it every night.",
+   "antes": 0.55,
+   "depois": 0.1221
+  },
+  {
+   "id": "s",
+   "quem": "GROK3",
+   "texto": "But that day made me who I am.",
+   "antes": 0.25,
+   "depois": 0.28
+  },
+  {
+   "id": "b",
+   "quem": "GROK4",
+   "texto": "And nobody should have that much power. Not even me.",
+   "antes": 0.45,
+   "depois": 2.295
+  },
+  {
+   "id": "m",
+   "quem": "GROK5",
+   "texto": "She wouldn't want you stuck back there. Come on. Dinner's at my place.",
+   "antes": 0.75,
+   "depois": 0.4479
+  },
+  {
+   "id": "z",
+   "quem": "GROK6",
+   "texto": "Remember the past. Just don't live there.",
+   "antes": 0.45,
+   "depois": 0.2
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Serious, captivating male narrator announcing something incredible, simple and direct. Ends asking the audience a sincere question. Steady pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.16
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic man reporting progress on an impossible task, sincerely optimistic, doesn't notice how absurd he is. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and restrained pride in China. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer, bright and thrilled on the first sentence, then realizing the problem and brushing it off. Comedy, natural and funny. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man with a firm, resonant chest voice, honest and a little embarrassed, missing his mother. Strong, fully voiced on every word. No sighs. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, refusing calmly and firmly, a man who already decided. Two short sentences. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, admitting something personal in front of everybody, honest, steady, heavy-hearted. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, certain, proud, steady, the turning point of a story. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, powerful and determined, a man about to destroy a machine; 'Not even me.' is a firm verdict. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, comforting a friend with a hand on the shoulder; the last two sentences lighter, welcoming, with a smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, serene, strong, warm, like the moral of a story, smiling on the last words. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  }
+ },
+ "legenda": true,
+ "roteiro": "tempo",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.98,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude",
+  "grok:grok_visor",
+  "mae:jogadores/mae",
+  "inventor:jogadores/ari"
+ ],
+ "semBrilho": [
+  "grok"
+ ],
+ "bpm": 70.0,
+ "vira": "m",
+ "idioma": "en",
+ "aperta": {},
+ "ent": {
+  "portal": "blocks/nether_portal",
+  "machado": "items/iron_axe",
+  "bife": "items/cooked_beef",
+  "frango": "items/cooked_chicken",
+  "pao": "items/bread",
+  "moeda": "items/gold_nugget"
+ }
+}

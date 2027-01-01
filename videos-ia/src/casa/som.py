@@ -127,6 +127,28 @@ for e in T['ev']:
         q=t+.1
         while q<ate-.8:poe(amb,fade(som('opengameart/bird-[1-3].mp3',-24)[:int(1.6*SR)],.05,.3),q,v,R.uniform(-.6,.6));q+=R.uniform(1.6,2.8)
     elif k=='escorrega':poe(fx,fade(som('rpg-audio/cloth[1-4].mp3',-12,.6),.03,.1)[:int((ate-t)*SR)],t,v);poe(fx,fade(som('impact-sounds/footstep_carpet_*.mp3',-16,.5),.02,.1),t+.25,v)
+    # máquina do tempo (ep11)
+    elif k=='alavS':poe(fx,som('opengameart/lever-*.mp3',-4,.85),t,v);poe(fx,som('impact-sounds/impactMetal_medium_*.mp3',-16,.8),t+.10,v)
+    elif k=='portal':poe(fx,som('opengameart/portal-[1-4].mp3',-6,.8),t,v);poe(fx,fade(som('sci-fi-sounds/forceField_00[0-4].mp3',-13,.7),.03,.4),t,v)
+    elif k=='zumbe':   # a máquina ligada: campo de força grave, emendado
+        h=int(.35*SR);n=int((ate-t)*SR);y=np.zeros((n+3*SR,2),np.float32);q=0
+        while q<n:x=fade(grave(som('sci-fi-sounds/forceField_00[0-4].mp3',0,.55),900),.35,.35);y[q:q+len(x)]+=x[:len(y)-q];q+=len(x)-h
+        y=y[:n]/np.sqrt((y[:n]**2).mean());poe(amb,fade(y,.15,.04 if v>=1 else .25),t,.021*v)
+    elif k=='tique':
+        q=t
+        while q<ate:poe(fx,som('opengameart/clock_tick-*.mp3',-5,1.1),q,v);q+=.2143
+    elif k=='escreve':poe(fx,som('interface-sounds/scratch_00[1-5].mp3',-10),t,v)
+    elif k=='moedas':poe(fx,som('rpg-audio/handleCoins*.mp3',-6),t,v)
+    elif k=='tecla':poe(fx,som('interface-sounds/select_00[1-2].mp3',-10),t,v)
+    elif k=='erro':poe(fx,som('interface-sounds/error_00[4-6].mp3',-5),t,v)
+    elif k=='prato':poe(fx,som('opengameart/dishes-[1-4].mp3',-16)[:int(.9*SR)],t,v)
+    elif k=='machadoPega':poe(fx,som('rpg-audio/drawKnife[1-3].mp3',-9,.85),t,v);poe(fx,som('impact-sounds/impactWood_light_*.mp3',-11),t,v)
+    elif k=='quebraMaq':
+        poe(fx,som('impact-sounds/impactMining_*.mp3',0,.75),t,1.1);poe(fx,som('sci-fi-sounds/explosionCrunch_00[0-2].mp3',-3,.8),t+.02,v);poe(fx,som('sci-fi-sounds/lowFrequency_explosion_000.mp3',-1,.8),t,v)
+        for i in range(4):poe(fx,som('impact-sounds/impactGlass_heavy_*.mp3',-7-2*i,.8),t+.05+.10*i,v,R.uniform(-.5,.5))
+    elif k=='caem':
+        for i in range(15):poe(fx,som('impact-sounds/impactMining_*.mp3',-9-R.uniform(0,7),R.uniform(.55,.85)),t+.05+i*.062+R.uniform(0,.04),v,R.uniform(-.6,.6))
+        poe(fx,som('impact-sounds/impactBell_heavy_*.mp3',-10,.7),t+.42,v)
     elif k=='entala':poe(fx,som('impact-sounds/impactSoft_medium_*.mp3',-5),t,v);poe(fx,som('impact-sounds/impactWood_medium_*.mp3',-15,.8),t+.02,v)
 def lufs(x):
     p=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-af','ebur128','-f','null','-'],input=x.astype('<f4').tobytes(),capture_output=True).stderr.decode()
@@ -155,6 +177,8 @@ if '--musica-em' in sys.argv:
     j=int(ent*1000);k=j-90+int(np.argmax(np.diff(np.sqrt(uniform_filter1d((M.astype(np.float64)**2).mean(1),240))[::48])[j-90:j+90]));ie=k*48-240
     M[:ie]=0;M[ie:ie+144]*=np.linspace(0,1,144)[:,None];print('fala',f0,'batida',round(ent,3),'música entra',ie/SR)
 if '--sem-musica' in sys.argv:M=M*0
+for e in T['ev']:   # a música sai na parte de um personagem e volta de uma vez na batida
+    if e['tipo']=='musicaFora':i,j,k=int(e['t']*SR),int(e['ate']*SR),int(.35*SR);M=M.copy();M[i:i+k]*=np.linspace(1,0,k)[:,None];M[i+k:j]=0;M[j:j+240]*=np.linspace(0,1,240)[:,None]
 for e in T['ev']:   # silêncio de verdade: nada além da voz
     if e['tipo']=='mudo':
         i=int(e['t']*SR);k=int(.05*SR);q=np.zeros((N,1),np.float32);q[:i]=1;q[i-k:i,0]=np.linspace(1,0,k);M=M*q;fx=fx*q;amb=amb*q
