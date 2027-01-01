@@ -30,4 +30,4 @@ export function impacto(x,cam,quem,{estilo=0,cor=[230,60,50],pose=0,ang=.6,zoom=
   for(let k=0;k<N;k++){const y=k/W|0,X=k%W,pe=7+5*Math.sin(X*.006+y*.009+pose*2.1);if(ID[k]){const t=TO[k];let c=t===2?BR:PR;if(dentro[k]<(t===2?4:2))c=t===2?PR:BR;if(t===0)c=dentro[k]<1?BR:PR;if(t===2&&fora[k]<pe*.8)c=PR;put(k,c);}else if(fora[k]<(estilo?pe:pe*.75))put(k,estilo?PR:BR);}
   g.putImageData(im,0,0);x.drawImage(cv,0,0); }
 // troca da vez: devolve [tempo da batida, índice, quadro] se t estiver na janela
-export const perto=(t,L,antes=1,dura=2)=>{const i=L.findIndex(b=>{const q=Math.round((t-b)*30);return q>=-antes&&q<dura;});return i<0?null:[L[i],i,Math.round((t-L[i])*30)];};
+export const perto=(t,L,antes=1,dura=3)=>{const i=L.findIndex(b=>{const q=Math.round((t-b)*30);return q>=-antes&&q<dura;});return i<0?null:[L[i],i,Math.round((t-L[i])*30)];};
