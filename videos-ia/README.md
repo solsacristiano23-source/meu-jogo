@@ -110,6 +110,7 @@ Créditos para a descrição do vídeo:
 
 ## ep10: Player two (só em inglês)
 - `episodios/ep10_en.json` + `src/casa/controle.js`: dois amigos brigados há um ano, ideias das IAs (pedido de desculpas que desenrola, pingue-pongue, print da conversa, um "hey"), Claude com o videogame velho (fica no lugar do Grok, que não aparece neste), porta do amigo, controle 2 e sofá.
+- Abertura: as quatro IAs se revezam a cada meia batida, com "impact frames" desenhados (`src/casa/impacto.js`, usado no `post` da tomada).
 - A música é a mesma do ep08/ep09, em outro trecho: `vira` = `m`, então a parte calma entra com o Claude e a explosão cai quando os dois voltam a jogar.
 
 ## Regras de cenário (valem para todo vídeo novo)
