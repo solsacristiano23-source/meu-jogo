@@ -1,0 +1,217 @@
+{
+ "titulo": "Player two",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "You had a fight with your best friend. It's been a year, and nobody has said sorry. What do you do?",
+   "antes": 0.1,
+   "depois": 0.1773
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I'd write an apology. With an introduction, three arguments, and a conclusion.",
+   "antes": 0.2,
+   "depois": 0.4747
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "In China, we settle this with ping-pong. Loser apologizes.",
+   "antes": 0.2,
+   "depois": 0.1251
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "I checked the chat history. It was your fault. Want me to send a screenshot?",
+   "antes": 0.15,
+   "depois": 0.3863
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "I'd just text him \"hey.\" Maybe he's been waiting too.",
+   "antes": 0.75,
+   "depois": 1.5957
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "I don't even remember what we fought about.",
+   "antes": 1.0,
+   "depois": 0.4186
+  },
+  {
+   "id": "a",
+   "quem": "GROK2",
+   "texto": "But I remember who played with me when nobody else would.",
+   "antes": 0.35,
+   "depois": 0.4947
+  },
+  {
+   "id": "s",
+   "quem": "GROK3",
+   "texto": "A whole year. And it was only a ten-minute walk.",
+   "antes": 0.7,
+   "depois": 0.43
+  },
+  {
+   "id": "b",
+   "quem": "GROK4",
+   "texto": "This one's yours. I never let anyone else use it.",
+   "antes": 2.5,
+   "depois": 1.8271
+  },
+  {
+   "id": "m",
+   "quem": "GROK5",
+   "texto": "Saying sorry doesn't mean you lost the fight. It means you didn't lose your friend.",
+   "antes": 0.35,
+   "depois": 0.2
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Warm, serious male narrator telling a true story about friendship, simple and direct, a little weight on 'a year'. Ends asking the audience a sincere question. Steady pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.16
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic man who sincerely wants to help and doesn't notice how absurd he is. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and restrained pride in China. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer, bright, breezy, delighted to have the receipts; 'It was your fault' is cheerful and blunt. Comedy, dry and funny. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man speaking with simple sincerity. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, alone in his room holding a dusty old game console, honest, calm, a little ashamed. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, walking down the street remembering his childhood best friend, warm, nostalgic, with a small smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, standing at his old friend's door about to knock, shaking his head at himself, honest, heavy but steady. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, handing his old friend a game controller after a year apart, sincere, a bit shy, warm. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, serene, strong, meaningful, like the moral of a story, smiling on the last words. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  }
+ },
+ "legenda": true,
+ "roteiro": "controle",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 3.1799999999999997,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude",
+  "grok:grok_visor",
+  "amigo:jogadores/sunny"
+ ],
+ "semBrilho": [
+  "grok"
+ ],
+ "bpm": 70.0,
+ "vira": "m",
+ "idioma": "en",
+ "aperta": {}
+}

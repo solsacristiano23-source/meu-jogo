@@ -18,8 +18,9 @@ const casa=(c,g,x0,dz,o)=>{const x1=x0+6,dx=x0+3,b=(n,x,y,z)=>c.b(n,x,y,z+dz),cx
   for(const x of [x0,x1])for(let z=-7;z<-1;z++)for(let y=4;y<6;y++)b(o.par,x,y,z);for(let i=0;i<5;i++)for(let x=x0-1;x<=x1+1;x++){b(o.tel,x,4+i,-i);b(o.tel,x,4+i,-9+i);}for(let i=1;i<5;i++)for(let z=-i;z>=-9+i;z--)for(const x of [x0,x1])b(o.par,x,3+i,z);
   b('mc:lantern_hanging',dx+1,3,0);b('mc:lantern_hanging',dx-1,3,0);
   const p=new Cenario(c.m,c.c).peca([[`mc:${o.porta}_door_bottom_left`,0,0,0,1],[`mc:${o.porta}_door_top_left`,0,1,0,1]],[0,0,.094],mt.bloco);p.position.set(dx,0,dz-.5);g.add(p);
-  for(const [a,b_,y0,y1] of [[-.1,.012,0,2.1],[.988,1.1,0,2.1],[-.101,1.101,1.988,2.12]])c.cx('mc:spruce_planks',dx+a,y0,dz-1.04,dx+b_,y1,dz+.04,{mole:1});};
+  for(const [a,b_,y0,y1] of [[-.1,.012,0,2.1],[.988,1.1,0,2.1],[-.101,1.101,1.988,2.12]])c.cx('mc:spruce_planks',dx+a,y0,dz-1.04,dx+b_,y1,dz+.04,{mole:1});return p;};
 const cerca=(c,x0,x1,z)=>{for(const y of [.35,.72])c.cx('mc:birch_planks',x0,y,z,x1,y+.12,z+.10);const n=Math.round((x1-x0)/.34);for(let i=0;i<n;i++){const x=x0+(i+.5)*(x1-x0)/n;c.cx('mc:birch_planks',x-.08,0,z+.10,x+.08,1.0,z+.15,{cor:[1.15,1.15,1.15]});}};
+export {casa,cerca};
 export function sets({novo}){
   novo('vila',(c,g)=>{ c.T=16;const v=vale({z:3.7}),A=v.A,
       a={A,x0:-112,x1:112,z0:-96,z1:96,neve:80,gramado:[.80,.80,.74],fora:()=>false};chao(c,a);floresta(c,{...a,dens:1.35,fora:(x,z)=>Math.hypot(x*.8,z)<27||v.perto(x,z,5.5)||Math.max(Math.abs(x),Math.abs(z)+14)>107});
