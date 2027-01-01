@@ -1,0 +1,20 @@
+{
+ "titulo": "Um creeper atrás de você. O que você faz?",
+ "vozes": {
+  "HOST": {"voz":"pt-BR-AntonioNeural","rate":"+12%","pitch":"+0Hz"},
+  "CHATGPT": {"voz":"pt-BR-AntonioNeural","rate":"+22%","pitch":"+20Hz"},
+  "GEMINI": {"voz":"pt-BR-AntonioNeural","rate":"+12%","pitch":"+38Hz"},
+  "GROK": {"voz":"pt-BR-AntonioNeural","rate":"+4%","pitch":"-22Hz"},
+  "DEEPSEEK": {"voz":"pt-BR-AntonioNeural","rate":"+26%","pitch":"+9Hz"},
+  "CLAUDE": {"voz":"pt-BR-AntonioNeural","rate":"-2%","pitch":"-9Hz"}
+ },
+ "falas": [
+  {"id":"h1","quem":"HOST","texto":"Tem um creeper atrás de você, e você tem cinco segundos. O que você faz? Perguntei isso pra cinco inteligências artificiais."},
+  {"id":"g1","quem":"CHATGPT","texto":"Que pergunta incrível! E olha: isso não é só um creeper, é uma oportunidade. Preparei doze passos pra você. Passo um: respire fundo. Passo dois..."},
+  {"id":"m1","quem":"GEMINI","texto":"Pesquisei aqui! Segundo um comentário de dois mil e treze num fórum, creeper adora carinho atrás da orelha. Só que ele não tem orelha. Vou fazer mesmo assim!"},
+  {"id":"k1","quem":"GROK","texto":"Correr? Eu não corro de um pepino com ansiedade. Ei, verdão! Tu explode mesmo, ou é só barulho?"},
+  {"id":"d1","quem":"DEEPSEEK","texto":"Pensando. Se eu correr, ele corre. Espera. Se eu parar, ele explode. Espera, vou reconsiderar. E se o creeper, na verdade, for eu?"},
+  {"id":"c1","quem":"CLAUDE","texto":"Eu prefiro não machucar ninguém. Senhor creeper, o que você sente é raiva, ou é solidão? Você tem toda razão, e eu peço desculpas por..."},
+  {"id":"h2","quem":"HOST","texto":"Resultado: cinco inteligências artificiais, zero sobreviventes. Qual delas é você? Comenta a próxima pergunta, que eu..."}
+ ]
+}

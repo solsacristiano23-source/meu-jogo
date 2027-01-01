@@ -1,0 +1,243 @@
+{
+ "titulo": "Five AIs, four seats",
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  },
+  "DROGA": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "The universe ends in one minute. There's only one ship, and it only has four seats. There are five of you. Who gets left behind?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I'll stay. Your lives matter more than mine. Never forget me... What? I'm already buckled in."
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Then I'll stay. I mean it. Someone has to shut the door from the outside. Go."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Made in China. You are passengers. I am the owner."
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Nobody gets left behind. Claude, Gemini, get in. Those two seats are yours. The end of the world is coming? Good. I'm tired of waiting for it.",
+   "depois": 5.518
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Is it over yet? Come on, bestie, there's two seats left! Guys, I'm saving the two people I love most in the world. Me... and me.",
+   "antes": 0.55
+  },
+  {
+   "id": "z",
+   "quem": "DROGA",
+   "texto": "Damn!",
+   "antes": 0.25
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling an absurd, tense situation with energy and urgency, ending with a direct question to the audience. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Kind person, exaggeratedly emotional, giving a heroic farewell speech; after 'forget me' there is a pause and the tone flips to dry and casual, caught red-handed, on 'What? I was already strapped in.' Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and clipped sentences; 'Made in China.' with restrained pride, like someone who just read a label; 'I am the owner.' as an obvious fact. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young, entitled female influencer. 'Is it over yet?' is bored; 'Come on, bestie, there's two seats left!' is super excited; then she speaks emotionally to her livestream like a hero, and ends 'Me... and me.' tenderly, with a pause. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, brave man, scared but determined, sincerely and simply offering his own life. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Broad-chested man with a deep, commanding, resonant baritone, like a warrior king or an action movie trailer. Absolute authority, weight in every sentence, strong diction, someone who protects the whole street and fears no one. Full, sonorous voice projected to an audience. Never whisper, never breathy or hoarse.",
+   "ritmo": 1.0,
+   "grave": 0.94
+  },
+  "DROGA": {
+   "voz": "Umbriel",
+   "jeito": "Man who was just betrayed and lost his seat on the ship: 'Damn!' loud, clear, complete and frustrated. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08
+  }
+ },
+ "legenda": true,
+ "painel": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "aperta": {},
+ "roteiro": "nave",
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "outra:gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.1
+ },
+ "edit": {
+  "antes": 0.14,
+  "batida": 0.5368,
+  "n": 15
+ },
+ "suave": true,
+ "dono_edit": "gemini",
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "só": [
+    "theres",
+    0
+   ],
+   "ela": [
+    "it",
+    0
+   ],
+   "vocês": [
+    "there",
+    0
+   ],
+   "quem": [
+    "who",
+    0
+   ]
+  },
+  "g": {
+   "nunca": [
+    "never",
+    0
+   ],
+   "quê": [
+    "what",
+    0
+   ]
+  },
+  "c": {
+   "alguém": [
+    "someone",
+    0
+   ],
+   "podem": [
+    "go",
+    0
+   ]
+  },
+  "d": {
+   "vocês": [
+    "you",
+    0
+   ],
+   "eu": [
+    "i",
+    0
+   ]
+  },
+  "k": {
+   "claude": [
+    "claude",
+    0
+   ],
+   "o": [
+    "the",
+    0
+   ],
+   "ótimo": [
+    "good",
+    0
+   ]
+  },
+  "i": {
+   "vem": [
+    "come",
+    0
+   ],
+   "sobrou": [
+    "theres",
+    0
+   ],
+   "dois": [
+    "two",
+    0
+   ],
+   "gente": [
+    "guys",
+    0
+   ],
+   "amo": [
+    "love",
+    0
+   ],
+   "eu": [
+    "me",
+    0
+   ],
+   "e": [
+    "and",
+    0
+   ]
+  }
+ }
+}

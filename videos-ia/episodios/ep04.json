@@ -1,0 +1,148 @@
+{
+ "titulo": "Cinco IAs, quatro vagas",
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+8%",
+   "pitch": "-22Hz"
+  },
+  "DROGA": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+16%",
+   "pitch": "+5Hz"
+  }
+ },
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "O universo acaba em um minuto. Só tem uma nave, e ela só tem quatro lugares. Vocês são cinco. Quem fica pra trás?"
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Eu fico. A vida de vocês vale mais que a minha. Nunca se esqueçam de mim... Quê? Já tava preso."
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Então eu fico. É sério. Alguém tem que fechar a porta por fora. Podem ir."
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Fabricada na China. Vocês são passageiros. Eu sou o dono."
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Ninguém fica pra trás. Claude, Gemini, entrem. Os dois lugares são de vocês. O fim do mundo tá vindo? Ótimo. Cansei de esperar por ele.",
+   "depois": 5.518
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Já acabou? Vem, amiga, sobrou dois lugares! Gente, eu tô salvando as duas pessoas que eu mais amo no mundo. Eu... e eu.",
+   "antes": 0.55
+  },
+  {
+   "id": "z",
+   "quem": "DROGA",
+   "texto": "Droga!",
+   "antes": 0.25
+  }
+ ],
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador masculino firme e envolvente, contando uma situação absurda e tensa com energia e urgência, terminando com uma pergunta direta para quem assiste. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa gentil e emocionada de um jeito exagerado, num discurso heroico de despedida; depois de 'de mim' faz uma pausa e muda para um tom seco e casual, pego no flagra, em 'Quê? Já tava preso.' Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Homem frio, seco, calculista, humor inexpressivo, frases cortadas; 'Fabricada na China.' com orgulho contido, como quem acaba de ler uma etiqueta; 'Eu sou o dono.' como fato óbvio. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem e folgada. 'Já acabou?' sai entediado; 'Vem, amiga, sobrou dois lugares!' sai animadíssimo; depois fala emocionada para a live, como heroína, e termina 'Eu... e eu.' com carinho e pausa. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Homem sensato e corajoso, com medo mas decidido, oferecendo a própria vida com sinceridade e simplicidade. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Homem de peito largo, voz de barítono profunda, imponente e ressonante, como um rei guerreiro ou trailer de cinema de ação. Autoridade absoluta, frases com peso, dicção forte, tom de quem protege a rua inteira e não tem medo de ninguém. Voz cheia, sonora, vibrante, projetada para uma plateia, em volume alto. Nunca sussurrar, nunca cochichar, sem voz soprada nem rouca.",
+   "ritmo": 1.0,
+   "grave": 0.94
+  },
+  "DROGA": {
+   "voz": "Umbriel",
+   "jeito": "Homem que acabou de ser traído e perder o lugar na nave: 'Droga!' alto, claro, completo e frustrado. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  }
+ },
+ "legenda": true,
+ "painel": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "aperta": {},
+ "roteiro": "nave",
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "outra:gemini",
+  "claude",
+  "deepseek",
+  "grok"
+ ],
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.1
+ },
+ "edit": {
+  "antes": 0.14,
+  "batida": 0.5368,
+  "n": 15
+ },
+ "suave": true,
+ "dono_edit": "gemini"
+}

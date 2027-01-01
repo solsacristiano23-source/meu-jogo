@@ -1,0 +1,223 @@
+{
+ "titulo": "Sozinha não",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Sua filha fez sete anos e convidou a sala inteira. Ninguém foi. Uma mãe mandou no grupo: Não levem ninguém. Quero ver ela soprar a vela sozinha. E ela soprou. O que você faz?",
+   "antes": 0.1,
+   "depois": 0.2119
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "Eu mandaria uma mensagem educada no grupo. Já escrevi. Tem quatorze parágrafos.",
+   "antes": 0.03,
+   "depois": 0.3526
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Gente, eu tô chorando. Olha essa menina. Olha essa vela. Olha esse... nossa, esse bolo é de quê?",
+   "antes": 0.03,
+   "depois": 0.3443
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "Eu bateria de porta em porta, até achar alguém que viesse.",
+   "antes": 0.05,
+   "depois": 0.2786
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "Pega o casaco, filha. A gente vai pra casa da sua vó.",
+   "antes": 0.3,
+   "depois": 0.0601
+  },
+  {
+   "id": "p",
+   "quem": "GROK2",
+   "texto": "Seus avós fizeram outro bolo.",
+   "antes": 1.05,
+   "depois": 0.2866
+  },
+  {
+   "id": "s",
+   "quem": "GROK3",
+   "texto": "Agora sopra de novo. Sozinha não.",
+   "antes": 0.22,
+   "depois": 0.5416
+  },
+  {
+   "id": "b",
+   "quem": "GROK4",
+   "texto": "Mais alto? Tá. Mas não conta pra ninguém que eu sou legal.",
+   "antes": 3.75,
+   "depois": 0.094
+  },
+  {
+   "id": "e",
+   "quem": "GROK5",
+   "texto": "Eu não tô preso. Eu tô descansando.",
+   "antes": 0.4,
+   "depois": 0.2577
+  },
+  {
+   "id": "z",
+   "quem": "GROK6",
+   "texto": "Ano que vem tem de novo. E eu levo o bolo.",
+   "antes": 0.95
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "GEMINI": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "GROK": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "pt-BR-AntonioNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Narrador masculino firme, indignado e envolvente, contando uma injustiça revoltante com urgência. Na frase 'Não levem ninguém. Quero ver ela soprar a vela sozinha.' imita uma mulher cruel e debochada. Termina com uma pergunta direta para quem assiste. Voz cheia, projetada, forte e clara do começo ao fim, volume alto de conversa. Nunca sussurrar, nunca voz soprada, nunca tom triste ou baixo.",
+   "ritmo": 1.12
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Pessoa educada, certinha e burocrática, sorridente, como atendente que confia demais no sistema. Humor seco. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Influenciadora jovem e dramática gravando vídeo pro celular, exagerando o choro; no meio esquece o drama: em 'nossa, esse bolo é de quê?' fica curiosa e com fome, de boca cheia d'água. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Homem sensato e gentil, decidido, falando com sinceridade e simplicidade. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.06
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Pai enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, chamando a própria filha pequena com firmeza e ternura. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calmo, natural"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Pai enorme de peito largo, voz de barítono grave e quente, coração mole, dando uma boa surpresa para a filha pequena, sorrindo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calmo, natural"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, coração mole, convidando uma menininha a assoprar a vela do bolo de novo. Diz as duas frases seguidas, quase sem pausa; 'Sozinha não.' firme e carinhoso. Dicção clara. Voz cheia, projetada, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "natural, sem pausas longas"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, brincando com uma menininha no balanço, ao ar livre. 'Mais alto?' pergunta divertido; 'Tá.' cede; e avisa, sério e engraçado, que ela não pode contar. Fala em voz alta e cheia, projetada, como quem conversa num parque. Não é segredo cochichado: nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calmo, natural"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, falando calmo e carinhoso com uma menininha. Está entalado em um escorregador e nega com toda a dignidade. Humor seco. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calmo, natural"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, sério por fora e de coração mole, falando calmo e carinhoso com uma menininha. Promete com ternura, no fim de um dia feliz. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.0,
+   "grave": 0.95,
+   "passo": "calmo, natural"
+  }
+ },
+ "legenda": true,
+ "aperta": {},
+ "roteiro": "festa",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.78,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "grok",
+  "menina:jogadores/menina",
+  "vovo:jogadores/vovo",
+  "vovo2:jogadores/vovo2",
+  "mae:jogadores/mae"
+ ],
+ "frase": [
+  "A vida passa rápido.",
+  "Aproveite quem está do seu lado."
+ ],
+ "semBrilho": [
+  "grok"
+ ],
+ "bpm": 70.0,
+ "vira": "k"
+}

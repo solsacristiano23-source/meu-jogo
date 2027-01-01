@@ -1,0 +1,373 @@
+{
+ "titulo": "The bet",
+ "falas": [
+  {
+   "id": "n",
+   "quem": "HOST",
+   "texto": "Your friend asked out the girl he likes, in front of the whole school. She said no. Now everyone's laughing at him. What do you do?",
+   "antes": 0.1,
+   "depois": 0.3636
+  },
+  {
+   "id": "g",
+   "quem": "CHATGPT",
+   "texto": "I'd make a list of the positives. One: she answered fast.",
+   "antes": 0.1,
+   "depois": 0.4731
+  },
+  {
+   "id": "d",
+   "quem": "DEEPSEEK",
+   "texto": "Three months to find the courage? In China, we build a hospital in ten days.",
+   "antes": 0.05,
+   "depois": 0.1387
+  },
+  {
+   "id": "i",
+   "quem": "GEMINI",
+   "texto": "Buddy, I'm on your side. Just let me see the video... Sorry. It's just, you've got gum on your knee.",
+   "antes": 0.05,
+   "depois": 0.495
+  },
+  {
+   "id": "c",
+   "quem": "CLAUDE",
+   "texto": "I'd sit next to him at lunch, so that chair isn't empty.",
+   "antes": 0.05,
+   "depois": 0.33
+  },
+  {
+   "id": "k",
+   "quem": "GROK",
+   "texto": "No way, you actually did it! You won the bet. Here, a hundred bucks. A deal's a deal.",
+   "antes": 1.05,
+   "depois": 1.6564
+  },
+  {
+   "id": "v",
+   "quem": "GROK3",
+   "texto": "You can give it back. There was never a bet.",
+   "antes": 0.8,
+   "depois": 0.115
+  },
+  {
+   "id": "p",
+   "quem": "GROK4",
+   "texto": "She said no, and she can. That doesn't make you any less.",
+   "antes": 0.12,
+   "depois": 0.3171
+  },
+  {
+   "id": "b",
+   "quem": "GROK5",
+   "texto": "There are eight billion people in the world. You heard no from one.",
+   "antes": 0.12,
+   "depois": 0.3471
+  },
+  {
+   "id": "m",
+   "quem": "GROK6",
+   "texto": "And don't wait for someone to make you happy. Go live, train, laugh with your friends. The right person just adds to that.",
+   "antes": 0.1,
+   "depois": 0.4057
+  },
+  {
+   "id": "z",
+   "quem": "GROK7",
+   "texto": "Today it hurts. Tomorrow it hurts less. And until then, I'm right here.",
+   "antes": 0.4
+  }
+ ],
+ "vozes": {
+  "HOST": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
+  },
+  "CHATGPT": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+14%",
+   "pitch": "+16Hz"
+  },
+  "DEEPSEEK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+27%",
+   "pitch": "-6Hz"
+  },
+  "GEMINI": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+18%",
+   "pitch": "+34Hz"
+  },
+  "CLAUDE": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK2": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK3": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK4": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK5": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK6": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "GROK7": {
+   "voz": "en-US-GuyNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  }
+ },
+ "vozesGemini": {
+  "HOST": {
+   "voz": "Orus",
+   "jeito": "Confident, gripping male narrator telling an embarrassing situation with urgency and sympathy. 'She said no.' flat. Ends with a direct question to the audience. Brisk pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.16
+  },
+  "CHATGPT": {
+   "voz": "Achird",
+   "jeito": "Polite, proper, bureaucratic, smiling man trying to help and making it worse without noticing. Dry humor. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "DEEPSEEK": {
+   "voz": "Iapetus",
+   "jeito": "Cold, dry, calculating man with deadpan humor and restrained pride in China. Brisk pace. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "GEMINI": {
+   "voz": "Laomedeia",
+   "jeito": "Young female influencer, caring at first; curious on 'let me see the video'; on 'Sorry.' she holds back a laugh, and says the last sentence almost laughing, every word crisp and clear. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.12
+  },
+  "CLAUDE": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man speaking with simple sincerity. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1
+  },
+  "GROK": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, a cheeky actor speaking loudly in the middle of a crowded schoolyard so everyone hears, pretending he just lost a bet and is impressed by his friend. 'A deal's a deal.' resigned and amused. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK2": {
+   "voz": "Charon",
+   "jeito": "Homem enorme de peito largo, voz de barítono grave e quente, calmo, imponente e irônico, encarando uma turma que estava rindo do amigo dele. 'E vocês, ganharam o quê?' devagar, firme, desmontando todo mundo. Voz cheia, projetada e clara, volume normal de conversa. Nunca sussurrar, nunca voz soprada.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK3": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, walking down the street with a sad friend, relaxed, revealing with a half smile that he made it all up. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK4": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, talking to a sad friend, honest, firm and welcoming. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK5": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, cheering up a sad friend with a simple fact, light tone, almost smiling on the second sentence. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK6": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, giving big-brother advice, warm, energy rising on 'Go live, train, laugh with your friends.' and ending serene. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  },
+  "GROK7": {
+   "voz": "Charon",
+   "jeito": "Huge broad-chested man, deep warm baritone, sitting next to a sad friend, sincere; 'I'm right here' is a firm promise. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.08,
+   "grave": 0.95,
+   "passo": "natural, brisk, no long pauses"
+  }
+ },
+ "legenda": true,
+ "aperta": {},
+ "roteiro": "patio",
+ "folga": {
+  "ini": 0.25,
+  "antes": 0.05,
+  "depois": 0.15
+ },
+ "suave": true,
+ "edit": {
+  "antes": 2.78,
+  "batida": 0.0001,
+  "n": 1
+ },
+ "skins": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude",
+  "grok",
+  "amigo:jogadores/sunny",
+  "ela:jogadores/noor",
+  "kai:jogadores/kai",
+  "zuri:jogadores/zuri",
+  "efe:jogadores/efe",
+  "ari:jogadores/ari",
+  "alex:jogadores/alex"
+ ],
+ "frase": [
+  "A no isn't the end.",
+  "Text that friend today."
+ ],
+ "semBrilho": [
+  "grok",
+  "amigo"
+ ],
+ "bpm": 70.0,
+ "vira": "k",
+ "idioma": "en",
+ "marcas": {
+  "n": {
+   "frente": [
+    "front"
+   ],
+   "ela": [
+    "she"
+   ],
+   "não": [
+    "no"
+   ],
+   "agora": [
+    "now"
+   ],
+   "o": [
+    "what"
+   ]
+  },
+  "g": {
+   "um": [
+    "one"
+   ],
+   "rápido": [
+    "fast"
+   ]
+  },
+  "d": {
+   "dias": [
+    "days"
+   ]
+  },
+  "i": {
+   "só": [
+    "just"
+   ],
+   "desculpa": [
+    "sorry"
+   ],
+   "é": [
+    "its"
+   ],
+   "ajoelhou": [
+    "gum"
+   ]
+  },
+  "c": {
+   "lado": [
+    "next"
+   ],
+   "cadeira": [
+    "chair"
+   ]
+  },
+  "k": {
+   "corta": [
+    "you",
+    1
+   ],
+   "toma": [
+    "here"
+   ],
+   "aposta1": [
+    "deal"
+   ]
+  },
+  "v": {
+   "devolver": [
+    "give"
+   ],
+   "teve": [
+    "there"
+   ]
+  },
+  "p": {
+   "pode": [
+    "can"
+   ],
+   "isso": [
+    "that"
+   ],
+   "diminui": [
+    "make"
+   ]
+  },
+  "b": {
+   "você": [
+    "you"
+   ],
+   "uma": [
+    "one"
+   ]
+  },
+  "m": {
+   "vai": [
+    "go"
+   ],
+   "treinar": [
+    "train"
+   ],
+   "rir": [
+    "laugh"
+   ],
+   "quem": [
+    "the"
+   ]
+  },
+  "z": {
+   "amanhã": [
+    "tomorrow"
+   ],
+   "eu": [
+    "im"
+   ]
+  }
+ }
+}
