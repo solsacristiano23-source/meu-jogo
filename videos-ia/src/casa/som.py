@@ -121,6 +121,7 @@ for e in T['ev']:
     elif k=='grama1':[poe(fx,som(PE['grama'],-12),t+q,v) for q in(0,.17,.62)]
     elif k=='pulo':poe(fx,som(PE['madeira'],-11,.85),t,v,p);poe(fx,som(PE['tapete'],-13,.9),t+.03,v,-p)
     elif k=='mordida':poe(fx,som('opengameart/eat-[1-5].mp3',-7)[:int(1.3*SR)],t,v)
+    elif k=='bate':poe(fx,som('impact-sounds/impactWood_heavy_*.mp3',-1,1.12),t,v);poe(fx,som('impact-sounds/impactPlank_medium_*.mp3',-5,.9),t,v)   # nó dos dedos na porta
     elif k=='toque':poe(fx,som('impact-sounds/impactWood_medium_*.mp3',-7,1.15),t,v)
     elif k=='passaros':
         q=t+.1
