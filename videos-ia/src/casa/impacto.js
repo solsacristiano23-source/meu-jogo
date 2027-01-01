@@ -1,28 +1,33 @@
-// "Impact frame" de anime: o quadro vira desenho a tinta (contorno, hachura, linhas de velocidade e uma cor só) por alguns quadros.
-// uso no `post` da tomada: impacto(t, x, {de: tempo da batida, cor:[r,g,b], centro:[0..1,0..1]}). Vale de `antes` s antes até `dura` s depois.
+// "Impact frame" de anime. Nada de filtro: desenha de novo o personagem a partir do modelo, em tinta chapada (preto, branco e no máximo uma cor),
+// fundo vazio e poucos traços grandes de pincel. Uso no `post` da tomada: impacto(x, M.cam, [pj.a, pj.b], {estilo, cor, pose, ang, zoom, foco}).
+import {THREE} from './porta.js';
 import {hash} from '../mundo.js';
-const w=360,h=640,mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};let A,B,O;
-const sm=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k);};
-export function impacto(t,x,{de,cor=[40,40,40],centro=[.55,.48],raio=.30,sem=0}){
-  const L=x.canvas.width,H=x.canvas.height,q=Math.round((t-de)*30),pose=Math.floor((q+10)/2)+sem*17;   // desenho novo a cada 2 quadros, como no anime
-  A??=mk();B??=mk();if(!O){O=document.createElement('canvas');O.width=L/2;O.height=H/2;}
-  const a=A.getContext('2d',{willReadFrequently:true});a.filter='blur(.8px)';a.drawImage(x.canvas,0,0,w,h);a.filter='none';const p=a.getImageData(0,0,w,h).data,N=w*h,Y=new Float32Array(N),C=new Float32Array(N);
-  for(let i=0;i<N;i++){const r=p[i*4],g=p[i*4+1],b=p[i*4+2];Y[i]=(.3*r+.59*g+.11*b)/255;C[i]=(Math.max(r,g,b)-Math.min(r,g,b))/255;}
-  const cx=centro[0]*w,cy=centro[1]*h,R=raio*w,E=new Float32Array(N),F=new Float32Array(N);
-  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;let e=0;for(const V of [0,1,2]){const v=o=>p[(k+o)*4+V],gx=v(1)-v(-1)+.5*(v(1-w)-v(-1-w)+v(1+w)-v(-1+w)),gy=v(w)-v(-w)+.5*(v(w-1)-v(-w-1)+v(w+1)-v(-w+1));e=Math.max(e,Math.hypot(gx,gy));}
-    E[k]=e/255;F[k]=1-sm(.75,1.35,Math.hypot((i-cx)/R,(j-cy)/(R*1.75)));}   // F: 1 no personagem, 0 no fundo
-  const ow=O.width,oh=O.height,o=O.getContext('2d'),im=o.createImageData(ow,oh),D=im.data,le=(V,u,v)=>{u=Math.min(w-1.01,Math.max(0,u));v=Math.min(h-1.01,Math.max(0,v));const i=u|0,j=v|0,f=u-i,g=v-j,k=j*w+i;return (V[k]*(1-f)+V[k+1]*f)*(1-g)+(V[k+w]*(1-f)+V[k+w+1]*f)*g;};
-  const s=w/ow,ru=(a,b)=>{const i=Math.floor(a),j=Math.floor(b),f=a-i,g=b-j,k=(m,n)=>hash(m,n,pose);return (k(i,j)*(1-f)+k(i+1,j)*f)*(1-g)+(k(i,j+1)*(1-f)+k(i+1,j+1)*f)*g-.5;};
-  const P=[246,241,230],I=[16,14,20];
-  for(let y=0;y<oh;y++)for(let z=0;z<ow;z++){
-    const tre=1.7*ru(z*.05,y*.05),u=z*s+tre,v=y*s+1.7*ru(z*.05+40,y*.05+9),f=le(F,u,v),l=le(Y,u,v),e=le(E,u,v),c=le(C,u,v),gr=ru(z*.5,y*.5);
-    const dx=z*s-cx,dy=y*s-cy,an=Math.atan2(dy,dx)/Math.PI*95,d=Math.hypot(dx/R,dy/(R*1.75)),ia=Math.floor(an),r1=hash(ia,3,pose),fi=Math.abs(an-ia-.5)*2;
-    let K=P,m=0; // m: quanto de tinta
-    m=Math.max(m,sm(.46-.12*f,.58-.12*f,e+.10*gr)*(.62+.38*f));                                        // contorno: forte no personagem, leve no fundo
-    const ha=Math.sin((z+y*.9+6*tre)*.62);const es=.10+.06*f;if(l<es)m=1;else if(l<.20+.16*f&&ha>.35-.30*f)m=Math.max(m,.70+.25*f);       // preto chapado e hachura
-    const ini=.95+.75*r1;if(r1>.30&&d>ini&&fi<Math.min(.85,(d-ini)*.55))m=Math.max(m,1);                       // linhas de velocidade
-    const pi=sm(.24,.34,c+.06*gr)*(.34+.50*f)+(l<.55?.10:0);K=cor.map((q,i)=>q*pi+P[i]*(1-pi));
-    const k=(y*ow+z)*4;for(let i=0;i<3;i++)D[k+i]=K[i]*(1-m)+I[i]*m;D[k+3]=255; }
-  o.putImageData(im,0,0);const zo=1.05-.012*Math.max(0,q),tx=(hash(pose,1,2)-.5)*16,ty=(hash(pose,2,3)-.5)*16;x.save();x.imageSmoothingQuality='high';x.translate(centro[0]*L+tx,centro[1]*H+ty);x.scale(zo,zo);x.drawImage(O,-centro[0]*L,-centro[1]*H,L,H);x.restore(); }
-// devolve o tempo da batida mais perto de t (dentro da janela), ou null
-export const perto=(t,L,antes=.067,dura=.10)=>{const i=L.findIndex(b=>t>=b-antes-.004&&t<b+dura-.004);return i<0?null:[L[i],i];};
+const lum=(r,g,b)=>.25*(.3*r+.59*g+.11*b)+.75*Math.max(r,g,b);   // cor viva conta como clara (rosto colorido não some)
+// corte claro/escuro de cada skin (Otsu), para a tinta respeitar o desenho da roupa
+function corte(root){ if(root.userData.corte)return root.userData.corte;const H=new Float64Array(64);root.traverse(o=>{const c=o.geometry?.attributes.aCor;if(c)for(let i=0;i<c.count;i+=2)H[Math.min(63,lum(c.getX(i),c.getY(i),c.getZ(i))*63|0)]++;});
+  let T=0,So=0,b=0,w=0,mx=-1,k=.4;for(let i=0;i<64;i++){T+=H[i];So+=i*H[i];}for(let i=0;i<64;i++){w+=H[i];b+=i*H[i];if(!w||w===T)continue;const v=w*(T-w)*(b/w-(So-b)/(T-w))**2;if(v>mx){mx=v;k=(i+1)/63;}}return root.userData.corte=Math.min(.62,Math.max(.22,k)); }
+let Z,ID,TO,cv;
+export function impacto(x,cam,quem,{estilo=0,cor=[230,60,50],pose=0,ang=.6,zoom=1.15,foco=[.55,.5]}){
+  const W=x.canvas.width,H=x.canvas.height,N=W*H;Z??=new Float32Array(N);ID??=new Int32Array(N);TO??=new Uint8Array(N);Z.fill(9);ID.fill(0);
+  const jx=(hash(pose,1,7)-.5)*26,jy=(hash(pose,2,7)-.5)*26,v=new THREE.Vector3(),LZ=new THREE.Vector3(Math.cos(ang)*.75,.55,.45).transformDirection(cam.matrixWorld),nm=new THREE.Vector3();let parte=0;
+  for(const p of quem){const ct=corte(p.root);p.root.updateWorldMatrix(true,true);p.root.traverse(o=>{let q=o;while(q&&q!==p.root){if(!q.visible)return;q=q.parent;}const g=o.geometry;if(!o.isMesh||!g?.attributes.position||!g.attributes.normal)return;parte++;
+    const P=g.attributes.position,Q=g.attributes.normal,C=g.attributes.aCor,I=g.index,n=I?I.count:P.count,sx=[],sy=[],sz=[];
+    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld).project(cam);sx.push(((v.x*.5+.5-foco[0])*zoom+foco[0])*W+jx);sy.push(((-v.y*.5+.5-foco[1])*zoom+foco[1])*H+jy);sz.push(v.z);}
+    for(let t=0;t<n;t+=3){const [a,b,c]=[0,1,2].map(k=>I?I.getX(t+k):t+k),ar=(sx[b]-sx[a])*(sy[c]-sy[a])-(sy[b]-sy[a])*(sx[c]-sx[a]);if(ar>=0)continue;
+      nm.fromBufferAttribute(Q,a);const fa=Math.abs(nm.x)>.5?(nm.x>0?1:2):Math.abs(nm.y)>.5?(nm.y>0?3:4):nm.z>0?5:6;const luz=nm.transformDirection(o.matrixWorld).dot(LZ),L=C?lum(C.getX(a),C.getY(a),C.getZ(a)):.1,cl=luz<-.05?0:L>ct?2:1;   // 0 sombra, 1 roupa escura, 2 claro
+      const x0=Math.max(0,Math.floor(Math.min(sx[a],sx[b],sx[c]))),x1=Math.min(W-1,Math.ceil(Math.max(sx[a],sx[b],sx[c]))),y0=Math.max(0,Math.floor(Math.min(sy[a],sy[b],sy[c]))),y1=Math.min(H-1,Math.ceil(Math.max(sy[a],sy[b],sy[c])));
+      for(let y=y0;y<=y1;y++)for(let X=x0;X<=x1;X++){const u=((sx[b]-X)*(sy[c]-y)-(sy[b]-y)*(sx[c]-X))/ar,w=((sx[c]-X)*(sy[a]-y)-(sy[c]-y)*(sx[a]-X))/ar,s=1-u-w;if(u<-.001||w<-.001||s<-.001)continue;const z=u*sz[a]+w*sz[b]+s*sz[c],k=y*W+X;if(z<Z[k]){Z[k]=z;ID[k]=parte*8+fa;TO[k]=cl;}} }});
+    parte+=100;}
+  const PR=[12,11,14],BR=[250,250,250],fundo=estilo?cor:PR,traco=estilo?PR:BR,xs=x;
+  xs.save();xs.fillStyle=`rgb(${fundo})`;xs.fillRect(0,0,W,H);xs.fillStyle=`rgb(${traco})`;
+  // pinceladas: grandes, tortas, desiguais, todas na mesma direção (não é sol de raios)
+  xs.translate(foco[0]*W,foco[1]*H);xs.rotate(ang);const r=(a,b)=>hash(a,b,pose+31);for(let i=0;i<11;i++){const lado=i%2?1:-1,off=lado*(170+1000*r(i,1)**1.4),lg=8+78*r(i,2)**2.6,c0=-1500+900*r(i,3),c1=c0+900+1500*r(i,4),M=14,a=[],b=[];for(let k=0;k<=M;k++){const u=k/M,gr=lg*Math.sin(Math.PI*Math.min(1,u*.92+.08))**.55*(1-.55*u),mei=off+off*.16*(u-.5)+9*Math.sin(u*5+i*2);a.push([c0+(c1-c0)*u,mei-gr*(.5+.10*r(i*20+k,5))]);b.unshift([c0+(c1-c0)*u,mei+gr*(.5+.10*r(i*20+k,6))]);}xs.beginPath();[...a,...b].forEach((q,k)=>k?xs.lineTo(...q):xs.moveTo(...q));xs.fill();}
+  xs.restore();
+  // personagem: branco e preto chapados; contorno grosso por fora, fino por dentro
+  cv??=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=g.createImageData(W,H),D=im.data,put=(k,c)=>{D[k*4]=c[0];D[k*4+1]=c[1];D[k*4+2]=c[2];D[k*4+3]=255;};
+  const dist=(teste,mx)=>{const d=new Uint8Array(N).fill(255),f=[];for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const k=y*W+X;if(teste(k)){d[k]=0;f.push(k);}}for(let i=0;i<f.length;i++){const k=f[i],e=d[k]+1;if(e>mx)continue;for(const o of e%2?[1,-1,W,-W]:[1,-1,W,-W,W+1,W-1,-W+1,-W-1]){const q=k+o;if(q>=0&&q<N&&d[q]===255){d[q]=e;f.push(q);}}}return d;};
+  const fora=dist(k=>!!ID[k]!==!!ID[k+1]||!!ID[k]!==!!ID[k+W],13),dentro=dist(k=>ID[k]&&ID[k+1]&&ID[k+W]&&((ID[k]>>3)!==(ID[k+1]>>3)&&Math.abs(Z[k]-Z[k+1])>.00012||(ID[k]>>3)!==(ID[k+W]>>3)&&Math.abs(Z[k]-Z[k+W])>.00012||(ID[k]&7)!==(ID[k+1]&7)||(ID[k]&7)!==(ID[k+W]&7)),4);
+  for(let k=0;k<N;k++){const y=k/W|0,X=k%W,pe=7+5*Math.sin(X*.006+y*.009+pose*2.1);if(ID[k]){const t=TO[k];let c=t===2?BR:PR;if(dentro[k]<(t===2?4:2))c=t===2?PR:BR;if(t===0)c=dentro[k]<1?BR:PR;if(t===2&&fora[k]<pe*.8)c=PR;put(k,c);}else if(fora[k]<(estilo?pe:pe*.75))put(k,estilo?PR:BR);}
+  g.putImageData(im,0,0);x.drawImage(cv,0,0); }
+// troca da vez: devolve [tempo da batida, índice, quadro] se t estiver na janela
+export const perto=(t,L,antes=1,dura=2)=>{const i=L.findIndex(b=>{const q=Math.round((t-b)*30);return q>=-antes&&q<dura;});return i<0?null:[L[i],i,Math.round((t-L[i])*30)];};

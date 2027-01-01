@@ -51,7 +51,7 @@ Tomadas: `T('idDaFala',[{de, set, at, q, cam}, ...])`
 - Andar sem deslizar: `anda(nome,t,t0,t1,[x,z],[x,z],passos,sen)` para ir de um ponto a outro (`sen` -1 = de costas) e `pernas(nome,distância,tamanhoDoPasso)` para caminhada contínua (`controle.js`). O pé de apoio fica parado no chão. Nunca mexa em `root.position` nem gire o corpo com os pés parados; quem vira é a cabeça (`travado`).
 - Objeto na mão: pegue o lugar com `maoDe` e coloque o objeto encostado, não dentro. Controle: cabos virados para quem joga (`joga`). Coisa grande: pela alça, ao lado da perna (`braco`).
 - `cam(t,q)`: `{p:posição, o:alvo, fov, ab}`; `q` vai de 0 a 1 na tomada.
-- Quadro de impacto de anime: `impacto.js` no `post` (exemplo na abertura do ep10). A pessoa gostou da ideia para trocas e golpes.
+- Quadro de impacto de anime: `impacto.js` no `post` (exemplo na abertura do ep10). Redesenha o personagem pelo modelo em tinta chapada, com fundo vazio e poucas pinceladas, por 3 quadros. Filtro na imagem inteira com hachura e raios em volta foi recusado: "muito IA".
 - Sons: `ev('passo',t,{chao:'pedra'})`, `portaAbre`, `tecido`, `papel`, `celular`, `grilos`, `passaros`... a lista está em `src/casa/som.py`.
 - `ev('edit',E0+.02)` marca onde a música explode. Para a música sair diferente no próximo vídeo, mude a fala `vira`.
 

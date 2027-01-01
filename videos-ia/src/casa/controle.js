@@ -1,5 +1,5 @@
 // ep10 "O controle 2": dois amigos brigados há um ano, as ideias das IAs e o Claude que volta com o videogame. Ajudantes em festa.js, onibus.js e portao.js.
-import {THREE,D,TL,mt,pj,PR,set,takes,EV,S,V,cl,mix,ez,fx,pt,W as LAR,H as ALT} from './porta.js';
+import {M,THREE,D,TL,mt,pj,PR,set,takes,EV,S,V,cl,mix,ez,fx,pt,W as LAR,H as ALT} from './porta.js';
 import {MOUSE} from './ator.js';
 import {chao,floresta,arvore,vale,calca,dentroDaCasa} from './terreno.js';
 import {hash} from '../mundo.js';
@@ -91,7 +91,7 @@ export function roteiro(){ const {C}=TL,w=(id,p,n=0)=>{const l=C[id].w.filter(q=
   const IAS=['chatgpt','deepseek','claude','gemini'],mb=t=>Math.floor(bat(t)*2+.001),vez=t=>{const A=IAS[(mb(t)-mb(0))%4];for(const n of IAS)if(n!==A)pj[n].root.visible=false;return A;},todas=f=>Object.fromEntries(IAS.map(n=>[n,f()]));
   // na troca, quadros de impacto desenhados, na cor de quem chega
   const CORES={chatgpt:[22,178,128],deepseek:[58,96,250],claude:[236,112,44],gemini:[196,92,232]},TR=[];for(let k=0;;k++){const b=E0+(mb(0)+k)*BT/2;if(b>C.g.t0-.1)break;if(b>-.01)TR.push(b);}TR.forEach((b,i)=>ev('voo2',Math.max(0,b-.05),{v:.30}));
-  const desenha=(x0,y0)=>(t,x)=>{const q=perto(t,TR);if(q)impacto(t,x,{de:q[0],cor:CORES[IAS[(mb(q[0]+.01)-mb(0))%4]],centro:[x0,y0],sem:q[1]});};
+  const desenha=(x0,y0)=>(t,x)=>{const q=perto(t,TR);if(!q)return;const A=IAS[(mb(t)-mb(0))%4],i=q[1],nova=IAS[(mb(q[0]+.01)-mb(0))%4];impacto(x,M.cam,[pj[A],pj.amigo].filter(p=>p.root.visible),{estilo:i%2,cor:CORES[nova],pose:i*5+(q[2]<0?0:q[2]<2?1:2),ang:[-.62,.48,-1.05,.85,-.35][i%5],zoom:q[2]<0?1.0:1.22-.03*q[2],foco:[x0,y0]});};
   T('n',[{de:0,set:'vila',at:{...todas(()=>gente(.98,3.35,-Math.PI/2+.55,{olha:[-.3,1.45,3.9]})),amigo:gente(-.42,3.35,Math.PI/2-.60,{olha:[.9,1.5,4.0]})},q:t=>{const A=vez(t);dia(t);abre(0);vivoDe(A,t,{k:1.2,frente:.05*Math.max(0,rd(t*2.2,2))});vivoDe('amigo',t,{k:1.2,frente:.06*Math.max(0,rd(t*2.4,6))});am(t,.35+.45*Math.abs(Math.sin(t*10)));
        const a=Math.sin(t*9),b=Math.sin(t*7.3+1);bracDe(A,'bd',[-1.25+.22*a,.15,-.20]);bracDe(A,'be',[-.55+.15*b,-.1,.55]);bracDe('amigo','bd',[-.75+.20*b,0,-.60]);bracDe('amigo','be',[-1.45+.24*a,-.15,.10]);},post:desenha(.60,.52),cam:(t,q)=>({p:[mix(.45,.20,q),mix(1.58,1.50,q),mix(7.9,7.4,ez(q))],o:[.30,1.12,3.4],fov:45,ab:.03})},
    {de:ano,set:'vila',q:t=>{const A=vez(t);dia(t);abre(0);const u=t-gr(ano),f=u*Math.PI/.40;boneco(A,t,{x:1.0+1.3*u,z:3.75,fase:f/.6662,amp:.42,body:Math.PI/2,yaw:Math.PI/2,p:.18},{});boneco('amigo',t,{x:-.1-1.3*u,z:2.35,fase:(f*.95+1)/.6662,amp:.42,body:-Math.PI/2,yaw:-Math.PI/2,p:.22},{});vivoDe(A,t,{k:.5});vivoDe('amigo',t,{k:.5});pernas(A,1.3*u+5.2,.52);pernas('amigo',1.3*u+5.37,.547);am(t);},post:desenha(.50,.52),cam:(t,q)=>({p:[mix(5.6,6.0,q),mix(1.42,1.48,q),mix(4.3,4.4,q)],o:[1.1,1.10,3.50],fov:42,ab:.05})},
