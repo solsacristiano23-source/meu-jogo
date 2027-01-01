@@ -4,7 +4,7 @@
 #   vozes [ids]                  grava as falas (precisa de GEMINI_CHAVES=arquivo com uma chave por linha)
 #   grade BPM VIRADA JSON CAUDA  prende as falas na batida (ver GUIA)
 #   fotos COLUNAS ESCALA "t1,t2" "t3,t4" ...   até 4 grupos, rodam juntos -> trabalho/EP/fotos.jpg
-#   valida A-B ...               acusa quem entra em bloco (também: piscas, dentro, juntos); sem linha = tudo certo
+#   valida A-B ...               acusa quem entra em bloco (também: piscas, dentro, juntos, pes); sem linha = tudo certo
 #   grava                        renderiza tudo (retoma; apague video/bNNNN.mp4 para refazer 1,5 s)
 #   som MUSICA                   mixa vozes, música e efeitos
 #   junta                        prontos/EP.mp4 + conferência de piscadas, volume e folha de quadros

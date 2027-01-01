@@ -34,7 +34,7 @@ Precisa de Node 20+, Playwright com Chromium, Python 3, ffmpeg, curl, git e inte
 5. **Batida**: `./video.sh epNN grade 70 m '{"n":[0.10,0],"g":[0.20,0]}' 3.3`. Em cada fala: [segundos de silêncio antes, batidas no total ou 0 para automático]. Imprime a duração. **Deixe abaixo de 60 s**: Short mais longo com música reivindicada é bloqueado.
 6. **Direção**: copie `src/casa/controle.js` para `src/casa/NOME.js` (o nome tem que ser igual ao `roteiro` do json).
 7. **Fotos**: `./video.sh epNN fotos 8 .3 "1,5,8" "12,20"`. Olhe todas, com senso crítico. Corrija e repita. Veja também sequências seguidas de andar, abrir porta e entregar objeto.
-8. **Conferir**: `./video.sh epNN valida 0-13 13-26 26-39 39-52`, depois `valida piscas dentro juntos`. Nas faixas de tempo, nenhuma linha quer dizer tudo certo. Em `piscas` aparecem alguns avisos de planos que não são vistos; confirme no vídeo final.
+8. **Conferir**: `./video.sh epNN valida 0-13 13-26 26-39 39-52`, depois `valida piscas dentro juntos pes` (`pes` acusa pé arrastando). Nas faixas de tempo, nenhuma linha quer dizer tudo certo. Em `piscas` aparecem alguns avisos de planos que não são vistos; confirme no vídeo final.
 9. **Gravar**: `./video.sh epNN grava` em segundo plano. Para refazer um pedaço, apague `trabalho/epNN/video/bNNNN.mp4` (45 quadros cada; bloco = segundo ÷ 1,5) e rode de novo.
 10. **Som e junção**: `./video.sh epNN som ../musica/musica.opus` e `./video.sh epNN junta`. Alvo: -14 LUFS, pico até -1 dB, nenhuma linha `pisca` (linhas `preto` no último décimo de segundo são o apagar final). O script mostra a folha com um quadro por segundo: olhe inteira.
 11. **Entregar**: o mp4, título e descrição em blocos de copiar, e o aviso de subir primeiro como "não listado" por causa da música.
@@ -48,12 +48,13 @@ Tomadas: `T('idDaFala',[{de, set, at, q, cam}, ...])`
 - `de`: início. Use `w('id','palavra')` para prender à palavra falada (minúscula, sem pontuação). Vai sozinho para a meia batida mais próxima.
 - `at`: quem está em cena. `gente(x,z,giro,{olha},[[tempo,{olha}]])` em pé, `senta(x,z,giro,altura,...)` sentado. Giro 0 olha para +z. `olha` aceita ponto `[x,y,z]` ou nome.
 - `q(t)`: a cada quadro. Luz primeiro (`dia`, `dentro`, `tarde`), depois vida e gestos: `vivoDe`, `gesto`, `bracDe`, `toca` (mão até um ponto), `poe` (objeto), `maoDe`, `fone` (celular), `boca`, `pisca`.
-- Andar: `boneco(nome,t,{x,z,fase:f/.6662,amp:.5,body,yaw})`, com `f` proporcional à distância (cerca de 6,1 rad/s para 1,25 bloco/s). É isso que evita deslizar.
+- Andar sem deslizar: `anda(nome,t,t0,t1,[x,z],[x,z],passos,sen)` para ir de um ponto a outro (`sen` -1 = de costas) e `pernas(nome,distância,tamanhoDoPasso)` para caminhada contínua (`controle.js`). O pé de apoio fica parado no chão. Nunca mexa em `root.position` nem gire o corpo com os pés parados; quem vira é a cabeça (`travado`).
+- Objeto na mão: pegue o lugar com `maoDe` e coloque o objeto encostado, não dentro. Controle: cabos virados para quem joga (`joga`). Coisa grande: pela alça, ao lado da perna (`braco`).
 - `cam(t,q)`: `{p:posição, o:alvo, fov, ab}`; `q` vai de 0 a 1 na tomada.
 - Sons: `ev('passo',t,{chao:'pedra'})`, `portaAbre`, `tecido`, `papel`, `celular`, `grilos`, `passaros`... a lista está em `src/casa/som.py`.
 - `ev('edit',E0+.02)` marca onde a música explode. Para a música sair diferente no próximo vídeo, mude a fala `vira`.
 
-Enquadramento: o painel de logos cobre os 15% da esquerda, entre 29% e 73% da altura. Deixe rostos à direita dele. A meia largura visível é uns 0,3 × distância com fov 47 a 50; se alguém cortar na borda, afaste a câmera ou mova o alvo.
+Enquadramento: o painel de logos cobre os 15% da esquerda, entre 29% e 73% da altura. Deixe rostos à direita dele. A meia largura visível é uns 0,3 × distância com fov 47 a 50; se alguém cortar na borda, afaste a câmera ou mova o alvo. Câmera perto e alta deixa a cabeça enorme: prefira longe (3,5 blocos ou mais), na altura do peito (1,2) e com fov menor.
 
 ## Regras da pessoa (não quebrar)
 **Falas**
@@ -75,7 +76,7 @@ Enquadramento: o painel de logos cobre os 15% da esquerda, entre 29% e 73% da al
 
 **Personagens**
 - IAs usam as skins de `skins/` (Grok: `grok:grok_visor`, sem branco e sem brilho nos olhos, com `semBrilho`). Pessoas usam skins feitas por jogadores (`jogadores/...`). Não mude a aparência delas. Nada de quadradinho solto levantado na skin.
-- Devem parecer gente: piscam, respiram, mexem bem os braços, cada um no seu ritmo. Sem jeito de robô, sem deslizar, sem corpo torto, sem teletransporte.
+- Devem parecer gente: piscam, respiram, mexem bem os braços, cada um no seu ritmo. Sem jeito de robô, sem deslizar, sem corpo torto, sem teletransporte. Cabeça em tamanho normal (`CAB` .92; criança no máximo 1.04).
 - Grok entra de frente, bem enquadrado, olhando para quem ele fala, braços soltos.
 - Não ponha personagem repetido ou sem explicação (já confundiu: "quem é essa segunda menina?").
 
