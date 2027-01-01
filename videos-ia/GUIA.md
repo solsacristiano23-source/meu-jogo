@@ -108,4 +108,4 @@ Não esqueça a hashtag de nenhuma IA. Mudar o trecho da música não evita bloq
 - O ep03 usa um robô do mod Pomkots Mechs, que o instalador não baixa; só faz falta para refazer esse episódio (`POMKOTS=` aponta a pasta).
 
 ## Já feitos (não repetir)
-ep01 creeper · ep02 a porta às 3 da manhã · ep03 duas Terras, um botão · ep04 cinco IAs, quatro vagas · ep05 vilões (só imagens) · ep06 silêncio no ônibus · ep07 aniversário da filha do Grok · ep08 a aposta (amigo rejeitado) · ep09 o cachorro no portão · ep10 o controle 2 (amigo brigado há um ano)
+ep01 creeper · ep02 a porta às 3 da manhã · ep03 duas Terras, um botão · ep04 cinco IAs, quatro vagas · ep05 vilões (só imagens) · ep06 silêncio no ônibus · ep07 aniversário da filha do Grok · ep08 a aposta (amigo rejeitado) · ep09 o cachorro no portão · ep10 o controle · ep11 a máquina do tempo 2 (amigo brigado há um ano)
