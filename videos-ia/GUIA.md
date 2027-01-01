@@ -84,7 +84,7 @@ Enquadramento: o painel de logos cobre os 15% da esquerda, entre 29% e 73% da al
 - Blocos e texturas atuais do próprio Minecraft, sem pacote Faithful. Para efeitos, use o que existe no jogo (fogos, partículas).
 - Céu sempre com nuvens. Nunca mostrar o fim do mapa. Janela nunca tapada nem com parede clara atrás.
 - Nada dentro de nada, nada piscando, câmera suave, sem borda preta, luz natural, bichos em velocidade natural.
-- Painel com as cinco logos e círculo vermelho em quem fala. Legenda de uma palavra por vez, branca, maiúscula, Montserrat.
+- Painel com as cinco logos (se uma IA ficar fora do vídeo, tire a logo com `painel` no json) e círculo vermelho em quem fala. Legenda de uma palavra por vez, branca, maiúscula, Montserrat.
 
 **Som**
 - Uma música só, contínua, volume fixo, e o vídeo combinando com a batida.

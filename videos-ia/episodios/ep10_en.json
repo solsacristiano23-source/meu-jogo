@@ -38,35 +38,35 @@
   },
   {
    "id": "k",
-   "quem": "GROK",
+   "quem": "CLAUDE2",
    "texto": "I don't even remember what we fought about.",
    "antes": 1.0,
-   "depois": 0.4186
+   "depois": 0.13
   },
   {
    "id": "a",
-   "quem": "GROK2",
+   "quem": "CLAUDE3",
    "texto": "But I remember who played with me when nobody else would.",
    "antes": 0.35,
-   "depois": 0.4947
+   "depois": 0.2747
   },
   {
    "id": "s",
-   "quem": "GROK3",
+   "quem": "CLAUDE4",
    "texto": "A whole year. And it was only a ten-minute walk.",
    "antes": 0.7,
-   "depois": 0.43
+   "depois": 0.3343
   },
   {
    "id": "b",
-   "quem": "GROK4",
+   "quem": "CLAUDE5",
    "texto": "This one's yours. I never let anyone else use it.",
    "antes": 2.5,
-   "depois": 1.8271
+   "depois": 1.3171
   },
   {
    "id": "m",
-   "quem": "GROK5",
+   "quem": "CLAUDE6",
    "texto": "Saying sorry doesn't mean you lost the fight. It means you didn't lose your friend.",
    "antes": 0.35,
    "depois": 0.2
@@ -98,27 +98,27 @@
    "rate": "+4%",
    "pitch": "-14Hz"
   },
-  "GROK": {
+  "CLAUDE2": {
    "voz": "en-US-GuyNeural",
    "rate": "+4%",
    "pitch": "-14Hz"
   },
-  "GROK2": {
+  "CLAUDE3": {
    "voz": "en-US-GuyNeural",
    "rate": "+4%",
    "pitch": "-14Hz"
   },
-  "GROK3": {
+  "CLAUDE4": {
    "voz": "en-US-GuyNeural",
    "rate": "+4%",
    "pitch": "-14Hz"
   },
-  "GROK4": {
+  "CLAUDE5": {
    "voz": "en-US-GuyNeural",
    "rate": "+4%",
    "pitch": "-14Hz"
   },
-  "GROK5": {
+  "CLAUDE6": {
    "voz": "en-US-GuyNeural",
    "rate": "+4%",
    "pitch": "-14Hz"
@@ -150,39 +150,34 @@
    "jeito": "Sensible, kind man speaking with simple sincerity. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
    "ritmo": 1.1
   },
-  "GROK": {
-   "voz": "Charon",
-   "jeito": "Huge broad-chested man, deep warm baritone, alone in his room holding a dusty old game console, honest, calm, a little ashamed. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
-   "ritmo": 1.08,
-   "grave": 0.95,
+  "CLAUDE2": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man with a firm, resonant chest voice, admitting something honestly to a friend across the table, steady and warm. Strong, loud enough to fill a room, fully voiced on every word. No whispering, no breathiness, no sighs.",
+   "ritmo": 1.1,
+   "passo": "natural, brisk, no pauses"
+  },
+  "CLAUDE3": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man with a firm, resonant chest voice, telling a good childhood memory out loud, warm and smiling. Strong, loud enough to fill a room, fully voiced on every word. No whispering, no breathiness, no sighs.",
+   "ritmo": 1.1,
+   "passo": "natural, brisk, no pauses"
+  },
+  "CLAUDE4": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man with a firm, resonant chest voice, laughing a little at himself, honest, clear, no sighs. Strong, loud enough to fill a room, fully voiced on every word. No whispering, no breathiness, no sighs.",
+   "ritmo": 1.1,
+   "passo": "natural, brisk, no pauses"
+  },
+  "CLAUDE5": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man speaking with simple sincerity, handing his old friend a game controller after a year apart, sincere, a bit shy, warm. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1,
    "passo": "natural, brisk, no long pauses"
   },
-  "GROK2": {
-   "voz": "Charon",
-   "jeito": "Huge broad-chested man, deep warm baritone, walking down the street remembering his childhood best friend, warm, nostalgic, with a small smile. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
-   "ritmo": 1.08,
-   "grave": 0.95,
-   "passo": "natural, brisk, no long pauses"
-  },
-  "GROK3": {
-   "voz": "Charon",
-   "jeito": "Huge broad-chested man, deep warm baritone, standing at his old friend's door about to knock, shaking his head at himself, honest, heavy but steady. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
-   "ritmo": 1.08,
-   "grave": 0.95,
-   "passo": "natural, brisk, no long pauses"
-  },
-  "GROK4": {
-   "voz": "Charon",
-   "jeito": "Huge broad-chested man, deep warm baritone, handing his old friend a game controller after a year apart, sincere, a bit shy, warm. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
-   "ritmo": 1.08,
-   "grave": 0.95,
-   "passo": "natural, brisk, no long pauses"
-  },
-  "GROK5": {
-   "voz": "Charon",
-   "jeito": "Huge broad-chested man, deep warm baritone, serene, strong, meaningful, like the moral of a story, smiling on the last words. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
-   "ritmo": 1.08,
-   "grave": 0.95,
+  "CLAUDE6": {
+   "voz": "Umbriel",
+   "jeito": "Sensible, kind man speaking with simple sincerity, serene, warm, meaningful, like the moral of a story, smiling on the last words. Full, projected, clear voice at normal speaking volume. Never whisper, never breathy.",
+   "ritmo": 1.1,
    "passo": "natural, brisk, no long pauses"
   }
  },
@@ -204,14 +199,17 @@
   "deepseek",
   "gemini",
   "claude",
-  "grok:grok_visor",
   "amigo:jogadores/sunny"
  ],
- "semBrilho": [
-  "grok"
- ],
+ "semBrilho": [],
  "bpm": 70.0,
  "vira": "m",
  "idioma": "en",
- "aperta": {}
+ "aperta": {},
+ "painel": [
+  "chatgpt",
+  "deepseek",
+  "gemini",
+  "claude"
+ ]
 }
